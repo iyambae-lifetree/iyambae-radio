@@ -220,7 +220,9 @@
 // Paradise (Umzug 2022). sender.json.
 // v96: Mikesch traegt vom 1.12. bis 6.1. eine Zipfelmuetze — neue Ebene
 //      bild/mikesch/weihnacht-a.webp und lib/festkleid.mjs, mikesch.mjs geaendert.
-const SW_VERSION = 'iyambae-v96';
+// v97: Senderrunde Dezember — 70 neue Sender, Regale „Wurzeln“ und „Unterm Baum“,
+//      drei tote raus, Keygen FM ruht. sender.json, Sprachtexte, index.html, Logos.
+const SW_VERSION = 'iyambae-v97';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const RUNTIME_CACHE = `${SW_VERSION}-runtime`;
 

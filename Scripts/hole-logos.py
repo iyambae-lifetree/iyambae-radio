@@ -100,6 +100,19 @@ VERWORFEN = {
     "scenesat":      "angeschnitten (2f343af)",
     "dkfm-shoegaze": "Foto statt Logo",
     "kcck-jazz2":    "angeschnitten",
+    "181fm-soul": "Schriftzug angeschnitten (Senderrunde 16.12.2026)",
+    "181fm-super70s": "Schriftzug angeschnitten (Senderrunde 16.12.2026)",
+    "181fm-xmas-rnb": "Schriftzug angeschnitten (Senderrunde 16.12.2026)",
+    "181fm-xmas-swing": "Schriftzug angeschnitten (Senderrunde 16.12.2026)",
+    "frekvenci-space": "Banner angeschnitten (Senderrunde 16.12.2026)",
+    "fresh-fm-london": "Schriftzug angeschnitten (Senderrunde 16.12.2026)",
+    "globus-guld-jul": "Foto statt Logo (Senderrunde 16.12.2026)",
+    "kracradio-postpunk": "Foto, angeschnitten (Senderrunde 16.12.2026)",
+    "palanga-street-radio": "Schriftzug angeschnitten (Senderrunde 16.12.2026)",
+    "polmax-koledy": "Landschaftsbild statt Logo (Senderrunde 16.12.2026)",
+    "radio-tango-uno": "angeschnitten (Senderrunde 16.12.2026)",
+    "retro-plum-radio": "nicht als Senderlogo belegt (Senderrunde 16.12.2026)",
+    "teenage-kicks-radio": "Allerweltssymbol statt Senderlogo (Senderrunde 16.12.2026)",
 }
 
 
