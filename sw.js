@@ -218,7 +218,9 @@
 // Widget. index.html, styles.css, die sieben Sprachen.
 // v95: Radio Paradise Main und World/Etc senden aus Eureka, nicht aus
 // Paradise (Umzug 2022). sender.json.
-const SW_VERSION = 'iyambae-v95';
+// v96: Mikesch traegt vom 1.12. bis 6.1. eine Zipfelmuetze — neue Ebene
+//      bild/mikesch/weihnacht-a.webp und lib/festkleid.mjs, mikesch.mjs geaendert.
+const SW_VERSION = 'iyambae-v96';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const RUNTIME_CACHE = `${SW_VERSION}-runtime`;
 
@@ -309,9 +311,12 @@ const SHELL_FILES = [
     '/assets/lib/unterstuetzen.mjs',
     '/assets/lib/tunerhinweis.mjs',
     '/assets/lib/mikesch.mjs',
+    '/assets/lib/festkleid.mjs',
     '/assets/bild/mikesch/kopf.webp',
     '/assets/bild/mikesch/ohr.webp',
     '/assets/bild/mikesch/lider.webp',
+    // Nur das getragene Festkleid (festkleid.mjs, WEIHNACHTSKLEID).
+    '/assets/bild/mikesch/weihnacht-a.webp',
     '/assets/lib/schlummer.mjs',
     // lib/hls.light.min.mjs steht BEWUSST NICHT hier: app.js laedt es erst
     // beim ersten HLS-Sender nach, und ohne Netz gibt es keinen Stream.

@@ -26,6 +26,7 @@
 */
 
 import { t, sprache } from './sprache.mjs';
+import { festkleid } from './festkleid.mjs';
 
 const BILD = '/assets/bild/mikesch/';
 const MERKER = 'iyambae.mikesch';          // 'weg' | 'gegruesst'
@@ -69,10 +70,19 @@ function baueKopf() {
   const bild = (datei, klasse) => el('img', 'mikesch__bild ' + klasse, {
     src: BILD + datei, alt: '', width: 320, height: 425, decoding: 'async', draggable: 'false',
   });
-  return el('span', 'mikesch__gesicht', { 'aria-hidden': 'true' },
+  const gesicht = el('span', 'mikesch__gesicht', { 'aria-hidden': 'true' },
     bild('ohr.webp', 'mikesch__ohr'),
     bild('kopf.webp', 'mikesch__kopfbild'),
     bild('lider.webp', 'mikesch__lider'));
+  // Im Dezember bis Dreikoenig eine vierte Ebene obenauf (festkleid.mjs).
+  // Laedt sie nicht (offline, ohne Zwischenspeicher), faellt sie still weg.
+  const kleid = festkleid(new Date(), location.search);
+  if (kleid) {
+    const k = bild(kleid, 'mikesch__kleid');
+    k.addEventListener('error', () => k.remove(), { once: true });
+    gesicht.append(k);
+  }
+  return gesicht;
 }
 
 // ── Antworten zeichnen ─────────────────────────────────────────────

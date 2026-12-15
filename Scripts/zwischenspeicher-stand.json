@@ -1,5 +1,5 @@
 {
-  "fassung": "iyambae-v95",
+  "fassung": "iyambae-v96",
   "dateien": {
     "/ar/": "7347c2eb6d840eb4",
     "/ar/manifest.webmanifest": "1996a5e5abe3c40b",
@@ -7,6 +7,7 @@
     "/assets/bild/mikesch/kopf.webp": "56242506d7532878",
     "/assets/bild/mikesch/lider.webp": "2e3239dea4fce323",
     "/assets/bild/mikesch/ohr.webp": "008292a73bf8e96a",
+    "/assets/bild/mikesch/weihnacht-a.webp": "287dab118a336a14",
     "/assets/lang/ar.json": "2a4c492d1c96d2e3",
     "/assets/lang/de.json": "2a47724a783018bc",
     "/assets/lang/en.json": "868b6254b3e05570",
@@ -17,10 +18,11 @@
     "/assets/lib/achsen.mjs": "dead19bd2020f9cd",
     "/assets/lib/aktualisierung.mjs": "860260f520eabcd4",
     "/assets/lib/fehlerbericht.mjs": "2c3c3fc22085792e",
+    "/assets/lib/festkleid.mjs": "f9de12efd257f8a2",
     "/assets/lib/gewichtung.mjs": "413a51b6d92397bc",
     "/assets/lib/konto.mjs": "84ea99bd080c30ab",
     "/assets/lib/messung.mjs": "f5cd6c45bc9349ca",
-    "/assets/lib/mikesch.mjs": "f7caeffd0981adf1",
+    "/assets/lib/mikesch.mjs": "df631772aa8bc660",
     "/assets/lib/myretuner.mjs": "8854b649cf8e349c",
     "/assets/lib/retuner-worklet.js": "0f672e30a860d67a",
     "/assets/lib/schlummer.mjs": "581a8c4a261404f1",
