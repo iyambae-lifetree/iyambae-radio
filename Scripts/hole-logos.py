@@ -9,6 +9,7 @@ die Darstellung durch andere vorgesehen haben.
 Aufruf:
     python3 Scripts/hole-logos.py            nur fehlende
     python3 Scripts/hole-logos.py --alle     auch vorhandene erneuern
+    python3 Scripts/hole-logos.py --trocken  nur zeigen, was geholt wuerde (ohne Netz)
 
 Was NICHT geholt wird: irgendein Bild von der Seite. Nur ausdrücklich als
 Symbol oder Vorschaubild ausgezeichnete. Ein Zufallsbild aus dem Inhalt wäre
@@ -27,8 +28,6 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-
-from PIL import Image
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -90,6 +89,20 @@ PLATTFORMEN = ("zeno.fm", "radio.net", "tunein.com", "streema.com",
                "onlineradiobox.com", "radioline.co", "shoutcast.com")
 
 
+# Nach Ansicht verworfen. Diese Sender haben bewusst kein Bild und bekommen
+# die gestaltete Huelle; ohne diese Liste holte das Skript ihre Bilder bei
+# jedem Lauf wieder (zuletzt beim Lauf nach 2f343af, nicht uebernommen).
+# Wer ein besseres Bild von Hand findet, nimmt den Sender hier heraus.
+VERWORFEN = {
+    "npo-klassiek":  "Foto einer Moderatorin statt Logo (2f343af)",
+    "bartok-radio":  "Plattformlogo Mediaklikk statt Senderlogo (2f343af)",
+    "rai-radio-3":   "angeschnitten (2f343af)",
+    "scenesat":      "angeschnitten (2f343af)",
+    "dkfm-shoegaze": "Foto statt Logo",
+    "kcck-jazz2":    "angeschnitten",
+}
+
+
 def ist_plattform(seite):
     """Nur die nackte Wurzel eines Anbieters — ein Pfad darunter kann eine
     echte Senderseite sein (laut.fm/<sender>)."""
@@ -99,6 +112,9 @@ def ist_plattform(seite):
 
 
 def verarbeite(sender):
+    # Erst hier, damit --trocken auch ohne Pillow laeuft.
+    from PIL import Image
+
     name, kennung, seite = sender["name"], sender["id"], sender.get("homepage")
     if not seite:
         return (kennung, name, None, "keine Senderseite hinterlegt")
@@ -143,13 +159,25 @@ def verarbeite(sender):
 
 def main():
     alle = "--alle" in sys.argv
+    trocken = "--trocken" in sys.argv
     p = ROOT / "data" / "sender.json"
     d = json.loads(p.read_text(encoding="utf-8"))
-    LOGOS.mkdir(parents=True, exist_ok=True)
-
     offen = [s for s in d["sender"] if alle or not s.get("logo")]
+    ausgelassen = [s for s in offen if s["id"] in VERWORFEN]
+    offen = [s for s in offen if s["id"] not in VERWORFEN]
     print(f"  {len(offen)} Sender ohne Bild, hole von den Senderseiten")
+    for s in ausgelassen:
+        print(f"  – {s['name'][:34]:<34} verworfen: {VERWORFEN[s['id']]}")
     print()
+
+    if trocken:
+        for s in offen:
+            print(f"  ? {s['name'][:34]:<34} {s.get('homepage') or 'keine Senderseite'}")
+        print()
+        print(f"  Trocken: nichts geholt, nichts geschrieben.")
+        return 0
+
+    LOGOS.mkdir(parents=True, exist_ok=True)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         ergebnisse = list(pool.map(verarbeite, offen))

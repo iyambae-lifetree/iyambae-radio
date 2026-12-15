@@ -216,7 +216,9 @@
 // (432hz-radio#59). lib/titel.mjs.
 // v94: „Den Laden unterstützen (Ko-fi)“ im Fuß und im Menü, ein schlichter Link ohne
 // Widget. index.html, styles.css, die sieben Sprachen.
-const SW_VERSION = 'iyambae-v94';
+// v95: Radio Paradise Main und World/Etc senden aus Eureka, nicht aus
+// Paradise (Umzug 2022). sender.json.
+const SW_VERSION = 'iyambae-v95';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const RUNTIME_CACHE = `${SW_VERSION}-runtime`;
 
