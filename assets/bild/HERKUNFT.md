@@ -161,3 +161,31 @@ Porträt nachgearbeitet und liegen ebenfalls für sich, damit Mikesch blinzeln k
 haben dasselbe Format und liegen exakt übereinander. Wer eines neu
 zuschneidet, muss die beiden anderen mitnehmen — und die Lagen in
 `assets/mikesch.css` (Augenband 39,3 … 46,1 %, Ohrfuß 76,5 % / 28,2 %).
+
+## Festkleid zu Weihnachten (seit 16.12.2026)
+
+`mikesch/weihnacht-a.webp`, `-b.webp`, `-c.webp` — eine vierte
+deckungsgleiche Ebene (320 × 425) über den drei anderen. Sie erscheint
+vom 1.12. bis einschließlich 6.1. nach der Uhr des Besuchers
+(`assets/lib/festkleid.mjs`).
+
+| | |
+|---|---|
+| A (getragen) | rote Zipfelmütze mit weißem Bommel |
+| B | dieselbe Mütze und ein gestrickter Schal (grün/creme) |
+| C | Haarreif mit Rentiergeweih und Glöckchen |
+| Entstehung | **gezeichnet**, nicht erzeugt: `Scripts/zeichne-mikesch-weihnacht.py` (Pillow, NumPy, SciPy), ohne Bilddienst im Netz, keine Credits. Gerechnet in 4facher Größe, Licht von links oben wie im Porträt, fransiger Pelzrand, Schatten nur aufs Fell (Alphakanal von `kopf.webp`) |
+| Auswahl | Vorschau aller drei: `AIOS/Kater Mikesch/Mikesch Weihnachten – Auswahl 2026-12-16.png` im Vault. Sāmi-Ra wählt. |
+
+**Die Mütze sitzt zwischen den Ohren**, auf dem Scheitel (y = 91, x = 112
+… 200) und knickt nach links (vom Betrachter) über das linke Ohr. Das
+rechte Ohr beginnt bei x = 198 und zuckt um (245, 120); keine Ebene reicht
+dort hinein, deshalb muss nichts mitbewegt werden.
+
+**Tauschen ist eine Zeile:** `WEIHNACHTSKLEID` in `festkleid.mjs` — und
+denselben Namen in `sw.js` (SHELL_FILES) eintragen, Fassung hochzählen.
+Beim Schal (B) bleibt im Kopf-Ausschnitt unten rechts nur ein schmaler
+oberer Streifen sichtbar; der Hals verschwindet dort hinter der Kante.
+
+Prüfen außerhalb der Saison: `?mikesch-datum=2026-12-24` (oder ein
+Sommertag, um sie wegzunehmen).
