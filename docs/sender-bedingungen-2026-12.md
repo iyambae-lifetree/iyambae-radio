@@ -2,7 +2,7 @@
 
 Maßstab wie bei SomaFM (556b92f) und Ella Radio (dbdeb26): Verbieten die Bedingungen des Betreibers, den Strom auf einer fremden Seite einzubinden, weiterzusenden oder zu verändern, oder erlauben sie es nur mit schriftlicher Erlaubnis, fliegt der Sender raus. Die Umstimmung auf 432 Hz gilt dabei als Veränderung. Ungeregelt oder unklar heißt: Der Sender bleibt drin und wird hier vermerkt.
 
-Alle Stellen wurden am 16.12.2026 beim Betreiber selbst gelesen und wörtlich gegen den Rohtext der Seite geprüft.
+Alle zitierten Stellen wurden am 16.12.2026 beim Betreiber selbst gelesen und wörtlich gegen den Rohtext der Seite geprüft. Die Bedingungen der Ersatzsender haben Hilfsagenten gelesen; Ströme, Format und Kärtchen-Fakten sind danach selbst nachgeprüft.
 
 ## Ergebnis
 
@@ -33,12 +33,12 @@ Für jeden Ersatz geprüft: HTTPS, CORS über jede Weiterleitung (`Scripts/pruef
 | KJazz Bebop | WDCB 90.9 FM (`wdcb`), Glen Ellyn | jazz | StreamGuys, mp3 128 kbit/s | wdcb.org/legal (DMCA, Datenschutz, Gewinnspiele), cod.edu Rechtsseite: keine Klausel | [en.wikipedia.org/wiki/WDCB](https://en.wikipedia.org/wiki/WDCB) |
 | Anime Para Ti | RadiCro (`radicro`), Kobe | japan | Airtime Pro, mp3 192 kbit/s | radicro.com (aboutus, privacy): keine Klausel; Airtime-Pro-Bedingungen legen die Rechte beim Sender, kein Hörer- oder Einbettverbot | [radicro.com/aboutus.html](https://www.radicro.com/aboutus.html) |
 | La Salsa Maestra | Latina Stereo (`latina-stereo`), Medellín | barrio | eigener Server, mp3 128 kbit/s | AGB nur für den Laden, Datenschutz, Kontakt: keine Klausel | [telemedellin.tv/latina-stereo-celebra-40-anos](https://telemedellin.tv/latina-stereo-celebra-40-anos/), [latinastereo.com](https://latinastereo.com/) |
-| Caracas Salsa Brava | Salsa Pal Mundo (`salsa-pal-mundo`) | barrio | FastCast4u, mp3 320 kbit/s | Senderseite: nur Copyright-Zeile; FastCast4u-ToS regelt nur das Kundenverhältnis | [salsapalmundo.com](https://salsapalmundo.com/) |
+| Caracas Salsa Brava | Top Salsa Radio (`top-salsa-radio`), Santo Domingo | barrio | eigener Server des Betreibers (dominiserver), mp3 128 kbit/s | latina104.net Start, Senderseite, Kontakte: nur „Todos los derechos reservados“, keine Klausel | [latina104.net](https://latina104.net/), [latina104.net/contactos](https://latina104.net/contactos/) |
 | Bamtaare FM | Ràdio Lengadòc (`radio-lengadoc`), Narbonne | fundstuecke | ARRA-Icecast, mp3 128 kbit/s | qui-sommes-nous, Datenschutz, Kontakt: keine Klausel; ARRA ohne Rechtstext | [lengadoc.eu/qui-sommes-nous](https://www.lengadoc.eu/qui-sommes-nous/) |
 
-Ort von Salsa Pal Mundo: „unbekannt“, keine Quelle nennt ihn; das Land (PR) steht über die Selbstbeschreibung „Boricua de nacimiento“.
+Erst vorgesehen war Salsa Pal Mundo (Puerto Rico): Für Ort und Land des Senders fand sich keine Quelle, nur die Herkunft des Betreibers — deshalb Top Salsa Radio.
 
-Logos: Für die fünf Ersatzsender, bei denen `hole-logos.py` ein Bild fand, war es angeschnitten oder ein Foto statt eines Logos (in `VERWORFEN` vermerkt). WXYC, KING und WDCB lieferten nichts Brauchbares. Alle acht bekommen die gestaltete Hülle.
+Logos: Top Salsa Radio hat sein Logo (og:image der Senderseite, vollständig). Bei vier weiteren Ersatzsendern fand `hole-logos.py` nur angeschnittene Schriftzüge oder Fotos statt eines Logos (in `VERWORFEN` vermerkt); WXYC, KING und WDCB lieferten nichts Brauchbares. Diese sieben bekommen die gestaltete Hülle.
 
 ## Bei der Suche verworfen (Auszug)
 
