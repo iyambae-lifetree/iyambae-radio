@@ -391,6 +391,26 @@ ALTE_H1 = {"Willkommen", "Welcome", "Bienvenue", "Bienvenida", "Benvenuto",
            "ようこそ", "أهلًا بك"}
 
 
+def ganzjaehrig(katalog):
+    """Der Katalog ohne die Saisonregale (`saison` am Regal) und ihre Sender.
+
+    DER BAU IST DATUMSFREI. Die Seiten entstehen nur bei einem Push; ein Bau
+    am 20. Dezember stuende sonst bis zum naechsten Push im Februar mit
+    „Unterm Baum" da, und der Zwischenspeicher-Stand hinge am Bautag. Also
+    zeigt alles Vorgebaute — Zahlen, Regalliste, Katalogtext, JSON-LD —
+    das ganzjaehrige Sortiment. In der Saison nimmt app.js das Saisonregal
+    im Browser des Besuchers dazu und zaehlt neu (assets/lib/saison.mjs).
+
+    Die Regalseite des Saisonregals wird trotzdem gebaut und steht in der
+    Sitemap: Sie bleibt das ganze Jahr erreichbar und sagt ausserhalb der
+    Saison, wann das Regal wiederkommt (baue-regale.py).
+    """
+    regale = [r for r in katalog["regale"] if not r.get("saison")]
+    offen = {r["id"] for r in regale}
+    return {**katalog, "regale": regale,
+            "sender": [s for s in katalog["sender"] if s["regal"] in offen]}
+
+
 def kennzahlen(katalog):
     """Die Zahlen, die im Text stehen, aus den Daten rechnen.
 
@@ -1094,6 +1114,10 @@ def main():
     # kann. Erst seit 01.10.2026 tatsaechlich benutzt.
     senderkatalog["sender"] = [s for s in senderkatalog["sender"]
                                if s.get("status") != "tot"]
+    # Alle Regale fuer die Sitemap (auch die Saisonregalseite bleibt
+    # auffindbar), fuer alles andere nur das ganzjaehrige Sortiment.
+    alle_regale = senderkatalog.get("regale", [])
+    senderkatalog = ganzjaehrig(senderkatalog)
 
     # Erst alles bauen und pruefen, dann schreiben. Ein halber Stand auf der
     # Platte waere schlimmer als gar keiner: Die Sprachordner werden vorher
@@ -1157,10 +1181,10 @@ def main():
                          len(seite) - zusatz, zusatz))
 
     sitemap = erzeuge_sitemap(list(SPRACHEN), senderkatalog.get("_geprueft_am", ""),
-                              senderkatalog.get("regale", []))
+                              alle_regale)
     robots = erzeuge_robots()
     llms = erzeuge_llms(senderkatalog)
-    if not pruefe_sitemap(sitemap, list(SPRACHEN), senderkatalog.get("regale", [])):
+    if not pruefe_sitemap(sitemap, list(SPRACHEN), alle_regale):
         gut = False
     if not pruefe_robots(robots):
         gut = False

@@ -2,7 +2,7 @@
   "_zweck": "Die feststehenden Saetze der Regalseiten, gelesen von Scripts/baue-regale.py. Alles Uebrige einer Regalseite kommt aus data/sender.json und data/sender-texte.*.json.",
   "_warum_eine_datei": "Die uebrigen Sprachkataloge liegen je Sprache in einer eigenen Datei — assets/lang/de.json und so fort. Hier sind es zwoelf Saetze. Sieben Dateien mit zwoelf Zeilen waeren schlechter zu uebersetzen als eine, in der die Sprachen nebeneinander stehen: Wer eine Fassung prueft, sieht sofort, was daneben steht.",
   "_warum_nicht_in_assets_lang": "assets/lang/de.json wird von Scripts/baue-sprachen.py --ernte aus index.html neu erzeugt. Saetze, die dort nicht vorkommen, waeren beim naechsten Ernten still weg.",
-  "_platzhalter": "{name} ist der uebersetzte Regalname, {zahl} die Zahl der Sender, {was} die Regalbeschreibung.",
+  "_platzhalter": "{name} ist der uebersetzte Regalname, {zahl} die Zahl der Sender, {was} die Regalbeschreibung. In „saison“ setzt assets/regal-saison.mjs {datum} erst im Browser ein (Intl, in der Sprache der Seite) — der Bau kennt das Datum nicht.",
 
   "augenbraue": {
     "de": "Ein Regal im Plattenladen",
@@ -122,5 +122,15 @@
     "it": "Privacy",
     "ja": "プライバシー",
     "ar": "الخصوصية"
+  },
+
+  "saison": {
+    "de": "Dieses Regal ist gerade eingelagert. Es kommt am {datum} wieder ins Radio.",
+    "en": "This shelf is packed away for now. It comes back to the radio on {datum}.",
+    "fr": "Ce rayon est rangé pour l’instant. Il revient à la radio le {datum}.",
+    "es": "Este estante está guardado por ahora. Vuelve a la radio el {datum}.",
+    "it": "Questo scaffale per ora è riposto. Torna alla radio il {datum}.",
+    "ja": "この棚は今しまってあります。{datum}にラジオへ戻ってきます。",
+    "ar": "هذا الرفّ مخزَّن الآن، ويعود إلى الراديو في {datum}."
   }
 }

@@ -14,6 +14,7 @@ import { frageMyRetuner, wartAufEinwilligung, frageBerechtigung,
   from './lib/myretuner.mjs';
 import { tippDerWoche, dazuPassend } from './lib/wochentipp.mjs';
 import { unterstuetzenAdresse } from './lib/unterstuetzen.mjs';
+import { heutigerKatalog, heute as saisonHeute } from './lib/saison.mjs';
 import { hoeruhr } from './lib/tunerhinweis.mjs';
 import { senderbild, labelbild, hatEigenesLogo, regalton, REGALTON, MARKE, LABEL_MARKE, huellenzeilen,
          huellengroesse, regalmosaik, zerlegeName, haeuserMitMehreren, bandbreite }
@@ -150,6 +151,15 @@ try {
   }
   throw e;
 }
+/*
+ Saisonregale (assets/lib/saison.mjs): Ausserhalb ihres Fensters fallen sie
+ HIER heraus, samt ihren Sendern — vor allem anderen. Alles Weitere
+ (Regalwand, Zaehler, Suche, Zufall, Sender der Woche, Verwandte,
+ #regal=/#platte=) rechnet danach nur noch mit dem heutigen Sortiment und
+ braucht keine eigene Regel. Seit 16.12.2026; vorher musste „Unterm Baum"
+ nach dem 6. Januar von Hand herausgenommen werden.
+*/
+KATALOG = heutigerKatalog(KATALOG, saisonHeute(new Date(), location.search));
 const REGALE = KATALOG.regale;
 // Fuer die Zuordnung von Fehlerberichten. Der Katalog traegt ohnehin eine
 // Fassung, und sie steigt mit jeder Auslieferung.

@@ -1061,10 +1061,14 @@ def erzeuge_llms(fassung):
         sprachsatz += (" Nur auf Deutsch: " + ", ".join(nur_deutsch) + ".")
     # Die Senderzahl aus dem Katalog, nicht aus dem Kopf: 165 stand hier
     # fest eingetragen und waere beim naechsten Sender still veraltet.
-    sender = json.loads(io.open(ROOT / "data" / "sender.json",
-                                encoding="utf-8").read())["sender"]
-    # Wie auf der Radioseite: Sender mit status "tot" zaehlen nicht mit.
-    sender = [s for s in sender if s.get("status") != "tot"]
+    katalog = json.loads(io.open(ROOT / "data" / "sender.json",
+                                 encoding="utf-8").read())
+    # Wie auf der Radioseite: Sender mit status "tot" zaehlen nicht mit,
+    # Saisonregale auch nicht — der Bau ist datumsfrei und zaehlt das
+    # ganzjaehrige Sortiment (siehe ganzjaehrig() in baue-sprachen.py).
+    saison = {r["id"] for r in katalog.get("regale", []) if r.get("saison")}
+    sender = [s for s in katalog["sender"]
+              if s.get("status") != "tot" and s.get("regal") not in saison]
     zeilen += [
         "",
         sprachsatz,

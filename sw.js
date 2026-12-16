@@ -222,7 +222,11 @@
 //      bild/mikesch/weihnacht-a.webp und lib/festkleid.mjs, mikesch.mjs geaendert.
 // v97: Senderrunde Dezember — 70 neue Sender, Regale „Wurzeln“ und „Unterm Baum“,
 //      drei tote raus, Keygen FM ruht. sender.json, Sprachtexte, index.html, Logos.
-const SW_VERSION = 'iyambae-v97';
+// v98: Saisonregale — „Unterm Baum“ blendet sich ab 7.1. selbst aus und
+//      kommt am 1.12. wieder (lib/saison.mjs, app.js). Acht Sender wegen
+//      Einbett-/Weitersendeverbot raus (Radio France, BR, Live365, Zeno.fm),
+//      acht Ersatz. sender.json, Sprachtexte, Logos.
+const SW_VERSION = 'iyambae-v98';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const RUNTIME_CACHE = `${SW_VERSION}-runtime`;
 
@@ -314,6 +318,7 @@ const SHELL_FILES = [
     '/assets/lib/tunerhinweis.mjs',
     '/assets/lib/mikesch.mjs',
     '/assets/lib/festkleid.mjs',
+    '/assets/lib/saison.mjs',
     '/assets/bild/mikesch/kopf.webp',
     '/assets/bild/mikesch/ohr.webp',
     '/assets/bild/mikesch/lider.webp',

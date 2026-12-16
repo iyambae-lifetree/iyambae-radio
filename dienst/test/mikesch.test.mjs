@@ -67,6 +67,25 @@ test('Katalog: sortiert, ohne tote Sender, byteweise stabil', () => {
     assert.equal(katalogText(umgedreht), text);
 });
 
+test('Katalog: ein Saisonregal kennt Mikesch nur in seinem Fenster', () => {
+    const katalog = {
+        regale: [{ id: 'tiefe', name: 'Tiefe', beschreibung: 'Weit.' },
+                 { id: 'baum', name: 'Unterm Baum', beschreibung: 'Lametta.',
+                   saison: { von: '12-01', bis: '01-06' } }],
+        sender: [{ id: 'aa-weit', name: 'AA Weit', regal: 'tiefe' },
+                 { id: 'jingle', name: 'Jingle', regal: 'baum' }],
+    };
+    const dezember = katalogText(katalog, new Date(2026, 11, 24, 12));
+    const januar = katalogText(katalog, new Date(2027, 0, 6, 23));
+    const februar = katalogText(katalog, new Date(2027, 1, 1, 12));
+    for (const text of [dezember, januar]) {
+        assert.ok(text.includes('jingle') && text.includes('Unterm Baum'));
+    }
+    assert.ok(!februar.includes('jingle'));
+    assert.ok(!februar.includes('Unterm Baum'));
+    assert.ok(februar.includes('aa-weit'));
+});
+
 test('Anfrage: fester Systemtext mit Zwischenspeicher, Sprache nur im ersten Zug', async () => {
     const klient = falscherKlient();
     const mikesch = await erzeugeMikesch({ holeKatalog: async () => KATALOG, klient });
