@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { imFenster, regalOffen, heutigerKatalog, naechsterStart, datumAusSuche, heute,
          istGueltigeSaison } from '../../assets/lib/saison.mjs';
 import { tippDerWoche } from '../../assets/lib/wochentipp.mjs';
@@ -120,7 +121,7 @@ k = json.loads((p / "data" / "sender.json").read_text(encoding="utf-8"))
 k["sender"] = [s for s in k["sender"] if s.get("status") != "tot"]
 g = m.ganzjaehrig(k)
 print(json.dumps({"zahlen": m.kennzahlen(g), "regale": [r["id"] for r in g["regale"]]}))
-`, new URL('../..', import.meta.url).pathname], { encoding: 'utf8' });
+`, fileURLToPath(new URL('../..', import.meta.url))], { encoding: 'utf8' });
   const { zahlen, regale } = JSON.parse(roh);
   const lebend = katalog.sender.filter((s) => s.status !== 'tot');
   const feb = heutigerKatalog({ ...katalog, sender: lebend }, tag(2027, 2, 1));
