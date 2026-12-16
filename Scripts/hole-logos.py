@@ -113,6 +113,10 @@ VERWORFEN = {
     "radio-tango-uno": "angeschnitten (Senderrunde 16.12.2026)",
     "retro-plum-radio": "nicht als Senderlogo belegt (Senderrunde 16.12.2026)",
     "teenage-kicks-radio": "Allerweltssymbol statt Senderlogo (Senderrunde 16.12.2026)",
+    "radicro": "Schriftzug angeschnitten (Bedingungsrunde 16.12.2026)",
+    "latina-stereo": "Werbebanner statt Logo (Bedingungsrunde 16.12.2026)",
+    "radio-lengadoc": "Karussellbild, angeschnitten (Bedingungsrunde 16.12.2026)",
+    "radio-klassik-stephansdom": "Schriftzug angeschnitten (Bedingungsrunde 16.12.2026)",
 }
 
 

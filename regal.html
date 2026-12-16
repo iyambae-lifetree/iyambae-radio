@@ -37,6 +37,10 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/assets/schrift/schriften.css">
     <link rel="stylesheet" href="/assets/regal.css">
+    <!-- Saisonregale: blendet ausserhalb der Saison den Hinweis „kommt am …
+         wieder" ein und Verweise auf eingelagerte Regale aus. Ohne
+         JavaScript bleibt die Seite, wie sie gebaut ist. -->
+    <script type="module" src="/assets/regal-saison.mjs"></script>
 </head>
 <body>
 
@@ -56,7 +60,7 @@
     <p class="regal__was">{{WAS}}</p>
 
     <p class="regal__zahl">{{ZAHL}}</p>
-
+{{SAISON}}
     <!-- Der Knopf fuehrt ins Radio und springt zu genau dieser Regalreihe.
          Der Tiefverweis #regal= wird in assets/app.js gelesen, neben den
          schon vorhandenen #platte= und #platten=. -->

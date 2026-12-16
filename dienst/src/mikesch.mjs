@@ -102,12 +102,33 @@ export function saeubereGespraech(koerper) {
  * Text bei gleichem Katalog byteweise gleich bleibt — eine andere
  * Reihenfolge waere fuer den Zwischenspeicher ein anderer Text.
  */
-export function katalogText(daten) {
-    const regale = new Map((daten?.regale ?? []).map((r) => [r.id, r]));
+/*
+ Saisonregale (`saison: {von: "MM-TT", bis: "MM-TT"}`) kennt Mikesch nur in
+ ihrem Fenster — sonst empfaehle er im Februar „Unterm Baum", das die Seite
+ dann gar nicht zeigt. Dieselbe Regel wie assets/lib/saison.mjs; der Dienst
+ laeuft in einem eigenen Container und kann das Modul nicht laden.
+*/
+export function regalOffen(regal, datum = new Date()) {
+    const zahl = (mmtt) => {
+        const m = /^(\d{2})-(\d{2})$/.exec(String(mmtt ?? ''));
+        return m ? Number(m[1]) * 100 + Number(m[2]) : null;
+    };
+    const von = zahl(regal?.saison?.von);
+    const bis = zahl(regal?.saison?.bis);
+    if (!regal?.saison || von === null || bis === null) return true;
+    const heute = (datum.getMonth() + 1) * 100 + datum.getDate();
+    return von <= bis ? heute >= von && heute <= bis : heute >= von || heute <= bis;
+}
+
+export function katalogText(daten, datum = new Date()) {
+    const alleRegale = daten?.regale ?? [];
+    const eingelagert = new Set(alleRegale.filter((r) => !regalOffen(r, datum)).map((r) => r.id));
+    const regale = new Map(alleRegale.filter((r) => !eingelagert.has(r.id)).map((r) => [r.id, r]));
     const regalZeilen = [...regale.values()]
         .map((r) => '- ' + r.name + ' (' + r.id + '): ' + r.beschreibung);
     const sender = [...(Array.isArray(daten) ? daten : daten?.sender ?? [])]
         .filter((s) => s && s.id && s.name && s.status !== 'tot')
+        .filter((s) => !eingelagert.has(s.regal))
         .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
     const senderZeilen = sender.map((s) => [
         s.id, s.name, [s.ort, s.land].filter(Boolean).join(', '),

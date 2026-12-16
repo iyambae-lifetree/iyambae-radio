@@ -167,7 +167,10 @@ def main():
         return 1
 
     grund = lies_json(ROOT / "assets" / "lang" / "de.json")
-    sender = neue_sender(katalog)
+    # Ohne Saisonregale: Ein Feed-Eintrag bleibt beim Leser liegen, und sein
+    # #platte=-Link fuehrte ausserhalb der Saison ins Leere. Der Bau ist
+    # datumsfrei (ganzjaehrig() in baue-sprachen.py).
+    sender = neue_sender(RADIO.ganzjaehrig(katalog))
     feeds, gut = {}, True
     for kuerzel in SPRACHEN:
         texte = {**grund, **lies_json(ROOT / "assets" / "lang" / f"{kuerzel}.json")}

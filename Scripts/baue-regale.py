@@ -66,7 +66,7 @@ MARKEN = [
     "SPRACHVERWEISE", "HEIM", "SPRACHWAHL_TITEL", "SPRACHWAHL",
     "AUGENBRAUE", "ZEICHEN", "NAME", "WAS", "ZAHL",
     "HOEREN_ZIEL", "HOEREN", "SATZ432", "SENDER",
-    "ANDERE_TITEL", "ANDERE", "FUSS", "JSONLD",
+    "ANDERE_TITEL", "ANDERE", "FUSS", "JSONLD", "SAISON",
 ]
 
 # Google schneidet laengere Beschreibungen ab. Der Regaltext von "Klassik"
@@ -225,13 +225,41 @@ def senderliste(drin, uebersetzt, richtung, sprachkatalog):
     return "\n".join(zeilen)
 
 
+def saisonmerkmale(regal):
+    """data-saison-von/-bis fuer assets/regal-saison.mjs, oder nichts.
+
+    Der Bau entscheidet NICHT, ob gerade Saison ist — er kennt nur das
+    Fenster. Ob heute eingelagert ist, rechnet der Browser des Besuchers
+    (assets/lib/saison.mjs). Sonst hinge die Seite am Bautag.
+    """
+    saison = regal.get("saison")
+    if not saison:
+        return ""
+    return (f' data-saison-von="{esc_attr(saison["von"])}"'
+            f' data-saison-bis="{esc_attr(saison["bis"])}"')
+
+
+def saisonhinweis(regal, satz):
+    """Der Hinweis „kommt am … wieder", leer und versteckt ausgeliefert.
+
+    Der Satz steht im Attribut, nicht als Text: Ohne JavaScript bliebe sonst
+    ein rohes {datum} im Dokument stehen, das jeder Ausleser mitliest.
+    """
+    merkmale = saisonmerkmale(regal)
+    if not merkmale:
+        return ""
+    return (f'    <p class="regal__saison" role="status"{merkmale}'
+            f' data-satz="{esc_attr(satz)}" hidden></p>\n')
+
+
 def andere_regale(katalog, kuerzel, regal_id, uebersetzt):
     zeilen = ['        <ul>']
     for r in katalog["regale"]:
         if r["id"] == regal_id:
             continue
         name = uebersetzt.get("regalname", {}).get(r["id"]) or r["name"]
-        zeilen.append(f'            <li><a href="/{kuerzel}/regal/{r["id"]}/">'
+        zeilen.append(f'            <li{saisonmerkmale(r)}>'
+                      f'<a href="/{kuerzel}/regal/{r["id"]}/">'
                       f'{esc(r.get("icon", ""))} {esc(name)}</a></li>')
     zeilen.append('        </ul>')
     return "\n".join(zeilen)
@@ -359,6 +387,7 @@ def erzeuge_seite(vorlage, katalog, regal, kuerzel, texte):
         "ANDERE": andere_regale(katalog, kuerzel, regal["id"], uebersetzt),
         "FUSS": fusszeile({k: v[kuerzel] for k, v in texte.items()}, kuerzel),
         "JSONLD": jsonld(katalog, regal, drin, kuerzel, uebersetzt, name, was),
+        "SAISON": saisonhinweis(regal, t("saison")),
     }
 
     seite = vorlage
