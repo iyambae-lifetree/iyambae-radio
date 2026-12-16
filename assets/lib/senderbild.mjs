@@ -58,6 +58,13 @@ export const REGALTON = {
   // Regal, das nicht von der Nacht, der Strasse oder der Maschine erzaehlt,
   // und ein warmer Ton haette es in die falsche Nachbarschaft gestellt.
   klassik:       '#8FA8C8',
+  // Zwoelftes Regal, 16.12.2026: Afrika und die Karibik. Ein Rostbraun wie
+  // Lateriterde — dunkler als der Rueckspiegel, damit beide nebeneinander
+  // unterscheidbar bleiben.
+  wurzeln:       '#B8572F',
+  // Saisonregal „Unterm Baum“, 16.12.2026 bis Dreikoenig: ein Weihnachtsrot,
+  // kuehler und dunkler als das Rosa von Japan.
+  weihnachten:   '#C93C46',
 };
 
 export function regalton(sender) {
