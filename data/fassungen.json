@@ -5,10 +5,10 @@
   "_datei_null": "heisst: Die Fassung existiert und laeuft, ist aber nicht zum Laden da. Nicht dasselbe wie 'gibt es nicht'.",
   "tuner": {
     "macos": {
-      "fassung": "0.34.0",
+      "fassung": "0.34.1",
       "reife": "erprobung",
-      "datei": "IYAMBAE-Tuner-Gratis-0.34.0.dmg",
-      "sha256": "be249865468f47dd051d17ccd9397c81bf273db1db53514adee65a101f0b38c4",
+      "datei": "IYAMBAE-Tuner-Gratis-0.34.1.dmg",
+      "sha256": "9da50f8b4b6df0323dbb552bb0309cd22e22e210c77383627da722980bc40d65",
       "mindest_macos": "14.4",
       "_stufe": "Gratisfassung ohne Ablauf: die ersten 14 Tage je Installation alles, danach 432 Hz 15 Minuten je Tag und 440 Hz ohne Grenze, Qualitaet Ausgewogen (14 Tage seit 0.33.0, 15 Minuten seit 0.34.0, beide 14.11.2026, Saemi-Ras Zustimmung vom selben Tag). Seit 06.11.2026 auf der Seite, Saemi-Ras Zustimmung vom 05.11.2026. Vom 26.10. bis dahin ohne Datei (Testfassung 0.29.0 lief am 31.10. aus). Kein Preis, kein Kaufknopf, bis Gewerbe und Impressum stehen."
     },
@@ -27,10 +27,10 @@
   },
   "converter": {
     "macos": {
-      "fassung": "0.36.0",
+      "fassung": "0.36.1",
       "reife": "erprobung",
-      "datei": "IYAMBAE-Converter-Gratis-0.36.0.dmg",
-      "sha256": "a25aa9042daa76d426561ddfad30bfa6fe5c7359413c9f85450e6ea5c86a74d1",
+      "datei": "IYAMBAE-Converter-Gratis-0.36.1.dmg",
+      "sha256": "9c6bf0753feaafcee246e41755149f327d9679fbad73c4fd806d6f9f11ecbd52",
       "mindest_macos": "14.4",
       "_stufe": "Gratisfassung: die ersten 14 Tage alles, danach drei Gratistage mit je 3 Dateien auf 432 Hz, ab Tag 18 nur Pro; messen bleibt frei. 0.36.0 seit 14.11.2026 auf der Seite, Saemi-Ras Zustimmung vom 14.11.2026. Kein Preis, kein Kaufknopf, bis Gewerbe und Impressum stehen."
     },
