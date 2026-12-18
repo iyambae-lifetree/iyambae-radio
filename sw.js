@@ -226,7 +226,9 @@
 //      kommt am 1.12. wieder (lib/saison.mjs, app.js). Acht Sender wegen
 //      Einbett-/Weitersendeverbot raus (Radio France, BR, Live365, Zeno.fm),
 //      acht Ersatz. sender.json, Sprachtexte, Logos.
-const SW_VERSION = 'iyambae-v98';
+// v99: Gamesboro Radio — Senderseite zeigte ins Leere (gamesboro.org ohne Adresse),
+//      Ort und Kaertchen berichtigt. sender.json, Sprachtexte.
+const SW_VERSION = 'iyambae-v99';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const RUNTIME_CACHE = `${SW_VERSION}-runtime`;
 
