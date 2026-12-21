@@ -1,6 +1,8 @@
 {
   "fassung": "iyambae-v100",
   "dateien": {
+    "/ar/": "7779a9f607fb21b6",
+    "/ar/manifest.webmanifest": "da1548c228468c76",
     "/assets/app.js": "59aa8a94462818e4",
     "/assets/bild/mikesch/kopf.webp": "56242506d7532878",
     "/assets/bild/mikesch/lider.webp": "2e3239dea4fce323",
@@ -43,8 +45,20 @@
     "/assets/styles.css": "6917cfeb2bb5ba66",
     "/assets/wasm/retuner.wasm": "c6cc9a4f9c88b066",
     "/data/sender.json": "231f6fed3b286c6b",
+    "/de/": "d9226e2ea041fadb",
+    "/de/manifest.webmanifest": "d210dc52fd7a2341",
+    "/en/": "424e88c41ed92397",
+    "/en/manifest.webmanifest": "a27b02a1531bee20",
+    "/es/": "1a06a87d2bd1fd5f",
+    "/es/manifest.webmanifest": "01635e5390aef427",
+    "/fr/": "45616509a683a500",
+    "/fr/manifest.webmanifest": "c79e53815550bfce",
     "/icon-192.png": "16e5dc4d3b47891a",
     "/icon-512.png": "954e2ad6a2c70f36",
-    "/icon.svg": "32f736919c3d245e"
+    "/icon.svg": "32f736919c3d245e",
+    "/it/": "e73b8bfd445d34c6",
+    "/it/manifest.webmanifest": "0fb9fd64d2223894",
+    "/ja/": "15f69c3d0d76371b",
+    "/ja/manifest.webmanifest": "41e679ce70297f34"
   }
 }
