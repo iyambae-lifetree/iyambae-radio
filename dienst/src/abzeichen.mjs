@@ -445,7 +445,7 @@ const TEXTE = {
         titelFehlt: 'لا يوجد قياس بهذا المعرّف',
         textFehlt: 'إما أنه حُذف، أو لم يوجد قط.',
         eigene: 'قِس ملفك', datenschutz: 'الخصوصية',
-        bildDa: 'قيس عند ⁦{hz} Hz⁩', bildZeile: '{datum} · الثقة {prozent} % · إفادة ذاتية',
+        bildDa: 'قيس عند ⁦{hz} Hz⁩', bildZeile: '{datum} · الثقة ⁦{prozent} %⁩ · إفادة ذاتية',
         bildAbgelaufen: 'انتهت صلاحية القياس', bildFehlt: 'لم يُعثر على قياس',
     },
 };
@@ -517,8 +517,8 @@ export function baueSeite(eintrag, sprache) {
   <h1>${esc(fuelle(t.titelDa, { hz }))}</h1>
   <p class="vorwort">${fuelle(esc(t.vorwort), werte)}</p>
   <table class="tabelle">
-    <tr><td>${esc(t.kammerton)}</td><td>${esc(hz)} Hz</td></tr>
-    <tr><td>${esc(t.sicherheit)}</td><td>${Math.round(z.sicherheit * 100)} %</td></tr>
+    <tr><td>${esc(t.kammerton)}</td><td><bdi dir="ltr">${esc(hz)} Hz</bdi></td></tr>
+    <tr><td>${esc(t.sicherheit)}</td><td><bdi dir="ltr">${Math.round(z.sicherheit * 100)} %</bdi></td></tr>
     <tr><td>${esc(t.laenge)}</td><td>${laengeText(z.dauer)}</td></tr>
     <tr><td>${esc(t.pruefsumme)}</td><td><code class="pruefsumme">${esc(z.sha256)}</code></td></tr>
     <tr><td>${esc(t.gemessenAm)}</td><td>${esc(zeitText(z.angelegt, sprache))}</td></tr>
@@ -598,6 +598,8 @@ export function baueSeite(eintrag, sprache) {
   Arabisch: Zahl und Einheit stehen zwischen U+2066 und U+2069 (LRI/PDI),
   sonst stellt die Leserichtung „432.1 Hz" als „Hz 432.1" dar — gesehen
   am ersten Bildschirmfoto. Dieselbe Loesung wie „⁦Tuner⁩" in ar.json.
+  Ebenso „⁦87 %⁩" in der kleinen Bildzeile (sonst „% 87", Micha in
+  432hz-radio#27); auf der Seite tragen Hz und % ein <bdi dir="ltr">.
 
   Das Wort „Selbstauskunft" steht IM Bild, nicht nur auf der Seite dahinter:
   Das Bild ist, was unter dem Video gesehen wird. Saemi-Ra: „nirgends
