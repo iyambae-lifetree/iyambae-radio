@@ -57,7 +57,7 @@ body {
   font-family: var(--grotesk); font-size: 1rem; line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-.rahmen { max-width: 46rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+.rahmen { max-width: 42rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
 a { color: var(--akzent-hell); }
 
 .kopfleiste { border-bottom: 1px solid var(--kante); background: var(--nacht); }
@@ -67,21 +67,20 @@ a { color: var(--akzent-hell); }
 .marke__wort span { color: var(--leise); font-weight: 400; }
 .kopf__wege { display: flex; align-items: center; gap: .5rem; margin-inline-start: auto; }
 .kopfknopf {
-  font-family: var(--daten); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+  font-family: var(--daten); font-size: .78rem; letter-spacing: .02em;
   padding: .4rem .8rem; border: 1px solid var(--kante-hell); border-radius: 2px;
   color: var(--leise); text-decoration: none;
 }
 .kopfknopf:hover { color: var(--text); border-color: var(--kalt); }
 .kopfknopf--haupt { color: var(--nacht); background: var(--akzent); border-color: var(--akzent); font-weight: 700; }
 
-.sprachwahl { position: relative; font-family: var(--daten); font-size: .7rem; }
+.sprachwahl { position: relative; font-family: var(--daten); font-size: .78rem; }
 .sprachwahl__knopf { cursor: pointer; padding: .4rem .6rem; border: 1px solid var(--kante-hell); border-radius: 2px; color: var(--leise); list-style: none; }
 .sprachwahl__knopf::-webkit-details-marker { display: none; }
 .sprachwahl__liste { position: absolute; inset-inline-end: 0; margin: .3rem 0 0; padding: .3rem; list-style: none; background: var(--grund-hoch); border: 1px solid var(--kante-hell); z-index: 20; min-width: 9rem; }
 .sprachwahl__liste a { display: block; padding: .35rem .5rem; color: var(--leise); text-decoration: none; }
 .sprachwahl__liste a:hover, .sprachwahl__liste a[aria-current] { color: var(--text); background: var(--kante); }
 
-.eyebrow { font-family: var(--daten); font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--akzent); margin: 0 0 .6rem; }
 h1 { font-family: var(--anzeige); font-weight: 400; font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.08; margin: 0 0 .8rem; }
 h2 { font-family: var(--anzeige); font-weight: 400; font-size: clamp(1.4rem, 3.6vw, 1.9rem); line-height: 1.2; margin: 2.6rem 0 .7rem; }
 h3 { font-family: var(--daten); font-size: .82rem; letter-spacing: .04em; margin: 1.6rem 0 .4rem; color: var(--text); }
@@ -101,13 +100,13 @@ h3 { font-family: var(--daten); font-size: .82rem; letter-spacing: .04em; margin
 .fuss__recht { font-size: .84rem; color: var(--leiser); margin: 0 0 1.2rem; }
 .fuss__reihe { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; font-size: .8rem; color: var(--leiser); }
 .fuss__wege { display: flex; gap: 1rem; margin-inline-start: auto; }
-.fuss__wege a { color: var(--leiser); text-decoration: none; }
+.fuss__wege a { color: var(--leiser); text-decoration: none; display: inline-block; padding-block: .4rem; }
 .fuss__wege a:hover { color: var(--text); }
 
 /* Das Reifewort auf der Plattformkachel. Klein und ruhig: Es ist eine
    Auskunft, keine Werbung — und wer sie sucht, findet sie. */
 .plattform__reife {
-  font-family: var(--daten); font-size: .6rem; letter-spacing: .12em;
+  font-family: var(--daten); font-size: .72rem; letter-spacing: .12em;
   text-transform: uppercase; color: var(--leiser);
   border: 1px solid var(--kante); border-radius: 2px;
   padding: .05rem .35rem; align-self: flex-start;
@@ -133,27 +132,32 @@ h3 { font-family: var(--daten); font-size: .82rem; letter-spacing: .04em; margin
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 .fuss__werkzeuge { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.1rem; margin: 0 0 1.4rem; }
-.fuss__werkzeuge-titel { font-family: var(--daten); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--leiser); }
-.fuss__werkzeuge a { font-size: .86rem; color: var(--leise); text-decoration: none; border-bottom: 1px solid var(--kante); }
-.fuss__werkzeuge a:hover { color: var(--text); border-bottom-color: var(--akzent); }
+.fuss__werkzeuge-titel { font-size: .86rem; color: var(--leiser); }
+.fuss__werkzeuge a { font-size: .86rem; color: var(--leise); text-decoration: underline; text-decoration-color: var(--kante-hell); text-underline-offset: .3em; display: inline-block; padding-block: .3rem; }
+.fuss__werkzeuge a:hover { color: var(--text); text-decoration-color: var(--akzent); }
 
 /* Von mehreren Werkzeugseiten benutzt: Kartenpaar, Merksatz, Tabelle. */
 .zwei { display: grid; gap: 1rem; margin: 1.6rem 0; }
 @media (min-width: 42rem) { .zwei { grid-template-columns: 1fr 1fr; } }
 .karte { border: 1px solid var(--kante-hell); border-radius: 3px; background: var(--grund-hoch); padding: 1.2rem; }
 .karte .karte__zahl { font-family: var(--anzeige); font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1; margin: 0 0 .2rem; }
-.karte .karte__was { font-family: var(--daten); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--akzent); }
+.karte .karte__was { font-family: var(--daten); font-size: .8rem; color: var(--akzent); }
 .karte p { margin: .7rem 0 0; color: var(--leise); font-size: .96rem; }
 .merk {
-  border-inline-start: 3px solid var(--akzent); padding: .2rem 0 .2rem 1.1rem;
-  margin: 1.6rem 0; font-family: var(--anzeige); font-size: clamp(1.15rem, 3.4vw, 1.45rem);
+  border-top: 1px solid var(--kante-hell); border-bottom: 1px solid var(--kante-hell);
+  padding: 1rem 0; margin: 1.6rem 0;
+  font-family: var(--anzeige); font-size: clamp(1.15rem, 3.4vw, 1.45rem);
   line-height: 1.35;
 }
+.kurz { margin: 1.6rem 0 0; padding-inline-start: 1.2rem; }
+.kurz li { margin: 0 0 .6rem; color: var(--text); }
+.kurz li::marker { color: var(--akzent); }
 .tabelle { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: .94rem; }
 .tabelle th, .tabelle td { text-align: start; padding: .6rem .5rem; border-bottom: 1px solid var(--kante); vertical-align: top; }
-.tabelle th { font-family: var(--daten); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--leiser); font-weight: 400; }
+.tabelle th { font-family: var(--daten); font-size: .78rem; color: var(--leiser); font-weight: 400; }
 .tabelle td:first-child { font-family: var(--daten); font-size: .84rem; color: var(--text); white-space: nowrap; }
 .tabelle td { color: var(--leise); }
+.tabelle--zahlen td { white-space: nowrap; }
 
 /* Das Einwilligungskaestchen. Es steht bewusst klein und ohne Farbe: eine
    Bitte, kein Knopf, den man aus Versehen trifft. */

@@ -166,13 +166,13 @@
     letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold);
 }
 .mikesch__ki {
-    font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
     padding: 0.08rem 0.38rem; border: 1px solid var(--rand-hell); border-radius: var(--rund);
     color: var(--text-leise);
 }
 .mikesch__hinweis {
     margin: 0; padding: 0.5rem 0.9rem;
-    font-size: 0.72rem; line-height: 1.4; color: var(--text-leise);
+    font-size: 0.78rem; line-height: 1.4; color: var(--text-leise);
     border-bottom: 1px solid var(--rand);
 }
 .mikesch__hinweis a, .mikesch__postds a { color: var(--text-leise); text-decoration: underline; text-underline-offset: 2px; }

@@ -49,7 +49,7 @@ esc, esc_attr = REGALE.esc, REGALE.esc_attr
 
 MARKEN = [
     "SPRACHE", "RICHTUNG", "TITEL", "BESCHREIBUNG", "HEIM",
-    "SPRACHWAHL_TITEL", "SPRACHWAHL", "AUGENBRAUE", "UEBERSCHRIFT",
+    "SPRACHWAHL_TITEL", "SPRACHWAHL", "UEBERSCHRIFT",
     "VORWORT", "FELD", "REGEL", "ZEIGEN", "EINMAL", "SENDEN",
     "OK_TITEL", "OK_TEXT", "OK_KNOPF",
     "LINK_TITEL", "LINK_FELD", "LINK_PLATZHALTER", "LINK_SENDEN",
@@ -94,7 +94,6 @@ def erzeuge_seite(vorlage, kuerzel, texte, regaltexte):
         "HEIM": f"/{kuerzel}/",
         "SPRACHWAHL_TITEL": esc_attr(regaltexte["sprachwahl"][kuerzel]),
         "SPRACHWAHL": sprachwahl(kuerzel),
-        "AUGENBRAUE": esc(t("augenbraue")),
         "UEBERSCHRIFT": esc(t("ueberschrift")),
         "VORWORT": esc(t("vorwort")),
         "FELD": esc(t("feld")),

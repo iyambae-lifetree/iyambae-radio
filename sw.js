@@ -229,7 +229,9 @@
 // v99: Gamesboro Radio — Senderseite zeigte ins Leere (gamesboro.org ohne Adresse),
 //      Ort und Kaertchen berichtigt. sender.json, Sprachtexte.
 // v100: Retro Plum Radio stillgelegt (seit 18.12. HTTP 502, am 21.12. erneut). sender.json.
-const SW_VERSION = 'iyambae-v100';
+// v101: Aufgeraeumt — Oberzeilen, Emoji und Seitenbalken weg, „unbekannt“ und
+//      falsche Angaben raus, Texte geglaettet, groessere Trefferflaechen.
+const SW_VERSION = 'iyambae-v101';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const RUNTIME_CACHE = `${SW_VERSION}-runtime`;
 

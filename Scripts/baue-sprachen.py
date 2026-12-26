@@ -454,6 +454,17 @@ def fuelle(satz, **werte):
     return satz
 
 
+def bekannt(wert):
+    """„unbekannt" im Katalog ist eine Notiz an uns, keine Angabe fuer Hoerer."""
+    return bool(wert) and wert != "unbekannt"
+
+
+def herkunft(sender, trenner):
+    """Betreiber, Ort und Land; was wir nicht wissen, bleibt weg."""
+    ort = ", ".join(x for x in (sender.get("ort"), sender.get("land")) if bekannt(x))
+    return trenner.join(x for x in (sender.get("betreiber"), ort) if bekannt(x))
+
+
 def guete(sender):
     """"mp3 · 256 kbit/s" — oder nur den Codec, wo keine Bitrate feststeht.
 
@@ -541,7 +552,7 @@ def katalogtext(katalog, texte, kuerzel):
     teile = ['<section class="katalogtext" id="katalogtext">',
              '<details class="katalogtext__auf">',
              '<summary class="katalogtext__knopf"><h2 class="katalogtext__titel">'
-             + esc(fuelle(t("katalog.titel"), sender=len(sender)))
+             + esc(t("katalog.titel"))
              + "</h2></summary>",
              f'<p class="katalogtext__hinweis">{esc(t("katalog.hinweis"))}</p>']
 
@@ -580,12 +591,12 @@ def katalogtext(katalog, texte, kuerzel):
             # Die Etiketten gibt es uebersetzt (etikett.*) — anders als die
             # Kaertchen. Sie tragen also in jeder Sprache etwas bei.
             etiketten = ", ".join(t(f"etikett.{e}", e) for e in s.get("etiketten", []))
-            angaben = f'{s["betreiber"]}, {s["ort"]} ({s["land"]}) · {guete(s)}'
+            angaben = f'{herkunft(s, ", ")} · {guete(s)}'
             if etiketten:
                 angaben += f" · {etiketten}"
             teile.append(
                 f'<li><a href="{html.escape(s["homepage"], quote=True)}" rel="noopener">'
-                f"{esc(s['name'])}</a> — {esc(angaben)}"
+                f"{esc(s['name'])}</a>: {esc(angaben)}"
                 f'<span class="katalogtext__karte"{sprachmarke(s["id"], "sender")}>'
                 f'{esc(kaertchen_von(s))}</span></li>')
         teile.append("</ul></div>")
@@ -682,7 +693,7 @@ def katalog_jsonld(katalog, texte, kuerzel):
             "url": s["homepage"],
             "address": {
                 "@type": "PostalAddress",
-                "addressLocality": s["ort"],
+                **({"addressLocality": s["ort"]} if bekannt(s["ort"]) else {}),
                 "addressCountry": s["land"],
             },
             "knowsAbout": regalname.get(s["regal"], s["regal"]),
@@ -692,7 +703,7 @@ def katalog_jsonld(katalog, texte, kuerzel):
     liste = {
         "@type": "ItemList",
         "@id": f"{seite}#katalog",
-        "name": fuelle(t("katalog.titel"), sender=len(sender)),
+        "name": t("katalog.titel"),
         "numberOfItems": len(sender),
         "itemListOrder": "https://schema.org/ItemListUnordered",
         "mainEntityOfPage": seite,

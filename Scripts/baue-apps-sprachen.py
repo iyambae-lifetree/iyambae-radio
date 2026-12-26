@@ -927,6 +927,10 @@ def erzeuge_seite(vorlage_quelle, kuerzel, texte, pfad="", programm="tuner",
 
     # Die strukturierten Daten ans Ende des Rumpfes, nicht in den Kopf: Der
     # Kopf soll klein bleiben, damit der erste Anblick frueh steht.
+    # Dateigroessen stehen deutsch in der Vorlage; en, ja und ar schreiben den Punkt.
+    if kuerzel in ("en", "ja", "ar"):
+        seite = re.sub(r'(class="laden__groesse">\d+),(\d)', r"\1.\2", seite)
+
     seite = seite.replace("</body>", jsonld(kuerzel, texte, pfad, programm, fassung,
                                             vorlage_quelle)
                           + "</body>", 1)
@@ -1502,7 +1506,10 @@ def pruefe_seite(kuerzel, seite, texte, pfad="", rueckgrat=True,
     # Der Rueckgratsatz und der Medizinprodukt-Satz stehen wirklich im HTML —
     # nicht nur im Katalog. Ein Schluessel, den die Vorlage nicht mehr
     # auszeichnet, faellt hier auf.
-    for schluessel in (("fuss.merksatz", "fuss.recht") if rueckgrat else ()):
+    # Der Rueckgratsatz steht seit dem 26.12.2026 nur noch auf der Startseite:
+    # auf jeder Unterseite wiederholt las er sich wie eine Werbezeile.
+    pflicht = ("fuss.recht",) if pfad else ("fuss.merksatz", "fuss.recht")
+    for schluessel in (pflicht if rueckgrat else ()):
         stueck = texte.get(schluessel, "")
         probe = html.escape(stueck, quote=False) if schluessel == "fuss.merksatz" else stueck
         if probe and probe not in seite:

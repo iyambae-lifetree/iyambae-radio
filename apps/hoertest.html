@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title data-text="hoer.seite.titel">Hörst du den Unterschied zwischen 432 und 440 Hz? — Blindtest</title>
-<meta name="description" data-inhalt="hoer.seite.beschreibung" content="Ein Blindtest in zwei Runden: erst 432 gegen 440 Hz, dann 432 gegen 433. Derselbe Ausschnitt, zufällige Reihenfolge, fünf Durchgänge. Du erfährst, was du wirklich hörst — und was die Zahl damit zu tun hat. Kostenlos, ohne Konto.">
+<title data-text="hoer.seite.titel">Hörst du den Unterschied zwischen 432 und 440 Hz? Blindtest</title>
+<meta name="description" data-inhalt="hoer.seite.beschreibung" content="Ein Blindtest in zwei Runden: erst 432 gegen 440 Hz, dann 432 gegen 433. Derselbe Ausschnitt, zufällige Reihenfolge, fünf Durchgänge. Du erfährst, was du wirklich hörst, und was die Zahl damit zu tun hat. Kostenlos, ohne Konto.">
 <meta name="theme-color" content="#0A0908">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IYAMBAE Tuner">
-<meta property="og:title" data-inhalt="hoer.seite.titel" content="Hörst du den Unterschied zwischen 432 und 440 Hz? — Blindtest">
-<meta property="og:description" data-inhalt="hoer.seite.beschreibung" content="Ein Blindtest in zwei Runden: erst 432 gegen 440 Hz, dann 432 gegen 433. Derselbe Ausschnitt, zufällige Reihenfolge, fünf Durchgänge. Du erfährst, was du wirklich hörst — und was die Zahl damit zu tun hat. Kostenlos, ohne Konto.">
+<meta property="og:title" data-inhalt="hoer.seite.titel" content="Hörst du den Unterschied zwischen 432 und 440 Hz? Blindtest">
+<meta property="og:description" data-inhalt="hoer.seite.beschreibung" content="Ein Blindtest in zwei Runden: erst 432 gegen 440 Hz, dann 432 gegen 433. Derselbe Ausschnitt, zufällige Reihenfolge, fünf Durchgänge. Du erfährst, was du wirklich hörst, und was die Zahl damit zu tun hat. Kostenlos, ohne Konto.">
 <meta property="og:url" content="https://apps.iyambae.fm/de/hoertest/">
 <meta property="og:locale" content="de">
 <meta name="twitter:card" content="summary">
@@ -25,7 +25,7 @@
 /* Nur diese Seite. Das Gerüst steht in /assets/werkzeug.css. */
 /* ── Der Prüfstand ───────────────────────────────────────────────── */
 .stand { border: 1px solid var(--kante-hell); border-radius: 3px; background: var(--grund-hoch); padding: clamp(1.2rem, 4vw, 2rem); }
-.stand__runde { font-family: var(--daten); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--akzent); }
+.stand__runde { font-family: var(--daten); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--akzent); }
 .stand__frage { font-family: var(--anzeige); font-size: clamp(1.3rem, 4vw, 1.8rem); margin: .3rem 0 .2rem; }
 .stand__lage { font-family: var(--daten); font-size: .72rem; color: var(--leiser); }
 
@@ -96,9 +96,8 @@
 <main>
 
 <section class="rahmen teil">
-  <p class="eyebrow" data-text="hoer.eyebrow">Blindtest · zwei Runden · kostenlos</p>
   <h1 data-text="hoer.titel">Hörst du den Unterschied?</h1>
-  <p class="vorwort" data-html="hoer.vorwort">Zweimal derselbe Ausschnitt, verschieden gestimmt, die Reihenfolge gewürfelt. Du sagst, welcher tiefer klingt. <strong>Fünf Durchgänge je Runde</strong> — und am Ende steht da, was das Ergebnis wert ist.</p>
+  <p class="vorwort" data-html="hoer.vorwort">Zweimal derselbe Ausschnitt, verschieden gestimmt, die Reihenfolge gewürfelt. Du sagst, welcher tiefer klingt. <strong>Fünf Durchgänge je Runde</strong>, und am Ende steht da, was das Ergebnis wert ist.</p>
 
   <div class="stand" id="stand">
     <p class="stand__runde" id="rundeName" data-text="hoer.stand.runde">Runde 1 von 2</p>
@@ -122,13 +121,13 @@
     </div>
 
     <div class="punkte" id="punkte" aria-hidden="true"></div>
-    <p class="hinweis" id="hinweis" data-text="hoer.hinweis.start">Hör dir beide an — so oft du magst. Kopfhörer helfen; Laptoplautsprecher geben tiefe Töne kaum wieder.</p>
+    <p class="hinweis" id="hinweis" data-text="hoer.hinweis.start">Hör dir beide an, so oft du magst. Kopfhörer helfen; Laptoplautsprecher geben tiefe Töne kaum wieder.</p>
 
     <div class="ergebnis" id="ergebnis" tabindex="-1" hidden>
       <p class="ergebnis__zahl" id="ergebnisZahl"></p>
       <p class="ergebnis__satz" id="ergebnisSatz"></p>
       <p class="ergebnis__zufall" id="ergebnisZufall"></p>
-      <p class="ergebnis__placebo" data-html="hoer.placebo"><strong>Vielleicht ist es Placebo.</strong> Das ist kein Einwand gegen das Hören — es ist der Grund, warum hier ein Blindtest steht und keine Behauptung.</p>
+      <p class="ergebnis__placebo" data-html="hoer.placebo"><strong>Vielleicht ist es Placebo.</strong> Genau das kannst du hier für dich herausfinden.</p>
 
       <!-- Erscheint nur, wenn es eine Gegenstelle gibt. Ohne sie bleibt es
            verborgen, und es wird nichts erhoben — siehe rueckmeldung.mjs. -->
@@ -137,10 +136,10 @@
           <input type="checkbox" id="rueckHaken">
           <span>
             <span class="rueck__frage" data-text="rueck.frage.test">Dieses Ergebnis anonym in unsere Statistik?</span>
-            <span class="rueck__dazu" data-html="rueck.dazu.test">Gesendet werden die Runde und die Zahl der Treffer. <strong>Nichts über dich, keine Kennung, kein Plätzchen.</strong> Auch ein Ergebnis auf Ratewahrscheinlichkeit zählt — gerade das.</span>
+            <span class="rueck__dazu" data-html="rueck.dazu.test">Gesendet werden die Runde und die Zahl der Treffer. <strong>Nichts über dich, keine Kennung, kein Plätzchen.</strong> Auch ein Ergebnis auf Ratewahrscheinlichkeit zählt, gerade das.</span>
           </span>
         </label>
-        <p class="rueck__danke" id="rueckDanke" hidden data-text="rueck.danke">Angekommen. Danke — daraus wird die Zahl, die hier eines Tages steht.</p>
+        <p class="rueck__danke" id="rueckDanke" hidden data-text="rueck.danke">Angekommen. Danke. Daraus wird die Zahl, die hier eines Tages steht.</p>
       </div>
       <button class="weiter" id="weiter" type="button"></button>
     </div>
@@ -148,44 +147,41 @@
 </section>
 
 <section class="rahmen teil teil--linie">
-  <h2 data-text="hoer.wie.titel">Was hier gemessen wird — und was nicht</h2>
+  <h2 data-text="hoer.wie.titel">Was hier gemessen wird und was nicht</h2>
 
   <div class="frage">
     <p class="frage__titel" data-text="hoer.wie.r1.titel">Runde 1: 432 gegen 440 Hz</p>
-    <p data-html="hoer.wie.r1.text"><strong>31,8 Cent Unterschied</strong> — knapp ein Drittel Halbton. Die Schwelle, ab der Menschen zwei Tonhöhen im direkten Vergleich unterscheiden, liegt bei etwa 3 bis 12 Cent, je nach Übung. <strong>Fast jeder besteht diese Runde</strong>, und das ist keine Einbildung, sondern Physik.</p>
+    <p data-html="hoer.wie.r1.text"><strong>31,8 Cent Unterschied</strong>, knapp ein Drittel Halbton. Die Schwelle, ab der Menschen zwei Tonhöhen im direkten Vergleich unterscheiden, liegt bei etwa 3 bis 12 Cent, je nach Übung. <strong>Fast jeder besteht diese Runde</strong>.</p>
   </div>
 
   <div class="frage">
     <p class="frage__titel" data-text="hoer.wie.r2.titel">Runde 2: 432 gegen 433 Hz</p>
-    <p data-html="hoer.wie.r2.text"><strong>4,0 Cent</strong> — an der Schwelle. Diese Runde beantwortet die eigentliche Frage: Hat die <em>Zahl</em> 432 einen eigenen Klang, oder hört man nur, dass etwas tiefer ist? Wer 432 als besonders erlebt, müsste sie von 433 unterscheiden können.</p>
+    <p data-html="hoer.wie.r2.text"><strong>4,0 Cent</strong>, an der Schwelle. Diese Runde beantwortet die eigentliche Frage: Hat die <em>Zahl</em> 432 einen eigenen Klang, oder hört man nur, dass etwas tiefer ist? Wer 432 als besonders erlebt, müsste sie von 433 unterscheiden können.</p>
   </div>
 
   <div class="frage">
     <p class="frage__titel" data-text="hoer.wie.sauber.titel">Warum der Test sauber ist</p>
-    <p data-html="hoer.wie.sauber.text"><strong>Beide Ausschnitte laufen durch denselben Rechenkern</strong> — auch der auf 440, mit Faktor 1,0. Sonst hörte man die Bearbeitung statt der Tonhöhe, und das wäre der eigentliche Verräter.</p>
-    <p data-html="hoer.wie.sauber.pegel">Der Lautstärkeunterschied ist nachgemessen und liegt bei <strong>0,03 dB</strong> zwischen 432 und 440, bei <strong>0,01 dB</strong> zwischen 432 und 433. Das ist weit unter allem, was ein Mensch hört — es gibt also nichts zu verraten außer der Tonhöhe. Lautstärke ist der häufigste stille Betrug bei Hörtests: Menschen halten das Lautere für das Bessere.</p>
+    <p data-html="hoer.wie.sauber.text"><strong>Beide Ausschnitte laufen durch denselben Rechenkern</strong>, auch der auf 440, mit Faktor 1,0. Sonst hörte man die Bearbeitung statt der Tonhöhe, und das wäre der eigentliche Verräter.</p>
+    <p data-html="hoer.wie.sauber.pegel">Der Lautstärkeunterschied ist nachgemessen und liegt bei <strong>0,03 dB</strong> zwischen 432 und 440, bei <strong>0,01 dB</strong> zwischen 432 und 433. Das ist weit unter allem, was ein Mensch hört; es gibt also nichts zu verraten außer der Tonhöhe. Lautstärke ist der häufigste stille Betrug bei Hörtests: Menschen halten das Lautere für das Bessere.</p>
     <p data-html="hoer.wie.sauber.zufall">Die Reihenfolge wird bei jedem Durchgang neu gewürfelt, und die Auswertung sagt, was kleine Zahlen wert sind: Fünf von fünf richtig kommen durch reines Raten in <strong>3,1 %</strong> der Fälle vor, vier von fünf oder besser in <strong>18,8 %</strong>.</p>
   </div>
 
   <div class="frage">
     <p class="frage__titel" data-text="hoer.wie.ehrlich.titel">Was ein Ergebnis nicht beweist</p>
-    <p data-html="hoer.wie.ehrlich.text">Fünf Durchgänge sind fünf Durchgänge. Wer in Runde 2 alles trifft, hat vielleicht ein sehr feines Gehör — oder Glück gehabt. Und wer daneben liegt, hört deshalb nicht schlecht: <strong>4 Cent sind für die meisten Menschen zu wenig.</strong> Der Test sagt etwas über diesen Nachmittag, nicht über dich.</p>
+    <p data-html="hoer.wie.ehrlich.text">Fünf Durchgänge sind fünf Durchgänge. Wer in Runde 2 alles trifft, hat vielleicht ein sehr feines Gehör, oder Glück gehabt. Und wer daneben liegt, hört deshalb nicht schlecht: <strong>4 Cent sind für die meisten Menschen zu wenig.</strong> Der Test sagt etwas über diesen Nachmittag, nicht über dich.</p>
     <p data-html="hoer.wie.ehrlich.geschmack">Und er sagt nichts darüber, was dir <em>besser gefällt</em>. Das ist eine andere Frage, sie ist eine Geschmacksfrage, und sie beantwortest nur du.</p>
   </div>
 </section>
 
 <section class="rahmen teil teil--linie">
   <h2 data-text="hoer.danach.titel">Und danach?</h2>
-  <p data-html="hoer.danach.text">Wenn du wissen willst, worauf deine <em>eigene</em> Musik steht, <a href="/de/stimmung/">miss sie</a> — kostenlos, im Browser, nichts wird hochgeladen. Und wenn du sie dauerhaft anders hören willst, tut das der <a href="/de/">IYAMBAE Tuner</a>: für alles, was aus deinen Lautsprechern kommt, ohne eine Datei anzufassen.</p>
+  <p data-html="hoer.danach.text">Wenn du wissen willst, worauf deine <em>eigene</em> Musik steht, <a href="/de/stimmung/">miss sie</a>: kostenlos, im Browser, nichts wird hochgeladen. Und wenn du sie dauerhaft anders hören willst, tut das der <a href="/de/">IYAMBAE Tuner</a>: für alles, was aus deinen Lautsprechern kommt, ohne eine Datei anzufassen.</p>
 </section>
 
 </main>
 
 <footer class="fuss">
   <div class="rahmen">
-    <blockquote class="merksatz" data-text="fuss.merksatz">
-      Wir versprechen dir keine Wirkung. Wir geben dir einen Regler.
-    </blockquote>
     <nav class="fuss__werkzeuge">
       <span class="fuss__werkzeuge-titel" data-text="werk.titel">Alles hier</span>
       <a href="/de/" data-text="werk.tuner">Der Tuner</a>
@@ -203,7 +199,7 @@
       Heilmittel. Er verändert Tonhöhe, sonst nichts.
     </p>
     <div class="fuss__reihe">
-      <span data-text="fuss.zeile">IYAMBAE — kuratiertes Webradio und Werkzeuge fürs Hören.</span>
+      <span data-text="fuss.zeile">IYAMBAE: kuratiertes Webradio und Werkzeuge fürs Hören.</span>
       <nav class="fuss__wege">
         <a href="https://iyambae.fm">iyambae.fm</a>
         <a href="https://iyambae.fm/recht/impressum/" data-text="fuss.impressum">Impressum</a>
@@ -352,7 +348,7 @@ async function bereite() {
   puffer['440'] = await rechne(stueck, 440 / quelle);
   puffer['432'] = await rechne(stueck, 432 / quelle);
   puffer['433'] = await rechne(stueck, 433 / quelle);
-  el('hinweis').textContent = wort('start', 'Hör dir beide an — so oft du magst.');
+  el('hinweis').textContent = wort('start', 'Hör dir beide an, so oft du magst.');
 }
 
 function spiele(welche) {
@@ -437,14 +433,14 @@ function zeigeErgebnis() {
   const gut = treffer >= 4;
   if (runde === 0) {
     el('ergebnisSatz').innerHTML = gut
-      ? satz('r1gut', 'Du hörst 31,8 Cent — knapp ein Drittel Halbton. <strong>Das bildest du dir nicht ein.</strong> Fast jeder besteht diese Runde.')
-      : satz('r1mau', 'Diese Runde besteht fast jeder. Wenn sie hier hakt, liegt es meist an den Lautsprechern — <strong>versuch es mit Kopfhörern.</strong>');
-    el('weiter').textContent = wort('weiterR2', 'Weiter zu Runde 2 — 432 gegen 433');
+      ? satz('r1gut', 'Du hörst 31,8 Cent, knapp ein Drittel Halbton. <strong>Das bildest du dir nicht ein.</strong> Fast jeder besteht diese Runde.')
+      : satz('r1mau', 'Diese Runde besteht fast jeder. Wenn sie hier hakt, liegt es meist an den Lautsprechern: <strong>versuch es mit Kopfhörern.</strong>');
+    el('weiter').textContent = wort('weiterR2', 'Weiter zu Runde 2: 432 gegen 433');
     el('weiter').onclick = () => { runde = 1; durchgang = 0; treffer = 0; starteRunde(); };
   } else {
     el('ergebnisSatz').innerHTML = gut
-      ? satz('r2gut', '<strong>Vier Cent.</strong> Das ist bemerkenswert — und selten. Bei fünf Durchgängen kann es auch Glück gewesen sein; die Zahl darunter sagt, wie oft.')
-      : satz('r2mau', '<strong>Der Unterschied ist hörbar. Die genaue Zahl ist es nicht.</strong> Vier Cent liegen für die meisten Menschen unter der Schwelle — und das ist der ehrliche Befund: Man hört, dass etwas tiefer ist. Dass es ausgerechnet 432,0 ist, hört niemand.');
+      ? satz('r2gut', '<strong>Vier Cent.</strong> Das ist bemerkenswert, und selten. Bei fünf Durchgängen kann es auch Glück gewesen sein; die Zahl darunter sagt, wie oft.')
+      : satz('r2mau', '<strong>Der Unterschied ist hörbar. Die genaue Zahl ist es nicht.</strong> Vier Cent liegen für die meisten Menschen unter der Schwelle: Man hört, dass etwas tiefer ist. Dass es ausgerechnet 432,0 ist, hört niemand.');
     el('weiter').textContent = wort('nochmal', 'Noch einmal von vorn');
     el('weiter').onclick = () => { runde = 0; durchgang = 0; treffer = 0; starteRunde(); };
   }
@@ -503,17 +499,17 @@ rueck.kaestchen(
      und übersetzen kann — wie beim Messwerkzeug. -->
 <div hidden>
   <span data-wort="laedt" data-text="hoer.wort.laedt">Wird vorbereitet …</span>
-  <span data-wort="start" data-text="hoer.wort.start">Hör dir beide an — so oft du magst.</span>
+  <span data-wort="start" data-text="hoer.wort.start">Hör dir beide an, so oft du magst.</span>
   <span data-wort="fehler" data-text="hoer.wort.fehler">Der Ton lässt sich in diesem Browser nicht vorbereiten. Versuch es in einem anderen.</span>
   <span data-wort="runde" data-text="hoer.wort.runde">Runde {n} von 2</span>
   <span data-wort="lage" data-text="hoer.wort.lage">Durchgang {n} von {ganz}</span>
   <span data-wort="vonN" data-text="hoer.wort.vonN">{t} von {n} richtig</span>
   <span data-wort="zufallSatz" data-text="hoer.wort.zufallSatz">So gut oder besser rät man in {p} % der Fälle blind.</span>
-  <span data-wort="r1gut" data-html="hoer.wort.r1gut">Du hörst 31,8 Cent — knapp ein Drittel Halbton. <strong>Das bildest du dir nicht ein.</strong> Fast jeder besteht diese Runde.</span>
-  <span data-wort="r1mau" data-html="hoer.wort.r1mau">Diese Runde besteht fast jeder. Wenn sie hier hakt, liegt es meist an den Lautsprechern — <strong>versuch es mit Kopfhörern.</strong></span>
-  <span data-wort="r2gut" data-html="hoer.wort.r2gut"><strong>Vier Cent.</strong> Das ist bemerkenswert — und selten. Bei fünf Durchgängen kann es auch Glück gewesen sein; die Zahl darunter sagt, wie oft.</span>
-  <span data-wort="r2mau" data-html="hoer.wort.r2mau"><strong>Der Unterschied ist hörbar. Die genaue Zahl ist es nicht.</strong> Vier Cent liegen für die meisten Menschen unter der Schwelle — und das ist der ehrliche Befund: Man hört, dass etwas tiefer ist. Dass es ausgerechnet 432,0 ist, hört niemand.</span>
-  <span data-wort="weiterR2" data-text="hoer.wort.weiterR2">Weiter zu Runde 2 — 432 gegen 433</span>
+  <span data-wort="r1gut" data-html="hoer.wort.r1gut">Du hörst 31,8 Cent, knapp ein Drittel Halbton. <strong>Das bildest du dir nicht ein.</strong> Fast jeder besteht diese Runde.</span>
+  <span data-wort="r1mau" data-html="hoer.wort.r1mau">Diese Runde besteht fast jeder. Wenn sie hier hakt, liegt es meist an den Lautsprechern: <strong>versuch es mit Kopfhörern.</strong></span>
+  <span data-wort="r2gut" data-html="hoer.wort.r2gut"><strong>Vier Cent.</strong> Das ist bemerkenswert, und selten. Bei fünf Durchgängen kann es auch Glück gewesen sein; die Zahl darunter sagt, wie oft.</span>
+  <span data-wort="r2mau" data-html="hoer.wort.r2mau"><strong>Der Unterschied ist hörbar. Die genaue Zahl ist es nicht.</strong> Vier Cent liegen für die meisten Menschen unter der Schwelle: Man hört, dass etwas tiefer ist. Dass es ausgerechnet 432,0 ist, hört niemand.</span>
+  <span data-wort="weiterR2" data-text="hoer.wort.weiterR2">Weiter zu Runde 2: 432 gegen 433</span>
   <span data-wort="nochmal" data-text="hoer.wort.nochmal">Noch einmal von vorn</span>
 </div>
 
