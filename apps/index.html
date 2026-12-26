@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title data-text="seite.titel">IYAMBAE Tuner — Spotify in 432 Hz, ohne eine Datei umzuwandeln</title>
-<meta name="description" data-inhalt="seite.beschreibung" content="Tuner für macOS, Windows und Linux. Stimmt den gesamten Systemton in Echtzeit auf 432 Hz um, ohne Tempoänderung und ohne Konvertieren — für macOS gratis und ohne Ablauf. Wir versprechen keine Wirkung. Wir geben dir einen Regler.">
+<title data-text="seite.titel">IYAMBAE Tuner: Spotify in 432 Hz, ohne eine Datei umzuwandeln</title>
+<meta name="description" data-inhalt="seite.beschreibung" content="Tuner für macOS, Windows und Linux. Stimmt den gesamten Systemton in Echtzeit auf 432 Hz um, ohne Tempoänderung und ohne Konvertieren. Für macOS gratis und ohne Ablauf.">
 <meta name="theme-color" content="#0A0908">
 
 <!-- Vorschau in Foren und Boten. Der Anlass ist unmittelbar: Wer diese
@@ -14,8 +14,8 @@
      og:locale setzt Scripts/baue-apps-sprachen.py je Sprache. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IYAMBAE Tuner">
-<meta property="og:title" data-inhalt="seite.titel" content="IYAMBAE Tuner — Spotify in 432 Hz, ohne eine Datei umzuwandeln">
-<meta property="og:description" data-inhalt="seite.beschreibung" content="Tuner für macOS, Windows und Linux. Stimmt den gesamten Systemton in Echtzeit auf 432 Hz um, ohne Tempoänderung und ohne Konvertieren — für macOS gratis und ohne Ablauf. Wir versprechen keine Wirkung. Wir geben dir einen Regler.">
+<meta property="og:title" data-inhalt="seite.titel" content="IYAMBAE Tuner: Spotify in 432 Hz, ohne eine Datei umzuwandeln">
+<meta property="og:description" data-inhalt="seite.beschreibung" content="Tuner für macOS, Windows und Linux. Stimmt den gesamten Systemton in Echtzeit auf 432 Hz um, ohne Tempoänderung und ohne Konvertieren. Für macOS gratis und ohne Ablauf.">
 <meta property="og:url" content="https://apps.iyambae.fm/de/">
 <meta property="og:locale" content="de">
 <meta name="twitter:card" content="summary">
@@ -190,12 +190,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 }
 strong { font-weight: 600; }
 
-.eyebrow {
-  font-family: var(--daten); font-size: .72rem; letter-spacing: .22em;
-  text-transform: uppercase; color: var(--akzent); margin: 0 0 1.3rem;
-  font-weight: 400;
-}
-
 /* ── Kopfleiste ──────────────────────────────────────────────────── */
 .kopfleiste {
   position: sticky; top: 0; z-index: 30;
@@ -269,33 +263,15 @@ strong { font-weight: 600; }
   line-height: 1.02; letter-spacing: -.015em;
   margin: 0 0 1rem; text-wrap: balance;
 }
-.aufmacher h1 em {
-  font-style: italic;
-  /* Der eine grosse Moment der Seite. Der Verlauf laeuft durch die
-     Schrift, nicht dahinter — deshalb background-clip und nicht etwa
-     ein Kasten. Faellt der Browser darauf zurueck, bleibt die Farbe
-     lesbar stehen (color unter dem transparenten Text). */
-  color: var(--akzent-hell);
-  background: var(--regenbogen);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-@supports not (background-clip: text) {
-  .aufmacher h1 em { -webkit-text-fill-color: currentColor; color: var(--akzent-hell); }
-}
+.aufmacher h1 em { font-style: italic; color: var(--akzent-hell); }
 
 .aufmacher__vorwort {
   font-size: clamp(1.02rem, 2vw, 1.2rem);
   color: var(--leise); max-width: 30rem; margin: 0 0 1rem;
 }
 
-/* Der Claim. Leiser als das Vorwort, mit einer Kante an der Leseseite —
-   er ist ein Nachsatz, kein zweiter Aufmacher. */
 .aufmacher__claim {
-  font-size: .96rem; color: var(--leiser); max-width: 30rem;
-  margin: 0 0 2rem; padding-inline-start: .9rem;
-  border-inline-start: 2px solid var(--kante-hell);
+  font-size: .96rem; color: var(--leise); max-width: 30rem; margin: 0;
 }
 .aufmacher__claim strong { color: var(--leise); }
 
@@ -416,18 +392,10 @@ html:not([data-os])   .fuer--alle { display: var(--fuer-anzeige, block); }
 }
 
 /* ── Was es tut, in drei Zeilen ──────────────────────────────────── */
-.dreizeiler {
-  display: grid; gap: 1px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: var(--kante); border: 1px solid var(--kante);
-}
-@media (max-width: 58rem) { .dreizeiler { grid-template-columns: minmax(0, 1fr); } }
-.dreizeiler > div { background: var(--grund); padding: 1.5rem 1.6rem; }
-.dreizeiler h3 {
-  font-family: var(--anzeige); font-weight: 400; font-size: 1.5rem;
-  margin: 0 0 .4rem; color: var(--text); line-height: 1.1;
-}
-.dreizeiler p { margin: 0; font-size: .92rem; color: var(--leise); }
+.dreizeiler > div { border-top: 1px solid var(--kante); padding-block: 1.2rem; }
+.dreizeiler > div:last-child { border-bottom: 1px solid var(--kante); }
+.dreizeiler h3 { font-weight: 600; font-size: 1.1rem; margin: 0 0 .25rem; color: var(--text); }
+.dreizeiler p { margin: 0; color: var(--leise); }
 
 /* Der Ersatz fuer die Probe, wenn kein Skript laeuft.
 
@@ -475,7 +443,7 @@ h2 {
   font-size: clamp(1.9rem, 4.6vw, 3.1rem); line-height: 1.05;
   letter-spacing: -.012em; margin: 0 0 1.2rem; text-wrap: balance;
 }
-h2 em { font-style: italic; color: var(--akzent-hell); }
+h2 em { font-style: normal; color: inherit; }
 .teil p { color: var(--leise); margin: 0 0 1.1rem; }
 .teil p:last-child { margin-bottom: 0; }
 .teil strong { color: var(--text); font-weight: 500; }
@@ -625,7 +593,6 @@ input[type="range"]::-moz-range-thumb {
 .klappe:not([open]).papier { padding-block: .6rem; }
 .klappe > .klappe__griff .eng > * { margin: 0; }
 .klappe > .klappe__griff h2 { flex: 1 1 auto; }
-.klappe > .klappe__griff .eyebrow { flex: 0 0 auto; }
 
 /* Das Zeichen sagt den Zustand, nicht die Handlung. Ein Wort wie
    „aufklappen" saehe aus wie ein Knopf und muesste uebersetzt werden;
@@ -663,7 +630,6 @@ input[type="range"]::-moz-range-thumb {
   margin-top: .7rem; font-size: .76rem; line-height: 1.5; color: var(--leiser);
 }
 
-.holzone { grid-column: 1 / -1; }
 .plattformen {
   display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.8rem;
 }
@@ -767,41 +733,28 @@ html[data-os="linux"] .plattform--wartet[data-fuer="linux"] .plattform__zeichen 
 @media (max-width: 40rem) { .aufmacher .sicht canvas { height: 118px; } }
 
 /* ── Downloadkarten ──────────────────────────────────────────────── */
-.karten {
-  display: grid; gap: 1px; margin-top: 2.2rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: var(--kante); border: 1px solid var(--kante);
-}
-@media (max-width: 62rem) { .karten { grid-template-columns: minmax(0, 1fr); } }
+.karten { margin-top: 1.6rem; display: grid; }
 .karte {
-  background: var(--grund); padding: clamp(1.4rem, 3vw, 2rem);
-  display: flex; flex-direction: column; gap: .8rem;
+  display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1rem 2.5rem;
+  padding-block: clamp(1.6rem, 3vw, 2.2rem); border-top: 1px solid var(--kante);
 }
-/* Die Karte, an der etwas dran ist, trägt mehr Licht. Ein Akzent, der auf
-   allen dreien läge, wäre keiner. */
-.karte--bereit { background: var(--grund-hoch); }
-
-.karte__kopf { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+@media (max-width: 52rem) { .karte { grid-template-columns: minmax(0, 1fr); } }
+.karte__kopf { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
 .karte__name {
   font-family: var(--anzeige); font-weight: 400;
-  font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: .95;
-  color: var(--text); letter-spacing: -.01em;
+  font-size: clamp(1.9rem, 4vw, 2.4rem); line-height: 1; color: var(--text);
 }
-.karte--bereit .karte__name { color: var(--akzent-hell); }
-.karte__wofuer {
-  font-family: var(--daten); font-size: .72rem; letter-spacing: .1em;
-  color: var(--leiser); white-space: nowrap;
-}
-.karte__was { margin: 0; font-size: .92rem; color: var(--leise); }
-.karte__was + .karte__was { margin-top: -.2rem; }
-.karte__fuellen { flex: 1 1 auto; }
-.karte__tat { display: flex; flex-direction: column; gap: .55rem; }
+.karte__wofuer { font-size: .88rem; line-height: 1.5; color: var(--leise); }
+.karte__rumpf { max-width: 44rem; }
+.karte__was { margin: 0 0 .8rem; color: var(--leise); }
+.karte__tat { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+.holen__stand { margin: 0; }
 
 .laden {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   text-decoration: none; padding: .85rem 1.15rem;
   font-family: var(--daten); font-size: .78rem; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase;
+  letter-spacing: .01em; min-height: 44px;
   color: var(--nacht); background: var(--akzent-hell);
   border: 1px solid var(--akzent-hell);
   transition: background .18s, border-color .18s;
@@ -837,8 +790,7 @@ html[data-os="linux"] .plattform--wartet[data-fuer="linux"] .plattform__zeichen 
    aussieht als die daneben. */
 .karte__deins {
   --fuer-anzeige: inline-block; align-self: flex-start;
-  font-family: var(--daten); font-size: .72rem; letter-spacing: .16em;
-  text-transform: uppercase; font-weight: 700;
+  font-family: var(--daten); font-size: .76rem; font-weight: 700;
   color: var(--nacht); background: var(--akzent-hell); padding: .22rem .55rem;
 }
 
@@ -869,11 +821,7 @@ html[data-os="win"]   .karte--win   { order: -1; }
 }
 @media (max-width: 56rem) { .hinterher { grid-template-columns: minmax(0, 1fr); } }
 
-.hinterher h3 {
-  font-family: var(--daten); font-size: .72rem; letter-spacing: .18em;
-  text-transform: uppercase; color: var(--akzent); font-weight: 400;
-  margin: 0 0 1rem;
-}
+.hinterher h3 { font-size: 1.1rem; font-weight: 600; color: var(--text); margin: 0 0 1rem; }
 
 .schritte ol { list-style: none; margin: 0; padding: 0; counter-reset: schritt; }
 .schritte li {
@@ -914,25 +862,23 @@ html[data-os="win"]   .karte--win   { order: -1; }
 
    Deshalb steht unter jeder Zahl nicht nur, was sie ist, sondern WARUM
    sie zählt. Eine Zahl ohne Folge ist Angeberei. */
-.beweise {
-  list-style: none; margin: clamp(2rem, 5vw, 3rem) 0 0; padding: 0;
-  display: grid; gap: 1px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: var(--kante); border: 1px solid var(--kante);
-}
-@media (max-width: 62rem) { .beweise { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 40rem) { .beweise { grid-template-columns: minmax(0, 1fr); } }
+.beweise { list-style: none; margin: clamp(1.4rem, 4vw, 2rem) 0 0; padding: 0; max-width: 52rem; }
 .beweise li {
-  background: var(--grund); padding: 1.5rem clamp(1.2rem, 3vw, 1.6rem);
-  display: flex; flex-direction: column; gap: .35rem;
+  display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 1.6rem; row-gap: .2rem;
+  padding-block: 1.1rem; border-top: 1px solid var(--kante);
 }
-.beweise b {
-  font-family: var(--daten); font-weight: 700; line-height: 1;
-  font-size: clamp(1.85rem, 4.2vw, 2.4rem); letter-spacing: -.02em;
+.beweise li > b {
+  grid-row: 1 / span 2;
+  font-family: var(--daten); font-weight: 700; font-size: 1.15rem; line-height: 1.4;
   color: var(--akzent-hell); font-variant-numeric: tabular-nums;
 }
-.beweise strong { font-size: .88rem; color: var(--text); font-weight: 600; line-height: 1.35; }
-.beweise span { font-size: .86rem; color: var(--leise); }
+.beweise li > strong { color: var(--text); font-weight: 600; }
+.beweise li > span { grid-column: 2; font-size: .94rem; color: var(--leise); }
+@media (max-width: 40rem) {
+  .beweise li { grid-template-columns: minmax(0, 1fr); }
+  .beweise li > b { grid-row: auto; }
+  .beweise li > span { grid-column: 1; }
+}
 
 /* Das gerechnete Bild schliesst die Leiste ab — es IST eine Rechnung
    und gehört damit zum Beweis, nicht zum Aufmacher. */
@@ -954,11 +900,10 @@ html[data-os="win"]   .karte--win   { order: -1; }
   padding-block: clamp(3rem, 8vw, 5.5rem);
 }
 .papier h2 { color: var(--tinte); }
-.papier h2 em { color: var(--tinte-akzent); font-style: italic; }
+.papier h2 em { color: inherit; font-style: normal; }
 .papier p { color: var(--tinte-leise); margin: 0 0 1.1rem; }
 .papier p:last-child { margin-bottom: 0; }
 .papier strong { color: var(--tinte); font-weight: 600; }
-.papier .eyebrow { color: var(--tinte-akzent); }
 .papier a { color: var(--tinte-akzent); }
 .papier a:focus-visible, .papier summary:focus-visible {
   outline: 2px solid var(--tinte-akzent); outline-offset: 3px;
@@ -1213,10 +1158,8 @@ html[data-os="win"]   .karte--win   { order: -1; }
 .fremd p { margin: .35rem 0 0; font-size: .86rem; color: var(--leiser); }
 
 .merksatz {
-  margin: 0 0 1.4rem; padding-inline-start: 1.5rem;
-  border-inline-start: 2px solid var(--akzent);
-  font-family: var(--anzeige); font-style: italic;
-  font-size: clamp(1.3rem, 3.4vw, 1.9rem); line-height: 1.3; color: var(--text);
+  margin: 0 0 1.4rem;
+  font-family: var(--anzeige); font-size: clamp(1.3rem, 3.4vw, 1.9rem); line-height: 1.3; color: var(--text);
 }
 
 /* `overflow-wrap: anywhere` steht hier, weil eine apt-Zeile länger ist als
@@ -1337,7 +1280,6 @@ code {
    der Skala, die Dateigrößen —, bleibt die Sperrung stehen; sie ist dort
    Teil des Entwurfs und stört niemanden.
 */
-[dir="rtl"] .eyebrow,
 [dir="rtl"] .kopfknopf,
 [dir="rtl"] .sprachwahl__knopf,
 [dir="rtl"] .grossknopf__tat,
@@ -1482,9 +1424,9 @@ code {
 .umfrage__danke .umfrage__frage { margin-bottom: .6rem; }
 .umfrage__fehler { color: #E08B6A; font-size: .85rem; margin-top: .8rem; }
 .fuss__werkzeuge { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.1rem; margin: 0 0 1.4rem; }
-.fuss__werkzeuge-titel { font-family: var(--daten); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--leiser); }
-.fuss__werkzeuge a { font-size: .86rem; color: var(--leise); text-decoration: none; border-bottom: 1px solid var(--kante); }
-.fuss__werkzeuge a:hover { color: var(--text); border-bottom-color: var(--akzent); }
+.fuss__werkzeuge-titel { font-size: .86rem; color: var(--leiser); }
+.fuss__werkzeuge a { font-size: .86rem; color: var(--leise); text-decoration: underline; text-decoration-color: var(--kante-hell); text-underline-offset: .3em; display: inline-block; padding-block: .3rem; }
+.fuss__werkzeuge a:hover { color: var(--text); text-decoration-color: var(--akzent); }
 
 /* ═══ NACHBESSERUNG 09.11.2026 ═════════════════════════════════════
    Aus zwei Impeccable-Prüfungen (4.5.0 und 4.8.1) der ganzen Seite.
@@ -1497,11 +1439,9 @@ code {
    daneben zerfiel in ein Wort je Zeile, und auf dem Telefon schob sie
    „Am Telefon geht es nicht" ganz aus dem Bild (Seite 744px breit). */
 .klappe > .klappe__griff .eng { flex-wrap: wrap; row-gap: .4rem; }
-.klappe > .klappe__griff .eyebrow { flex: 1 0 100%; min-width: 0; }
 .klappe > .klappe__griff h2 { flex: 1 1 0; min-width: 0; }
 
 /* Lesbare Mindestgrößen. Gemessen lagen Beschriftungen bei 9–11px. */
-.eyebrow            { font-size: .75rem; }
 .geraet__titel      { font-size: .74rem; }
 .ablesung__marke    { font-size: .72rem; }
 .ablesung__wert small { font-size: max(.5em, .72rem); }
@@ -1543,7 +1483,6 @@ html[data-os="linux"] .plattform--neben[data-fuer="linux"] {
   border-color: var(--kante-hell); background: transparent; order: 1;
 }
 html[data-os="linux"] .plattform--neben[data-fuer="linux"] .plattform__zeichen { color: var(--leise); }
-html[data-linux="rpm"] .plattform--neben[data-paket="rpm"] { order: 0; }
 
 /* Telefon: zuerst sagen, dass es hier nicht geht, und einen Weg zum
    Rechner anbieten. Die Kacheln bleiben, aber klein — vorher kamen
@@ -1581,6 +1520,59 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
 /* Das Tuner-Bild größer: Die grüne Zahl, auf die die Bildunterschrift
    zeigt, war bei 34rem Höhe kaum zu lesen. */
 .bildteil__bild--hoch { max-height: min(46rem, 85vh); }
+
+/* ═══ UMBAU 26.12.2026 ═════════════════════════════════════════════
+   Saemi-Ra: „Ich moechte kein KI-Slop mehr." Weg sind die gesperrten
+   Oberzeilen, der Verlaufstext, die Kachelraster und die Seitenbalken.
+   Der Aufmacher hat jetzt einen Hauptknopf statt sieben Kacheln.     */
+.aufmacher__satz { grid-template-rows: auto 1fr; }
+.aufmacher__text { grid-column: 1; grid-row: 1; }
+.holzone { grid-column: 1; grid-row: 2; margin-top: 0; }
+.aufmacher .geraet { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 64rem) {
+  .aufmacher__satz { grid-template-rows: none; }
+  .aufmacher__text, .holzone, .aufmacher .geraet { grid-column: 1; grid-row: auto; }
+}
+.plattformen { flex-direction: column; flex-wrap: nowrap; gap: .6rem; margin-top: 0; max-width: 30rem; }
+.plattform { flex: 0 0 auto; flex-direction: row; align-items: flex-start; gap: .9rem; padding: .85rem 1.1rem; }
+.plattform__zeichen { flex: none; margin-top: .1rem; filter: invert(.8); }
+.plattform__worte { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.plattform__tat { font-family: var(--grotesk); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.plattform__zusatz { font-size: .86rem; }
+.plattform__reife:empty { display: none; }
+.plattform--neben { display: none; }
+html[data-os="mac"]   .plattform:not([data-fuer="mac"]),
+html[data-os="win"]   .plattform:not([data-fuer="win"]),
+html[data-os="linux"] .plattform:not([data-fuer="linux"]) { display: none; }
+html[data-os="mac"]   .plattform--neben[data-fuer="mac"],
+html[data-os="linux"] .plattform--neben[data-fuer="linux"] { display: flex; }
+html[data-os="mac"]   .plattform[data-fuer="mac"]:not(.plattform--neben),
+html[data-os="win"]   .plattform[data-fuer="win"],
+html[data-os="linux"] .plattform[data-fuer="linux"]:not(.plattform--neben) {
+  background: var(--akzent-hell); border-color: var(--akzent-hell); color: var(--nacht);
+}
+html[data-os="mac"]   .plattform[data-fuer="mac"]:not(.plattform--neben):hover,
+html[data-os="win"]   .plattform[data-fuer="win"]:hover,
+html[data-os="linux"] .plattform[data-fuer="linux"]:not(.plattform--neben):hover { background: var(--akzent); border-color: var(--akzent); }
+html[data-os="mac"]   .plattform[data-fuer="mac"]:not(.plattform--neben) :is(.plattform__zusatz, .plattform__reife),
+html[data-os="win"]   .plattform[data-fuer="win"] :is(.plattform__zusatz, .plattform__reife),
+html[data-os="linux"] .plattform[data-fuer="linux"]:not(.plattform--neben) :is(.plattform__zusatz, .plattform__reife) { color: var(--nacht); border-color: currentColor; }
+html[data-os="mac"]   .plattform[data-fuer="mac"]:not(.plattform--neben) .plattform__zeichen,
+html[data-os="win"]   .plattform[data-fuer="win"] .plattform__zeichen,
+html[data-os="linux"] .plattform[data-fuer="linux"]:not(.plattform--neben) .plattform__zeichen { filter: none; }
+html[data-os="mobil"] .plattform { flex: 0 0 auto; }
+.nebenweg--andere a { display: inline-block; padding-block: .3rem; }
+
+.bildteil { display: grid; grid-template-columns: auto minmax(0, 30rem); gap: clamp(2rem, 6vw, 5rem); align-items: center; justify-content: start; }
+.bildteil__figur { margin: 0; max-width: 20rem; }
+.bildteil__bild--hoch { margin-inline: 0; max-height: 42rem; }
+@media (max-width: 52rem) { .bildteil { grid-template-columns: minmax(0, 1fr); } }
+.fuss__wege a { display: inline-block; padding-block: .4rem; }
+.klappe > .klappe__griff .eng { max-width: none; }
+.aufmacher .ablesung { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1rem; }
+.aufmacher .ablesung__marke { letter-spacing: .06em; }
+#messen p { max-width: 42rem; }
+#messen .grossknopf { margin-top: .8rem; }
 </style>
 </head>
 <body>
@@ -1616,11 +1608,10 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
      ═════════════════════════════════════════════════════════════ -->
 <section class="rahmen aufmacher">
   <div class="aufmacher__satz">
-    <div>
-      <p class="eyebrow" data-text="auf.eyebrow">Menüleisten-App · macOS · Windows · Linux</p>
+    <div class="aufmacher__text">
       <h1 data-html="auf.titel">Spotify in <em>432 Hz</em>. Ohne eine einzige Datei umzuwandeln.</h1>
       <p class="aufmacher__vorwort" data-text="auf.vorwort">
-        Netflix, YouTube, dein Player genauso. Der Tuner sitzt im Systemton —
+        Netflix, YouTube, dein Player genauso. Der Tuner sitzt im Systemton,
         nicht in der Datei.
       </p>
 
@@ -1640,6 +1631,109 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
       </p>
 
     </div>
+
+      <div class="holzone">
+        <!-- Je System ein Knopf fuer den Tuner, der Converter leiser darunter.
+             Ist das System erkannt, stehen hier nur dessen Knoepfe; sonst die
+             drei Tuner-Knoepfe. Alle Dateien und Pakete stehen in #holen. -->
+        <div class="plattformen">
+          <!-- Der Mac-Tuner, vom 26.10. bis 06.11.2026 ohne Datei.
+
+               Die oeffentliche Testfassung 0.29.0 lief am 31.10.2026 ab und
+               wurde bewusst nicht verlaengert; so lange stand hier ein
+               gedaempfter Weg zu uns. Seit 06.11.2026 die Gratisfassung: 432
+               und 440 Hz, Qualitaet „Ausgewogen“, ohne Ablauf; seit 0.33.0
+               (14.11.2026) die ersten 14 Tage mit allem, seit 0.34.0
+               (14.11.2026) danach 432 Hz nur 15 Minuten am Tag. Kein Preis,
+               kein Kaufknopf — verkauft wird erst mit Gewerbe und Impressum.
+               Sāmi-Ra hat dem am 05.11.2026 zugestimmt. -->
+          <a class="plattform" data-fuer="mac" href="/herunterladen/IYAMBAE-Tuner-Gratis-0.34.1.dmg">
+            <img class="plattform__zeichen" src="assets/plattform-mac.svg" alt="" width="24" height="24">
+            <span class="plattform__worte">
+            <span class="plattform__reife" data-reife="mac"></span>
+            <span class="plattform__tat" data-text="auf.mac.tat">Tuner für macOS laden</span>
+            <span class="plattform__zusatz" data-text="auf.mac.zusatz">2,3 MB, ab macOS 14.4. Gratis: 14 Tage alles, danach 15 Minuten 432 Hz am Tag.</span>
+            </span>
+          </a>
+          <!-- Der Converter, seit dem 13.09.2026 auf der Ladeseite.
+
+               Bis dahin lag er beglaubigt im Speicher, aber wer hierher kam,
+               sah nur den Tuner. Aufgefallen ist es, als eine andere Sitzung
+               nach den Produktadressen fragte und die Antwort lautete: Es
+               gibt nur einen direkten Dateiverweis.
+
+               Eigene Kachel statt eines zweiten Knopfes in der ersten: Es
+               sind zwei Programme mit zwei Zwecken, und die Unterzeile
+               sagt, welcher. Ohne Reifewort-Anker — das Reifewort kommt aus
+               fassungen.json und gilt dort je Plattform des Tuners. -->
+          <a class="plattform plattform--neben" data-fuer="mac" href="/herunterladen/IYAMBAE-Converter-Gratis-0.36.1.dmg">
+            <img class="plattform__zeichen" src="assets/plattform-mac.svg" alt="" width="24" height="24">
+            <span class="plattform__worte">
+            <span class="plattform__tat" data-text="auf.conv.tat">Converter für macOS laden</span>
+            <span class="plattform__zusatz" data-text="auf.conv.zusatz">Stimmt Musikdateien dauerhaft um. 3,4 MB, 14 Tage alles, dann drei Gratistage.</span>
+            </span>
+          </a>
+          <!-- Windows und Linux, seit dem 16.09.2026 wieder mit Datei.
+
+               Vom 30.08. bis hierher standen sie als gedaempfte Kachel ohne
+               Verweis da — Sāmi-Ra: „Beide Versionen gefallen mir nicht
+               wirklich, dass ich sie auf Tester loslassen würde." Seitdem
+               hat Windows den Systemton und die Stimmungserkennung bekommen,
+               Linux das Leistensymbol; beide Dateien liegen seit dem 09. und
+               10.09. im Speicher. Sāmi-Ra am 16.09.: „ja, biete sie an."
+
+               Das Reifewort bleibt „frueh" (data/fassungen.json), und die
+               Unterzeile sagt ehrlich, was der Besucher gleich erlebt:
+               SmartScreen auf Windows. Den apt-Schritt auf einem nackten
+               Debian gibt es seit Linux 0.6.0 nicht mehr. -->
+          <a class="plattform" data-fuer="win" href="/herunterladen/IYAMBAE-Tuner-0.3.0-Setup.exe">
+            <img class="plattform__zeichen" src="assets/plattform-win.svg" alt="" width="24" height="24">
+            <span class="plattform__worte">
+            <span class="plattform__reife" data-reife="win"></span>
+            <span class="plattform__tat" data-text="auf.win.tat">Tuner für Windows laden</span>
+            <span class="plattform__zusatz" data-text="auf.win.zusatz">69,8 MB, Windows 11. Frühe Fassung, noch nicht signiert.</span>
+            </span>
+          </a>
+          <!-- Seit Linux 0.6.0 (Sāmi-Ra: jeder mit Linux soll ihn einrichten
+               koennen) zwei Pakete: Das .deb bringt die Laufzeit der
+               Bedienkarte selbst mit und laeuft damit auch auf einem nackten
+               Debian; das .rpm ist derselbe Inhalt fuer Fedora und openSUSE.
+               Welches vorn steht, entscheidet das Skript oben — beide sind
+               immer erreichbar.
+
+               Seit 25.11.2026 (Sāmi-Ras Ja) steht davor die eigene
+               Flatpak-Quelle: Ein Klick öffnet „Software“, das richtet ein und
+               hält aktuell, auf jeder Linux-Fassung mit Flatpak. Flathub nimmt
+               keine Anträge an, die eine KI geschrieben hat; deshalb liegt die
+               Quelle bei uns (apps: .github/workflows/flatpak-quelle.yml).
+               .deb und .rpm bleiben daneben, für Ubuntu ohne Flatpak. -->
+          <a class="plattform" data-fuer="linux" data-paket="flatpak" href="/herunterladen/flatpak/fm.iyambae.Tuner.flatpakref">
+            <img class="plattform__zeichen" src="assets/plattform-linux.svg" alt="" width="24" height="24">
+            <span class="plattform__worte">
+            <span class="plattform__reife" data-reife="linux"></span>
+            <span class="plattform__tat" data-text="auf.linux.flatpak.tat">Tuner für Linux installieren</span>
+            <span class="plattform__zusatz" data-text="auf.linux.flatpak.zusatz">Ein Klick über Flatpak, etwa auf Zorin, Mint und Fedora. Frühe Fassung.</span>
+            </span>
+          </a>
+          <a class="plattform plattform--neben" data-fuer="linux" href="/herunterladen/flatpak/fm.iyambae.Converter.flatpakref">
+            <img class="plattform__zeichen" src="assets/plattform-linux.svg" alt="" width="24" height="24">
+            <span class="plattform__worte">
+            <span class="plattform__tat" data-text="auf.linux.conv.tat">Converter für Linux installieren</span>
+            <span class="plattform__zusatz" data-text="auf.linux.conv.zusatz">Stimmt Musikdateien dauerhaft um. Kostenlos, frühe Fassung.</span>
+            </span>
+          </a>
+        </div>
+        <p class="nebenweg nebenweg--andere"><a href="#holen" data-text="auf.andere">Andere Systeme und Pakete</a></p>
+
+        <p class="nebenweg fuer fuer--mobil" data-text="auf.mobil.zusatz">Am Telefon gibt keine App den Ton von Spotify oder Netflix heraus.</p>
+        <!-- Seit 09.11.2026: Wer am Telefon liest, bekommt einen Weg zum
+             Rechner statt vier Knöpfen, die hier nichts öffnen. -->
+        <p class="teilzeile fuer fuer--mobil">
+          <button class="teilknopf" id="teilknopf" type="button" data-text="auf.mobil.teilen">Link an den Rechner schicken</button>
+          <span class="teilmeldung" id="teilmeldung" role="status" aria-live="polite"></span>
+          <span id="teilkopiert" hidden data-text="auf.mobil.kopiert">Link kopiert. Am Rechner einfügen.</span>
+        </p>
+      </div>
 
     <!-- ── Die Probe. Sie verlangt keinen Download und dauert acht
          Sekunden. Deshalb steht sie hier und nicht in der Mitte. ── -->
@@ -1682,7 +1776,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
             lässt sich aber auch rechnen:</p>
             <p data-html="probe.ohne.2">440 minus 432 sind <strong>acht Hertz</strong>. Zwei Töne mit
             acht Hertz Abstand löschen sich <strong>achtmal je Sekunde</strong>
-            gegenseitig aus — dieses Pulsieren hört man, und daran stimmen
+            gegenseitig aus. Dieses Pulsieren hört man, und daran stimmen
             Menschen seit Jahrhunderten Instrumente: Man wartet, bis es
             aufhört.</p>
             <p data-html="probe.ohne.3">Der Tuner macht mit dem ganzen Systemton dasselbe, was der
@@ -1702,7 +1796,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
                 data-text="probe.ton.an"
                 data-an="probe.ton.an|Musik einschalten"
                 data-aus="probe.ton.aus|Musik ausschalten">Musik einschalten</button>
-        <p class="probe__fehler" id="probeFehler" hidden data-text="probe.fehler">Der Rechenkern lässt sich in diesem Browser nicht laden — die Probe bleibt stumm.</p>
+        <p class="probe__fehler" id="probeFehler" hidden data-text="probe.fehler">Der Rechenkern lässt sich in diesem Browser nicht laden; die Probe bleibt stumm.</p>
       </div>
 
       <div class="stimmungen" role="group" data-aria="probe.stimmungen.aria" aria-label="Historische Kammertöne">
@@ -1718,134 +1812,15 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
            was hier länger würde, kostet Aufmerksamkeit an einer Stelle,
            an der der Besucher noch entscheidet. -->
       <p class="geraet__fuss" data-html="probe.fuss">
-        Chopin, Nocturne op. 9 Nr. 2 — gemeinfrei. Umgestimmt wird sie hier von
+        Chopin, Nocturne op. 9 Nr. 2, gemeinfrei. Umgestimmt wird sie hier von
         demselben Rechenkern, der auch im Tuner sitzt, und zwar in seiner besten
         Stufe: <strong>die Tonhöhe wandert, das Tempo bleibt stehen</strong>.
         Deshalb steht dort 100 %, egal wohin du ziehst. Die Anzeige nimmt an, die
-        Aufnahme liege auf 440 — der Tuner auf deinem Rechner misst nach, sobald
+        Aufnahme liege auf 440; der Tuner auf deinem Rechner misst nach, sobald
         die Musik klare, gehaltene Töne hat; sonst bleibt auch er bei 440, bis du
         selbst wählst.
       </p>
     </div>
-
-    <!-- Die Ladezone liegt bewusst UNTER beiden Spalten und ueber die
-         volle Breite. Damit ist sie das breiteste Element der Seite —
-         auf einer Landeseite gehoert dem, was der Besucher tun soll,
-         die meiste Flaeche, nicht dem, was er lesen soll. -->
-      <div class="holzone">
-        <!-- Drei Knoepfe, immer alle drei.
-
-             Bis zum 23.08.2026 stand hier genau EINER — der fuer das
-             erkannte System, die uebrigen vier lagen unsichtbar daneben.
-             Fuer eine Erklaerseite war das richtig: weniger Auswahl,
-             weniger Zoegern. Fuer eine Landeseite ist es falsch. Wer
-             hierher kommt, will zuerst sehen, DASS es sein System gibt —
-             und wer auf dem Telefon liest, aber am Rechner laedt, bekam
-             bisher gar keinen Knopf zu Gesicht.
-
-             Die Erkennung entscheidet jetzt nur noch, welcher hervorsteht.
-             Faellt sie aus, stehen drei gleichberechtigte Knoepfe da statt
-             eines Ersatztextes. -->
-        <div class="plattformen">
-          <!-- Der Mac-Tuner, vom 26.10. bis 06.11.2026 ohne Datei.
-
-               Die oeffentliche Testfassung 0.29.0 lief am 31.10.2026 ab und
-               wurde bewusst nicht verlaengert; so lange stand hier ein
-               gedaempfter Weg zu uns. Seit 06.11.2026 die Gratisfassung: 432
-               und 440 Hz, Qualitaet „Ausgewogen“, ohne Ablauf; seit 0.33.0
-               (14.11.2026) die ersten 14 Tage mit allem, seit 0.34.0
-               (14.11.2026) danach 432 Hz nur 15 Minuten am Tag. Kein Preis,
-               kein Kaufknopf — verkauft wird erst mit Gewerbe und Impressum.
-               Sāmi-Ra hat dem am 05.11.2026 zugestimmt. -->
-          <a class="plattform" data-fuer="mac" href="/herunterladen/IYAMBAE-Tuner-Gratis-0.34.1.dmg">
-            <img class="plattform__zeichen" src="assets/plattform-mac.svg" alt="" width="24" height="24">
-            <span class="plattform__reife" data-reife="mac"></span>
-            <span class="plattform__tat" data-text="auf.mac.tat">Tuner für macOS laden</span>
-            <span class="plattform__zusatz" data-text="auf.mac.zusatz">DMG · 2,3 MB · ab macOS 14.4 · gratis, ohne Ablauf · 14 Tage alles, dann 15 Min. 432 Hz am Tag</span>
-          </a>
-          <!-- Der Converter, seit dem 13.09.2026 auf der Ladeseite.
-
-               Bis dahin lag er beglaubigt im Speicher, aber wer hierher kam,
-               sah nur den Tuner. Aufgefallen ist es, als eine andere Sitzung
-               nach den Produktadressen fragte und die Antwort lautete: Es
-               gibt nur einen direkten Dateiverweis.
-
-               Eigene Kachel statt eines zweiten Knopfes in der ersten: Es
-               sind zwei Programme mit zwei Zwecken, und die Unterzeile
-               sagt, welcher. Ohne Reifewort-Anker — das Reifewort kommt aus
-               fassungen.json und gilt dort je Plattform des Tuners. -->
-          <a class="plattform plattform--neben" data-fuer="mac" href="/herunterladen/IYAMBAE-Converter-Gratis-0.36.1.dmg">
-            <img class="plattform__zeichen" src="assets/plattform-mac.svg" alt="" width="24" height="24">
-            <span class="plattform__tat" data-text="auf.conv.tat">Converter für macOS laden</span>
-            <span class="plattform__zusatz" data-text="auf.conv.zusatz">DMG · 3,4 MB · ab macOS 14.4 · 14 Tage alles, dann drei Gratistage · stimmt Musikdateien dauerhaft um</span>
-          </a>
-          <!-- Windows und Linux, seit dem 16.09.2026 wieder mit Datei.
-
-               Vom 30.08. bis hierher standen sie als gedaempfte Kachel ohne
-               Verweis da — Sāmi-Ra: „Beide Versionen gefallen mir nicht
-               wirklich, dass ich sie auf Tester loslassen würde." Seitdem
-               hat Windows den Systemton und die Stimmungserkennung bekommen,
-               Linux das Leistensymbol; beide Dateien liegen seit dem 09. und
-               10.09. im Speicher. Sāmi-Ra am 16.09.: „ja, biete sie an."
-
-               Das Reifewort bleibt „frueh" (data/fassungen.json), und die
-               Unterzeile sagt ehrlich, was der Besucher gleich erlebt:
-               SmartScreen auf Windows. Den apt-Schritt auf einem nackten
-               Debian gibt es seit Linux 0.6.0 nicht mehr. -->
-          <a class="plattform" data-fuer="win" href="/herunterladen/IYAMBAE-Tuner-0.3.0-Setup.exe">
-            <img class="plattform__zeichen" src="assets/plattform-win.svg" alt="" width="24" height="24">
-            <span class="plattform__reife" data-reife="win"></span>
-            <span class="plattform__tat" data-text="auf.win.tat">Tuner für Windows laden</span>
-            <span class="plattform__zusatz" data-text="auf.win.zusatz">EXE · 69,8 MB · Windows 11 · frühe Fassung, noch nicht signiert</span>
-          </a>
-          <!-- Seit Linux 0.6.0 (Sāmi-Ra: jeder mit Linux soll ihn einrichten
-               koennen) zwei Pakete: Das .deb bringt die Laufzeit der
-               Bedienkarte selbst mit und laeuft damit auch auf einem nackten
-               Debian; das .rpm ist derselbe Inhalt fuer Fedora und openSUSE.
-               Welches vorn steht, entscheidet das Skript oben — beide sind
-               immer erreichbar.
-
-               Seit 25.11.2026 (Sāmi-Ras Ja) steht davor die eigene
-               Flatpak-Quelle: Ein Klick öffnet „Software“, das richtet ein und
-               hält aktuell, auf jeder Linux-Fassung mit Flatpak. Flathub nimmt
-               keine Anträge an, die eine KI geschrieben hat; deshalb liegt die
-               Quelle bei uns (apps: .github/workflows/flatpak-quelle.yml).
-               .deb und .rpm bleiben daneben, für Ubuntu ohne Flatpak. -->
-          <a class="plattform" data-fuer="linux" data-paket="flatpak" href="/herunterladen/flatpak/fm.iyambae.Tuner.flatpakref">
-            <img class="plattform__zeichen" src="assets/plattform-linux.svg" alt="" width="24" height="24">
-            <span class="plattform__reife" data-reife="linux"></span>
-            <span class="plattform__tat" data-text="auf.linux.flatpak.tat">Tuner für Linux installieren</span>
-            <span class="plattform__zusatz" data-text="auf.linux.flatpak.zusatz">Ein Klick · öffnet „Software“ · Zorin, Mint, Fedora · frühe Fassung</span>
-          </a>
-          <a class="plattform plattform--neben" data-fuer="linux" data-paket="deb" href="/herunterladen/iyambae-tuner_0.6.1-1_amd64.deb">
-            <img class="plattform__zeichen" src="assets/plattform-linux.svg" alt="" width="24" height="24">
-            <span class="plattform__tat" data-text="auf.linux.tat">Tuner für Linux laden</span>
-            <span class="plattform__zusatz" data-text="auf.linux.zusatz">DEB · 31,7 MB · Ubuntu, Zorin, Mint, Debian · frühe Fassung</span>
-          </a>
-          <a class="plattform plattform--neben" data-fuer="linux" data-paket="rpm" href="/herunterladen/iyambae-tuner-0.6.1-1.x86_64.rpm">
-            <img class="plattform__zeichen" src="assets/plattform-linux.svg" alt="" width="24" height="24">
-            <span class="plattform__tat" data-text="auf.linux.rpm.tat">Tuner für Fedora und openSUSE laden</span>
-            <span class="plattform__zusatz" data-text="auf.linux.rpm.zusatz">RPM · 43,0 MB · Fedora, openSUSE · frühe Fassung</span>
-          </a>
-          <!-- Converter fuer Linux, seit 18.11.2026 (Saemi-Ras Ja vom selben Tag).
-               Eine Kachel mit dem .deb, leise wie der Converter fuer macOS;
-               das .rpm steht in der Linux-Karte unten, neben dem des Tuners. -->
-          <a class="plattform plattform--neben" data-fuer="linux" href="/herunterladen/iyambae-converter_0.1.1-1_amd64.deb">
-            <img class="plattform__zeichen" src="assets/plattform-linux.svg" alt="" width="24" height="24">
-            <span class="plattform__tat" data-text="auf.linux.conv.tat">Converter für Linux laden</span>
-            <span class="plattform__zusatz" data-text="auf.linux.conv.zusatz">DEB · 45,3 MB · kostenlos · stimmt Musikdateien dauerhaft um · frühe Fassung</span>
-          </a>
-        </div>
-
-        <p class="nebenweg fuer fuer--mobil" data-text="auf.mobil.zusatz">Am Telefon gibt keine App den Ton von Spotify oder Netflix heraus.</p>
-        <!-- Seit 09.11.2026: Wer am Telefon liest, bekommt einen Weg zum
-             Rechner statt vier Knöpfen, die hier nichts öffnen. -->
-        <p class="teilzeile fuer fuer--mobil">
-          <button class="teilknopf" id="teilknopf" type="button" data-text="auf.mobil.teilen">Link an den Rechner schicken</button>
-          <span class="teilmeldung" id="teilmeldung" role="status" aria-live="polite"></span>
-          <span id="teilkopiert" hidden data-text="auf.mobil.kopiert">Link kopiert — am Rechner einfügen.</span>
-        </p>
-      </div>
   </div>
 </section>
 <!-- Der Weg zum Messwerkzeug, genau hier.
@@ -1857,11 +1832,11 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
      Er steht ausserdem im Fliesstext und nicht bloss in der Kopfleiste:
      Suchmaschinen und Antwortmaschinen folgen dem, was im Rumpf steht. -->
 <section class="rahmen teil teil--eng" id="messen">
-  <p class="eyebrow" data-text="messen.eyebrow">Und deine eigene Musik?</p>
+  <h2 data-text="messen.eyebrow">Und deine eigene Musik?</h2>
   <p data-html="messen.text">Zieh eine Datei ins Fenster und du erfährst, auf welchem Kammerton
-    sie wirklich steht. <strong>Kostenlos, ohne Konto</strong> — und die Datei verlässt deinen
+    sie wirklich steht. <strong>Kostenlos, ohne Konto</strong>, und die Datei verlässt deinen
     Rechner nicht, gerechnet wird im Browser.</p>
-  <p><a class="grossknopf" href="/de/stimmung/" data-text="messen.knopf">Stimmung messen</a></p>
+  <p style="margin-top:1.4rem"><a class="grossknopf" href="/de/stimmung/" data-text="messen.knopf">Stimmung messen</a></p>
 </section>
 
 
@@ -1896,21 +1871,17 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
      waere es riesig geworden — deshalb .bildteil__bild--hoch, das ueber
      die Hoehe begrenzt und mittig steht.
      ═════════════════════════════════════════════════════════════ -->
-<section class="rahmen teil teil--eng bildteil">
-  <p class="eyebrow" data-text="bild.eyebrow">So sieht sie aus</p>
+<section class="rahmen teil bildteil">
   <figure class="bildteil__figur">
     <img class="bildteil__bild bildteil__bild--hoch" src="assets/bild/tuner-macos.webp"
          width="640" height="1646" loading="lazy" decoding="async"
          data-alt="bild.alt"
-         alt="Das Leistenfenster des IYAMBAE Tuners auf macOS: oben der Schalter, der ihn ein- und ausschaltet, darunter die gewählte Stimmung 432 Hz („Mailänder Empfehlung, 1881“), dann die gemessene Stimmung der laufenden Musik — 439,7 Hz bei 96 Prozent Sicherheit — und die daraus errechnete Korrektur.">
-    <figcaption class="bildteil__zeile" data-html="bild.hinweis">Die kostenlose Mac-Fassung 0.32.0, aufgenommen bei laufender Musik. <strong>Die grüne Zahl ist gemessen, nicht angenommen:</strong> Der Tuner hört, worauf die Aufnahme steht, und rechnet von dort nach 432 — nicht von 440, wo sie nur meistens steht.</figcaption>
+         alt="Das Leistenfenster des IYAMBAE Tuners auf macOS: oben der Schalter, der ihn ein- und ausschaltet, darunter die gewählte Stimmung 432 Hz („Mailänder Empfehlung, 1881“), dann die gemessene Stimmung der laufenden Musik, 439,7 Hz bei 96 Prozent Sicherheit, und die daraus errechnete Korrektur.">
+    <figcaption class="bildteil__zeile" data-html="bild.hinweis">Die kostenlose Mac-Fassung 0.32.0 bei laufender Musik. Die grüne Zahl ist gemessen: Der Tuner hört, worauf die Aufnahme steht, und rechnet von dort nach 432.</figcaption>
   </figure>
-</section>
-
-
-<section class="rahmen teil teil--eng">
-  <h2 class="eyebrow" style="margin-bottom:1rem" data-text="tut.eyebrow">Was es tut</h2>
-  <div class="dreizeiler">
+  <div class="bildteil__text">
+    <h2 data-text="tut.eyebrow">Was es tut</h2>
+    <div class="dreizeiler">
     <div>
       <h3 data-text="tut.1.titel">Systemweit</h3>
       <p data-text="tut.1.text">Der Ton geht durch den Tuner, bevor er die Lautsprecher erreicht. Auf macOS, Windows und Linux.</p>
@@ -1922,6 +1893,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
     <div>
       <h3 data-text="tut.3.titel">Kein Umwandeln</h3>
       <p data-text="tut.3.text">Nichts wird konvertiert, nichts gespeichert. Das Tempo bleibt, wie es ist.</p>
+    </div>
     </div>
   </div>
 </section>
@@ -1945,15 +1917,12 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
 <details class="rahmen teil teil--linie klappe" id="beweis">
   <summary class="klappe__griff">
     <div class="eng">
-      <p class="eyebrow" data-text="beweis.eyebrow">Nachprüfbar</p>
-      <h2 data-html="beweis.titel">Keine Stimmen, keine Sterne. <em>Nur Messwerte.</em></h2>
+      <h2 data-text="beweis.titel">Was wir gemessen haben</h2>
     </div>
   </summary>
   <div class="eng">
     <p data-html="beweis.vorwort">
-      Es gibt noch keinen einzigen Nutzer — also zitieren wir auch keinen.
-      Was es gibt, sind Zahlen aus dem Bau und aus der Messung. Sie stehen
-      hier mitsamt dem, <strong>warum</strong> sie zählen.
+      Kundenstimmen haben wir noch keine. Dafür stehen hier Zahlen aus dem Bau und aus der Messung, jeweils mit dem Grund, <strong>warum</strong> sie zählen.
     </p>
   </div>
 
@@ -1961,27 +1930,22 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
     <li>
       <b data-text="beweis.1.zahl">21 ms</b>
       <strong data-text="beweis.1.was">Verzögerung mit der schnellen Engine</strong>
-      <span data-text="beweis.1.warum">Das ist die Grenze zwischen „geht bei Video“ und „geht nicht“: Der Ton bleibt an den Lippen. Wer lieber Klang als Gleichlauf will, schaltet auf die gute Engine — 240 ms, unbrauchbar bei Bild.</span>
+      <span data-text="beweis.1.warum">Das ist die Grenze zwischen „geht bei Video“ und „geht nicht“: Der Ton bleibt an den Lippen. Wer lieber Klang als Gleichlauf will, schaltet auf die gute Engine: 240 ms, unbrauchbar bei Bild.</span>
     </li>
     <li>
       <b data-text="beweis.2.zahl">0</b>
       <strong data-text="beweis.2.was">Allokationen im Echtzeitpfad</strong>
-      <span data-text="beweis.2.warum">Nicht behauptet, geprüft: Das Bauskript zerlegt die fertige Bibliothek und listet jeden Aufruf, der aus dem Echtzeitpfad herausführt. Es sind keine. Kein Speicher, kein Schloss — und damit nichts, was mitten im Stück knacken kann.</span>
-    </li>
-    <li>
-      <b data-text="beweis.3.zahl">88</b>
-      <strong data-text="beweis.3.was">Tests, 436 Zusicherungen, null Fehler</strong>
-      <span data-text="beweis.3.warum">Gebaut auf macOS 26 mit Xcode 26.6. Die Zahl steht hier, weil sie bei jedem Bau neu entsteht — sie ist kein Abzeichen, sondern ein Messwert von heute.</span>
+      <span data-text="beweis.2.warum">Das Bauskript zerlegt die fertige Bibliothek und listet jeden Aufruf, der aus dem Echtzeitpfad herausführt. Es sind keine. So kann mitten im Stück nichts auf Speicher oder eine Sperre warten und knacken.</span>
     </li>
     <li>
       <b data-text="beweis.4.zahl">432,33 Hz</b>
-      <strong data-text="beweis.4.was">gemessen — drei Systeme, ein Ergebnis</strong>
+      <strong data-text="beweis.4.was">gemessen: drei Systeme, ein Ergebnis</strong>
       <span data-html="beweis.4.warum">440 Hz hinein, Ziel 432: Die schnelle Engine liefert 432,33 Hz, auf macOS, Linux und Windows gleich, Abweichung untereinander <strong>0,01 Cent</strong>. Die gute Engine trifft auf macOS jetzt 432,00 Hz; die Windows-Fassung steht noch bei 432,09 Hz.</span>
     </li>
     <li>
       <b data-text="beweis.5.zahl">0,09 %</b>
       <strong data-text="beweis.5.was">eines Prozessorkerns</strong>
-      <span data-text="beweis.5.warum">Das 1077-fache der Echtzeit. Der Lüfter merkt nicht, dass etwas läuft, und der Akku auch nicht — es gibt also keinen Grund, den Tuner zwischendurch auszuschalten.</span>
+      <span data-text="beweis.5.warum">Das 1077-fache der Echtzeit. Der Lüfter merkt nicht, dass etwas läuft, und der Akku auch nicht. Es gibt also keinen Grund, den Tuner zwischendurch auszuschalten.</span>
     </li>
     <li>
       <b data-text="beweis.6.zahl">0</b>
@@ -2008,11 +1972,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
         <div><dt data-text="beweis.bild.dt3">Engine</dt><dd data-text="beweis.bild.dd3">Delay-Line · 21 ms</dd></div>
       </dl>
     </div>
-    <figcaption data-html="beweis.bild.text">
-      Eine Aufnahme auf 443,1 Hz — ein Wert, wie ihn viele Orchester spielen —
-      auf 432,0 gebracht. <strong>Kein Bildschirmfoto:</strong> gerechnet,
-      nicht abfotografiert.
-    </figcaption>
+    <figcaption data-html="beweis.bild.text">Beispiel: Eine Aufnahme auf 443,1 Hz, ein Wert, wie ihn viele Orchester spielen, wird auf 432,0 gebracht. Die Zahlen sind gerechnet, das Bild ist gezeichnet.</figcaption>
   </figure>
 </details>
 
@@ -2020,22 +1980,23 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
 <details class="rahmen teil teil--linie klappe" id="holen" open>
   <summary class="klappe__griff">
     <div class="eng">
-      <p class="eyebrow" data-text="holen.eyebrow">kostenlos · kein Konto · macOS 0.34.1 · Windows 0.3.0 · Linux 0.6.1</p>
-      <h2 class="kopf--holen" data-html="holen.titel">Hol es dir. <em>Dann drei Schritte.</em></h2>
+      <h2 class="kopf--holen" data-html="holen.titel">Tuner und Converter laden</h2>
       <h2 class="kopf--mobil" data-html="holen.titel.mobil">Am Telefon geht es <em>nicht</em>. Hier steht, warum.</h2>
     </div>
   </summary>
   <div class="eng">
+    <p class="holen__stand" data-text="holen.eyebrow">Kostenlos und ohne Konto. Stand: macOS 0.34.1, Windows 0.3.0, Linux 0.6.1.</p>
   </div>
 
   <div class="karten">
 
     <div class="karte karte--bereit karte--mac">
-      <span class="karte__deins fuer fuer--mac" data-text="karte.deins">dein System</span>
       <div class="karte__kopf">
         <span class="karte__name">macOS</span>
         <span class="karte__wofuer" data-text="karte.mac.wofuer">14.4 oder neuer</span>
+        <span class="karte__deins fuer fuer--mac" data-text="karte.deins">dein System</span>
       </div>
+      <div class="karte__rumpf">
       <p class="karte__was" data-text="karte.mac.was">
         Die App selbst: Menüleiste, greift den Systemton ab und ersetzt ihn.
         Beim ersten Einschalten fragt macOS nach „Systemaudio aufnehmen“.
@@ -2053,26 +2014,24 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
       <p class="karte__was" data-html="karte.mac.pause">
         <strong>Gratis und ohne Ablauf:</strong> nach den ersten 14 Tagen jeden Tag 15 Minuten 432 Hz, 440 Hz ohne Grenze, in der Qualität „Ausgewogen“, auf 0,01 Hz genau, gemessen mit reinen Tönen von 110 bis 3000 Hz. Weitere Stimmungen und genauere Qualitäten sind für eine erweiterte Fassung geplant, die es noch nicht gibt.
       </p>
-      <div class="karte__fuellen"></div>
       <div class="karte__tat">
         <a class="laden" href="/herunterladen/IYAMBAE-Tuner-Gratis-0.34.1.dmg">
           <span data-text="karte.mac.laden">Tuner laden</span><span class="laden__groesse">2,3 MB</span>
         </a>
-        <a class="laden" href="/herunterladen/IYAMBAE-Converter-Gratis-0.36.1.dmg">
+        <a class="laden laden--leise" href="/herunterladen/IYAMBAE-Converter-Gratis-0.36.1.dmg">
           <span data-text="karte.conv.laden">Converter laden</span><span class="laden__groesse">3,4 MB</span>
         </a>
-        <a class="laden laden--leise" href="/herunterladen/PRUEFSUMMEN.txt">
-          <span data-text="holen.pruefsumme">SHA-256 nachrechnen</span><span class="laden__groesse">↓</span>
-        </a>
+      </div>
       </div>
     </div>
 
     <div class="karte karte--bereit karte--linux">
-      <span class="karte__deins fuer fuer--linux" data-text="karte.deins">dein System</span>
       <div class="karte__kopf">
         <span class="karte__name">Linux</span>
         <span class="karte__wofuer" data-text="karte.linux.wofuer">Ubuntu · Zorin · Mint · Debian · Fedora · openSUSE</span>
+        <span class="karte__deins fuer fuer--linux" data-text="karte.deins">dein System</span>
       </div>
+      <div class="karte__rumpf">
       <p class="karte__was" data-html="karte.linux.was1">
         Symbol in der Leiste: Stimmungen unter Namen, Ein und Aus, Ausgabegerät,
         Start beim Anmelden. Darunter arbeitet ein Plugin in PipeWires
@@ -2084,55 +2043,50 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
         Nötig ist PipeWire, Standard seit etwa 2022. Unter GNOME will das
         Symbol die AppIndicator-Erweiterung.
       </p>
-      <div class="karte__fuellen"></div>
       <div class="karte__tat">
         <a class="laden" href="/herunterladen/flatpak/fm.iyambae.Tuner.flatpakref">
           <span data-text="karte.linux.flatpak.tuner">Tuner mit einem Klick</span><span class="laden__groesse">Flatpak</span>
         </a>
-        <a class="laden" href="/herunterladen/flatpak/fm.iyambae.Converter.flatpakref">
+        <a class="laden laden--leise" href="/herunterladen/flatpak/fm.iyambae.Converter.flatpakref">
           <span data-text="karte.linux.flatpak.conv">Converter mit einem Klick</span><span class="laden__groesse">Flatpak</span>
         </a>
-        <a class="laden" href="/herunterladen/iyambae-tuner_0.6.1-1_amd64.deb">
+        <a class="laden laden--leise" href="/herunterladen/iyambae-tuner_0.6.1-1_amd64.deb">
           <span data-text="karte.linux.laden.deb">.deb laden</span><span class="laden__groesse">31,7 MB</span>
         </a>
-        <a class="laden" href="/herunterladen/iyambae-tuner-0.6.1-1.x86_64.rpm">
+        <a class="laden laden--leise" href="/herunterladen/iyambae-tuner-0.6.1-1.x86_64.rpm">
           <span data-text="karte.linux.laden.rpm">.rpm laden</span><span class="laden__groesse">43,0 MB</span>
         </a>
-        <a class="laden" href="/herunterladen/iyambae-converter_0.1.1-1_amd64.deb">
+        <a class="laden laden--leise" href="/herunterladen/iyambae-converter_0.1.1-1_amd64.deb">
           <span data-text="karte.linux.conv.deb">Converter als .deb</span><span class="laden__groesse">45,3 MB</span>
         </a>
-        <a class="laden" href="/herunterladen/iyambae-converter-0.1.1-1.x86_64.rpm">
+        <a class="laden laden--leise" href="/herunterladen/iyambae-converter-0.1.1-1.x86_64.rpm">
           <span data-text="karte.linux.conv.rpm">Converter als .rpm</span><span class="laden__groesse">63,1 MB</span>
         </a>
-        <a class="laden laden--leise" href="/herunterladen/PRUEFSUMMEN.txt">
-          <span data-text="holen.pruefsumme">SHA-256 nachrechnen</span><span class="laden__groesse">↓</span>
-        </a>
+      </div>
       </div>
     </div>
 
     <div class="karte karte--bereit karte--win">
-      <span class="karte__deins fuer fuer--win" data-text="karte.deins">dein System</span>
       <div class="karte__kopf">
         <span class="karte__name">Windows</span>
         <span class="karte__wofuer" data-text="karte.win.wofuer">11 · x64</span>
+        <span class="karte__deins fuer fuer--win" data-text="karte.deins">dein System</span>
       </div>
+      <div class="karte__rumpf">
       <p class="karte__was" data-html="karte.win.was1">
         Eigenes Fenster, Leistensymbol, Installer. <strong>Installiert ohne
-        Administratorrechte</strong> — kein UAC-Fenster, kein Passwort.
+        Administratorrechte</strong>: kein UAC-Fenster, kein Passwort.
         <strong>Frühe Fassung.</strong>
       </p>
       <p class="karte__was" data-html="karte.win.was2">
         Noch nicht signiert: Beim ersten Start warnt SmartScreen. Auf
         „Weitere Informationen“ klicken, dann „Trotzdem ausführen“.
       </p>
-      <div class="karte__fuellen"></div>
       <div class="karte__tat">
         <a class="laden" href="/herunterladen/IYAMBAE-Tuner-0.3.0-Setup.exe">
           <span data-text="karte.mac.laden">Tuner laden</span><span class="laden__groesse">69,8 MB</span>
         </a>
-        <a class="laden laden--leise" href="/herunterladen/PRUEFSUMMEN.txt">
-          <span data-text="holen.pruefsumme">SHA-256 nachrechnen</span><span class="laden__groesse">↓</span>
-        </a>
+      </div>
       </div>
     </div>
 
@@ -2140,7 +2094,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
 
   <div class="hinterher">
     <div class="schritte">
-      <h3 data-text="schritte.titel">Was gleich passiert — auf dem Mac</h3>
+      <h3 data-text="schritte.titel">So installierst du auf dem Mac</h3>
       <!-- Jeder Schritt trägt seinen Text in EINEM Kind, nicht als Gemisch
            aus Textknoten und <strong>. Im Raster wird sonst jede freie
            Textstelle zu einem eigenen Rasterfeld — und ab dem zweiten
@@ -2155,7 +2109,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
              Systemeinstellungen, wo es nichts zu tun gab. -->
         <li><p data-html="schritte.2">
           <strong>Kein Umweg nötig.</strong> Beide Programme sind signiert und
-          von Apple beglaubigt — es gibt keine Warnung und kein „Dennoch
+          von Apple beglaubigt. Es gibt keine Warnung und kein „Dennoch
           öffnen“, auch ohne Netz.
         </p></li>
         <li><p data-html="schritte.3">
@@ -2171,12 +2125,9 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
     <div class="pruefung">
       <h3 data-text="pruefung.titel">Bevor du sie startest</h3>
       <p data-html="pruefung.1">
-        Die macOS-Fassung ist signiert, von Apple notarisiert und im Betrieb nachgemessen — <strong>mit Chrome, YouTube und Safari, ohne Aussetzer</strong>. Im Alltag vieler Menschen hat sie sich noch nicht bewährt. Das ist der ehrliche Stand.
+        Die macOS-Fassung ist signiert, von Apple notarisiert und im Betrieb nachgemessen, <strong>mit Chrome, YouTube und Safari, ohne Aussetzer</strong>. Im Alltag vieler Menschen hat sie sich noch nicht bewährt.
       </p>
-      <p data-html="pruefung.2">
-        Die Datei trägt ihre SHA-256-Summe. Rechne sie nach, statt uns zu
-        glauben: <code>shasum -a 256</code> auf dem Mac.
-      </p>
+      <p data-html="pruefung.2">Zu jeder Datei gibt es eine SHA-256-Summe. Nachrechnen auf dem Mac: <code>shasum -a 256</code>.</p>
       <a class="laden laden--leise" href="/herunterladen/PRUEFSUMMEN.txt">
         <span>PRUEFSUMMEN.txt</span><span class="laden__groesse">↓</span>
       </a>
@@ -2196,14 +2147,13 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
 <details class="rahmen teil teil--linie klappe" id="umfrage" open>
   <summary class="klappe__griff">
     <div class="eng">
-      <p class="eyebrow" data-text="umfrage.eyebrow">Vier Fragen</p>
       <h2 data-text="umfrage.titel">Was sollen wir als Nächstes bauen?</h2>
     </div>
   </summary>
   <div class="eng">
     <p data-html="umfrage.einleitung">
-      Wir raten ungern. Vier Fragen, keine Anmeldung, keine Adresse —
-      <strong>nichts davon lässt sich dir zuordnen</strong>. Eine Minute.
+      Wir raten ungern. Vier Fragen, keine Anmeldung, keine Adresse.
+      <strong>Nichts davon lässt sich dir zuordnen</strong>. Eine Minute.
     </p>
 
     <div class="umfrage__karte" id="umfrageKarte">
@@ -2214,13 +2164,13 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
       <!-- 1 -->
       <div class="umfrage__schritt ist-dran" data-schritt="1">
         <p class="umfrage__frage" tabindex="-1" data-text="umfrage.frage.heute">Wie hörst du heute in 432 Hz?</p>
-        <p class="umfrage__zusatz" data-text="umfrage.zusatz.heute">Falls überhaupt — „gar nicht“ ist eine gültige Antwort.</p>
+        <p class="umfrage__zusatz" data-text="umfrage.zusatz.heute">Falls überhaupt: „gar nicht“ ist eine gültige Antwort.</p>
         <div class="umfrage__wahl" data-feld="heute">
           <button class="umfrage__knopf" type="button" data-wert="gar-nicht" data-text="umfrage.heute.gar-nicht">Gar nicht, ich bin gerade erst darauf gestoßen</button>
           <button class="umfrage__knopf" type="button" data-wert="handy" data-text="umfrage.heute.handy">Mit einer App auf dem Handy</button>
           <button class="umfrage__knopf" type="button" data-wert="dateien" data-html="umfrage.heute.dateien">Ich habe meine Musik umgewandelt<small>Dateien einmal durchgerechnet und die neuen behalten</small></button>
           <button class="umfrage__knopf" type="button" data-wert="browser" data-text="umfrage.heute.browser">Mit einer Erweiterung im Browser</button>
-          <button class="umfrage__knopf" type="button" data-wert="bastelei" data-text="umfrage.heute.bastelei">Selbst gebaut — Treiber, Filterkette, Audio-Units</button>
+          <button class="umfrage__knopf" type="button" data-wert="bastelei" data-text="umfrage.heute.bastelei">Selbst gebaut: Treiber, Filterkette, Audio-Units</button>
           <button class="umfrage__knopf" type="button" data-wert="youtube" data-text="umfrage.heute.youtube">Ich höre fertige 432-Hz-Aufnahmen, etwa auf YouTube</button>
         </div>
       </div>
@@ -2233,7 +2183,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
           <button class="umfrage__knopf" type="button" data-wert="handy-systemton" data-html="umfrage.fehlt.handy-systemton">Auf dem Handy geht es gar nicht<small>Spotify und YouTube lassen sich dort nicht umstimmen</small></button>
           <button class="umfrage__knopf" type="button" data-wert="sammlung" data-html="umfrage.fehlt.sammlung">Meine ganze Sammlung dauerhaft umstimmen<small>Einmal durchlaufen lassen, danach ist alles umgestimmt</small></button>
           <button class="umfrage__knopf" type="button" data-wert="andere-stimmungen" data-html="umfrage.fehlt.andere-stimmungen">Andere Stimmungen als 432<small>528 Hz, Solfeggio, historische Kammertöne</small></button>
-          <button class="umfrage__knopf" type="button" data-wert="radio" data-text="umfrage.fehlt.radio">Mehr Radio — mehr Sender, besser sortiert</button>
+          <button class="umfrage__knopf" type="button" data-wert="radio" data-text="umfrage.fehlt.radio">Mehr Radio: mehr Sender, besser sortiert</button>
           <button class="umfrage__knopf" type="button" data-wert="qualitaet" data-text="umfrage.fehlt.qualitaet">Bessere Klangqualität beim Umstimmen</button>
           <button class="umfrage__knopf" type="button" data-wert="einfacher" data-html="umfrage.fehlt.einfacher">Dass es endlich einfach ist<small>Kein Treiber, kein Admin-Passwort, kein Einrichten</small></button>
         </div>
@@ -2242,7 +2192,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
       <!-- 3 -->
       <div class="umfrage__schritt" data-schritt="3">
         <p class="umfrage__frage" tabindex="-1" data-text="umfrage.frage.bezahlt">Hast du für 432-Hz-Software schon einmal Geld ausgegeben?</p>
-        <p class="umfrage__zusatz" data-text="umfrage.zusatz.bezahlt">Gefragt ist, was war — nicht, was wäre. Erinnerungen sind belastbarer als Absichten.</p>
+        <p class="umfrage__zusatz" data-text="umfrage.zusatz.bezahlt">Gefragt ist, was war, nicht, was wäre. Erinnerungen sind belastbarer als Absichten.</p>
         <div class="umfrage__wahl" data-feld="bezahlt">
           <button class="umfrage__knopf" type="button" data-wert="nie" data-html="umfrage.bezahlt.nie">Noch nie<small>Nur Kostenloses, oder ich fange gerade erst an</small></button>
           <button class="umfrage__knopf" type="button" data-wert="bis15" data-html="umfrage.bezahlt.bis15">Bis 15 €<small>Die Größenordnung einer Handy-App</small></button>
@@ -2275,8 +2225,8 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
       </div>
 
       <!-- Nur Textquellen fuer schicke() unten, nie sichtbar. -->
-      <p id="umfrageLeer" hidden data-text="umfrage.leer">Kein Problem — auch das ist eine Antwort.</p>
-      <p id="umfrageFehler" hidden data-html="umfrage.fehler">Angekommen ist es leider nicht — der Dienst antwortet gerade nicht. Wenn du magst, schreib es uns über die <a href="https://iyambae.fm/recht/impressum/">Kontaktdaten im Impressum</a>.</p>
+      <p id="umfrageLeer" hidden data-text="umfrage.leer">Kein Problem. Auch das ist eine Antwort.</p>
+      <p id="umfrageFehler" hidden data-html="umfrage.fehler">Angekommen ist es leider nicht: der Dienst antwortet gerade nicht. Wenn du magst, schreib es uns über die <a href="https://iyambae.fm/recht/impressum/">Kontaktdaten im Impressum</a>.</p>
     </div>
   </div>
 </details>
@@ -2300,7 +2250,6 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
          papier > rahmen > eng. Ohne das rahmen-div haengt die
          Augenbraue am Bildschirmrand. -->
     <div class="rahmen"><div class="eng">
-        <p class="eyebrow" data-text="fragen.eyebrow">Wenn du fragst</p>
         <h2 data-html="fragen.titel">Alles Weitere, <em>zusammengefaltet</em>.</h2>
     </div></div>
   </summary>
@@ -2336,12 +2285,11 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
             <p data-html="frage.440.1">
               Aus einer Verabredung, nicht aus der Natur. Als Alexander J. Ellis
               1885 fünfhundert Jahre europäischer Stimmtonhöhen zusammentrug,
-              reichte seine Tabelle von 373 bis 567 Hz — <strong>mehr als eine
+              reichte seine Tabelle von 373 bis 567 Hz, <strong>mehr als eine
               Quinte Spannweite</strong>. Der Grund war banal: Orgelpfeifen wurden
               nach dem örtlichen Längenmaß gebaut, und der „Fuß“ war in Frankreich
               ein anderer als in Sachsen. Zwischen der Pariser Stimmgabel von 1826
-              mit 431,7 Hz und der von 1855 mit 449 Hz liegen neunundzwanzig Jahre —
-              und dieselbe Stadt.
+              mit 431,7 Hz und der von 1855 mit 449 Hz liegen neunundzwanzig Jahre, gemessen in derselben Stadt.
             </p>
             <p data-html="frage.440.2">
               <strong>440 stammt von 1834</strong>, vorgeschlagen von Johann
@@ -2424,8 +2372,8 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
             </div>
 
             <ul class="leiste-liste">
-              <li><b>415</b><span data-text="skala.liste.415">Historische Aufführungspraxis — ein exakter Halbton tiefer</span></li>
-              <li><b>432</b><span data-text="skala.liste.432">Mailand 1881 — Verdi war zuerst für 435, später für 432; wichtiger war ihm ein einheitlicher Ton</span></li>
+              <li><b>415</b><span data-text="skala.liste.415">Historische Aufführungspraxis, ein exakter Halbton tiefer</span></li>
+              <li><b>432</b><span data-text="skala.liste.432">Mailand 1881: Verdi war zuerst für 435, später für 432; wichtiger war ihm ein einheitlicher Ton</span></li>
               <li><b>435</b><span data-text="skala.liste.435">Diapason normal, Paris 1859</span></li>
               <li><b>440</b><span data-text="skala.liste.440">Scheibler 1834 · London 1939 · ISO 16</span></li>
               <li><b>443</b><span data-text="skala.liste.443">bei vielen Orchestern heute üblich</span></li>
@@ -2441,10 +2389,10 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
               <figcaption data-html="brief.quelle">
                 <b>Giuseppe Verdi an Arrigo Boito, 8. November 1885.</b> Boito
                 vertrat Italien auf der Wiener Stimmtonkonferenz. Verdi hielt die
-                864 Schwingungen — also 432 Hz — für die richtigeren, aber darauf
+                864 Schwingungen, also 432 Hz, für die richtigeren, aber darauf
                 zu beharren wäre ihm lächerlich vorgekommen; Hauptzweck sei die
                 Einheit des Stimmtons. <em>Ihm war die Einheitlichkeit wichtiger
-                als die Zahl. Wir sehen das ähnlich — und überlassen die Zahl
+                als die Zahl. Wir sehen das ähnlich, und überlassen die Zahl
                 deshalb dir.</em>
               </figcaption>
             </figure>
@@ -2479,10 +2427,10 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
         <summary data-text="frage.wirkung.titel">Und was ist mit der Wirkung?</summary>
         <div class="antwort">
           <p data-html="frage.wirkung.1">
-            Zur Wirkung von 432 Hz kursieren viele Behauptungen. <strong>Ein wissenschaftlicher Konsens existiert nicht</strong> — deshalb findest du solche Versprechen bei uns nicht. Wir verkaufen dir ein Klangwerkzeug, kein Heilmittel.
+            Zur Wirkung von 432 Hz kursieren viele Behauptungen. <strong>Ein wissenschaftlicher Konsens existiert nicht</strong>. Deshalb findest du solche Versprechen bei uns nicht. Wir verkaufen dir ein Klangwerkzeug, kein Heilmittel.
           </p>
           <p data-html="frage.wirkung.2">
-            Was bisher untersucht wurde, steht mit allen Einschränkungen auf der <a href="/de/eltern/#forschung">Seite für Eltern</a> — lies es dort nach, statt uns zu glauben. Und dann hör hin: Die einzige Messung, die für dich zählt, machst du mit deinen eigenen Ohren.
+            Was bisher untersucht wurde, steht mit allen Einschränkungen auf der <a href="/de/eltern/#forschung">Seite für Eltern</a>. Und dann hör selbst hin.
           </p>
         </div>
       </details>
@@ -2500,10 +2448,10 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
         <summary data-text="frage.placebo.titel">Und wenn es nur Placebo ist?</summary>
         <div class="antwort">
           <p data-html="frage.placebo.1">
-            <strong>Vielleicht ist es Placebo.</strong> Das ist kein Einwand gegen das Hören — es ist der Grund, warum wir dir den <a href="/de/hoertest/">Blindtest</a> hinstellen, statt dir zu sagen, was du empfindest. Fällt er gegen uns aus, steht das da.
+            <strong>Vielleicht ist es Placebo.</strong> Ausprobieren kannst du es im <a href="/de/hoertest/">Blindtest</a>. Fällt er gegen uns aus, steht das da.
           </p>
           <p data-html="frage.placebo.2">
-            Und selbst wenn: <strong>Ein Abend, den du als ruhig erlebt hast, war ein ruhiger Abend.</strong> Ob das an der Musik lag oder daran, dass du dir eine Stunde genommen hast, können wir nicht sagen — und das eine ist nicht weniger wert als das andere. Wir verkaufen dir nur nicht das eine als das andere.
+            Und selbst wenn: <strong>Ein Abend, den du als ruhig erlebt hast, war ein ruhiger Abend.</strong> Ob das an der Musik lag oder daran, dass du dir eine Stunde genommen hast, können wir nicht sagen; und das eine ist nicht weniger wert als das andere. Wir verkaufen dir nur nicht das eine als das andere.
           </p>
         </div>
       </details>
@@ -2519,7 +2467,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
             <p data-html="frage.digital.1">
               Ein verbreitetes Bild zeigt links eine glatte Welle und rechts eine
               Treppe. Daraus liest fast jeder: <em>digital ist eckig.</em> Das
-              Bild stimmt — es zeigt nur nicht das Ende.
+              Bild stimmt, es zeigt nur nicht das Ende.
             </p>
           </div>
           <svg class="digitalwelle" viewBox="0 0 700 132" xmlns="http://www.w3.org/2000/svg" role="img" data-aria="frage.digital.aria" aria-label="Drei Felder: links eine glatte Welle, in der Mitte dieselbe Welle als Punkte mit Treppe, rechts wieder eine glatte Welle."><rect x="20" y="18" width="200" height="86" rx="4" class="dw__feld" fill="rgba(0,0,0,0.035)" stroke="rgba(0,0,0,0.14)" stroke-width="1"/><path d="M 30.0,61.0 L 31.0,59.5 L 32.0,58.0 L 33.0,56.5 L 34.0,55.0 L 35.0,53.5 L 36.0,52.0 L 37.0,50.6 L 38.0,49.2 L 39.0,47.8 L 40.0,46.5 L 41.0,45.2 L 42.0,44.0 L 43.0,42.7 L 44.0,41.6 L 45.0,40.5 L 46.0,39.4 L 47.0,38.5 L 48.0,37.5 L 49.0,36.7 L 50.0,35.9 L 51.0,35.2 L 52.0,34.5 L 53.0,33.9 L 54.0,33.4 L 55.0,33.0 L 56.0,32.6 L 57.0,32.4 L 58.0,32.2 L 59.0,32.0 L 60.0,32.0 L 61.0,32.0 L 62.0,32.2 L 63.0,32.4 L 64.0,32.6 L 65.0,33.0 L 66.0,33.4 L 67.0,33.9 L 68.0,34.5 L 69.0,35.2 L 70.0,35.9 L 71.0,36.7 L 72.0,37.5 L 73.0,38.5 L 74.0,39.4 L 75.0,40.5 L 76.0,41.6 L 77.0,42.7 L 78.0,44.0 L 79.0,45.2 L 80.0,46.5 L 81.0,47.8 L 82.0,49.2 L 83.0,50.6 L 84.0,52.0 L 85.0,53.5 L 86.0,55.0 L 87.0,56.5 L 88.0,58.0 L 89.0,59.5 L 90.0,61.0 L 91.0,62.5 L 92.0,64.0 L 93.0,65.5 L 94.0,67.0 L 95.0,68.5 L 96.0,70.0 L 97.0,71.4 L 98.0,72.8 L 99.0,74.2 L 100.0,75.5 L 101.0,76.8 L 102.0,78.0 L 103.0,79.3 L 104.0,80.4 L 105.0,81.5 L 106.0,82.6 L 107.0,83.5 L 108.0,84.5 L 109.0,85.3 L 110.0,86.1 L 111.0,86.8 L 112.0,87.5 L 113.0,88.1 L 114.0,88.6 L 115.0,89.0 L 116.0,89.4 L 117.0,89.6 L 118.0,89.8 L 119.0,90.0 L 120.0,90.0 L 121.0,90.0 L 122.0,89.8 L 123.0,89.6 L 124.0,89.4 L 125.0,89.0 L 126.0,88.6 L 127.0,88.1 L 128.0,87.5 L 129.0,86.8 L 130.0,86.1 L 131.0,85.3 L 132.0,84.5 L 133.0,83.5 L 134.0,82.6 L 135.0,81.5 L 136.0,80.4 L 137.0,79.3 L 138.0,78.0 L 139.0,76.8 L 140.0,75.5 L 141.0,74.2 L 142.0,72.8 L 143.0,71.4 L 144.0,70.0 L 145.0,68.5 L 146.0,67.0 L 147.0,65.5 L 148.0,64.0 L 149.0,62.5 L 150.0,61.0 L 151.0,59.5 L 152.0,58.0 L 153.0,56.5 L 154.0,55.0 L 155.0,53.5 L 156.0,52.0 L 157.0,50.6 L 158.0,49.2 L 159.0,47.8 L 160.0,46.5 L 161.0,45.2 L 162.0,44.0 L 163.0,42.7 L 164.0,41.6 L 165.0,40.5 L 166.0,39.4 L 167.0,38.5 L 168.0,37.5 L 169.0,36.7 L 170.0,35.9 L 171.0,35.2 L 172.0,34.5 L 173.0,33.9 L 174.0,33.4 L 175.0,33.0 L 176.0,32.6 L 177.0,32.4 L 178.0,32.2 L 179.0,32.0 L 180.0,32.0 L 181.0,32.0 L 182.0,32.2 L 183.0,32.4 L 184.0,32.6 L 185.0,33.0 L 186.0,33.4 L 187.0,33.9 L 188.0,34.5 L 189.0,35.2 L 190.0,35.9 L 191.0,36.7 L 192.0,37.5 L 193.0,38.5 L 194.0,39.4 L 195.0,40.5 L 196.0,41.6 L 197.0,42.7 L 198.0,44.0 L 199.0,45.2 L 200.0,46.5 L 201.0,47.8 L 202.0,49.2 L 203.0,50.6 L 204.0,52.0 L 205.0,53.5 L 206.0,55.0 L 207.0,56.5 L 208.0,58.0 L 209.0,59.5 L 210.0,61.0" class="dw__welle" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><rect x="250" y="18" width="200" height="86" rx="4" class="dw__feld" fill="rgba(0,0,0,0.035)" stroke="rgba(0,0,0,0.14)" stroke-width="1"/><path d="M 260.0,61.0 L 261.0,59.5 L 262.0,58.0 L 263.0,56.5 L 264.0,55.0 L 265.0,53.5 L 266.0,52.0 L 267.0,50.6 L 268.0,49.2 L 269.0,47.8 L 270.0,46.5 L 271.0,45.2 L 272.0,44.0 L 273.0,42.7 L 274.0,41.6 L 275.0,40.5 L 276.0,39.4 L 277.0,38.5 L 278.0,37.5 L 279.0,36.7 L 280.0,35.9 L 281.0,35.2 L 282.0,34.5 L 283.0,33.9 L 284.0,33.4 L 285.0,33.0 L 286.0,32.6 L 287.0,32.4 L 288.0,32.2 L 289.0,32.0 L 290.0,32.0 L 291.0,32.0 L 292.0,32.2 L 293.0,32.4 L 294.0,32.6 L 295.0,33.0 L 296.0,33.4 L 297.0,33.9 L 298.0,34.5 L 299.0,35.2 L 300.0,35.9 L 301.0,36.7 L 302.0,37.5 L 303.0,38.5 L 304.0,39.4 L 305.0,40.5 L 306.0,41.6 L 307.0,42.7 L 308.0,44.0 L 309.0,45.2 L 310.0,46.5 L 311.0,47.8 L 312.0,49.2 L 313.0,50.6 L 314.0,52.0 L 315.0,53.5 L 316.0,55.0 L 317.0,56.5 L 318.0,58.0 L 319.0,59.5 L 320.0,61.0 L 321.0,62.5 L 322.0,64.0 L 323.0,65.5 L 324.0,67.0 L 325.0,68.5 L 326.0,70.0 L 327.0,71.4 L 328.0,72.8 L 329.0,74.2 L 330.0,75.5 L 331.0,76.8 L 332.0,78.0 L 333.0,79.3 L 334.0,80.4 L 335.0,81.5 L 336.0,82.6 L 337.0,83.5 L 338.0,84.5 L 339.0,85.3 L 340.0,86.1 L 341.0,86.8 L 342.0,87.5 L 343.0,88.1 L 344.0,88.6 L 345.0,89.0 L 346.0,89.4 L 347.0,89.6 L 348.0,89.8 L 349.0,90.0 L 350.0,90.0 L 351.0,90.0 L 352.0,89.8 L 353.0,89.6 L 354.0,89.4 L 355.0,89.0 L 356.0,88.6 L 357.0,88.1 L 358.0,87.5 L 359.0,86.8 L 360.0,86.1 L 361.0,85.3 L 362.0,84.5 L 363.0,83.5 L 364.0,82.6 L 365.0,81.5 L 366.0,80.4 L 367.0,79.3 L 368.0,78.0 L 369.0,76.8 L 370.0,75.5 L 371.0,74.2 L 372.0,72.8 L 373.0,71.4 L 374.0,70.0 L 375.0,68.5 L 376.0,67.0 L 377.0,65.5 L 378.0,64.0 L 379.0,62.5 L 380.0,61.0 L 381.0,59.5 L 382.0,58.0 L 383.0,56.5 L 384.0,55.0 L 385.0,53.5 L 386.0,52.0 L 387.0,50.6 L 388.0,49.2 L 389.0,47.8 L 390.0,46.5 L 391.0,45.2 L 392.0,44.0 L 393.0,42.7 L 394.0,41.6 L 395.0,40.5 L 396.0,39.4 L 397.0,38.5 L 398.0,37.5 L 399.0,36.7 L 400.0,35.9 L 401.0,35.2 L 402.0,34.5 L 403.0,33.9 L 404.0,33.4 L 405.0,33.0 L 406.0,32.6 L 407.0,32.4 L 408.0,32.2 L 409.0,32.0 L 410.0,32.0 L 411.0,32.0 L 412.0,32.2 L 413.0,32.4 L 414.0,32.6 L 415.0,33.0 L 416.0,33.4 L 417.0,33.9 L 418.0,34.5 L 419.0,35.2 L 420.0,35.9 L 421.0,36.7 L 422.0,37.5 L 423.0,38.5 L 424.0,39.4 L 425.0,40.5 L 426.0,41.6 L 427.0,42.7 L 428.0,44.0 L 429.0,45.2 L 430.0,46.5 L 431.0,47.8 L 432.0,49.2 L 433.0,50.6 L 434.0,52.0 L 435.0,53.5 L 436.0,55.0 L 437.0,56.5 L 438.0,58.0 L 439.0,59.5 L 440.0,61.0" class="dw__welle dw__welle--blass" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.24"/><path d="M 260.0,61.0 L 275.0,61.0 L 275.0,40.5 L 290.0,40.5 L 290.0,32.0 L 305.0,32.0 L 305.0,40.5 L 320.0,40.5 L 320.0,61.0 L 335.0,61.0 L 335.0,81.5 L 350.0,81.5 L 350.0,90.0 L 365.0,90.0 L 365.0,81.5 L 380.0,81.5 L 380.0,61.0 L 395.0,61.0 L 395.0,40.5 L 410.0,40.5 L 410.0,32.0 L 425.0,32.0 L 425.0,40.5 L 440.0,40.5 L 440.0,61.0" class="dw__stufe" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.55"/><circle cx="260.0" cy="61.0" r="2.4" class="dw__punkt" fill="currentColor"/><circle cx="275.0" cy="40.5" r="2.4" class="dw__punkt" fill="currentColor"/><circle cx="290.0" cy="32.0" r="2.4" class="dw__punkt" fill="currentColor"/><circle cx="305.0" cy="40.5" r="2.4" class="dw__punkt" fill="currentColor"/><circle cx="320.0" cy="61.0" r="2.4" class="dw__punkt" fill="currentColor"/><circle cx="335.0" cy="81.5" r="2.4" class="dw__punkt" fill="currentColor"/><circle cx="350.0" cy="90.0" r="2.4" class="dw__punkt" fill="currentColor"/><circle cx="365.0" cy="81.5" r="2.4" class="dw__punkt" fill="currentColor"/><circle cx="380.0" cy="61.0" r="2.4" class="dw__punkt" fill="currentColor"/><circle cx="395.0" cy="40.5" r="2.4" class="dw__punkt" fill="currentColor"/><circle cx="410.0" cy="32.0" r="2.4" class="dw__punkt" fill="currentColor"/><circle cx="425.0" cy="40.5" r="2.4" class="dw__punkt" fill="currentColor"/><circle cx="440.0" cy="61.0" r="2.4" class="dw__punkt" fill="currentColor"/><rect x="480" y="18" width="200" height="86" rx="4" class="dw__feld" fill="rgba(0,0,0,0.035)" stroke="rgba(0,0,0,0.14)" stroke-width="1"/><path d="M 490.0,61.0 L 491.0,59.5 L 492.0,58.0 L 493.0,56.5 L 494.0,55.0 L 495.0,53.5 L 496.0,52.0 L 497.0,50.6 L 498.0,49.2 L 499.0,47.8 L 500.0,46.5 L 501.0,45.2 L 502.0,44.0 L 503.0,42.7 L 504.0,41.6 L 505.0,40.5 L 506.0,39.4 L 507.0,38.5 L 508.0,37.5 L 509.0,36.7 L 510.0,35.9 L 511.0,35.2 L 512.0,34.5 L 513.0,33.9 L 514.0,33.4 L 515.0,33.0 L 516.0,32.6 L 517.0,32.4 L 518.0,32.2 L 519.0,32.0 L 520.0,32.0 L 521.0,32.0 L 522.0,32.2 L 523.0,32.4 L 524.0,32.6 L 525.0,33.0 L 526.0,33.4 L 527.0,33.9 L 528.0,34.5 L 529.0,35.2 L 530.0,35.9 L 531.0,36.7 L 532.0,37.5 L 533.0,38.5 L 534.0,39.4 L 535.0,40.5 L 536.0,41.6 L 537.0,42.7 L 538.0,44.0 L 539.0,45.2 L 540.0,46.5 L 541.0,47.8 L 542.0,49.2 L 543.0,50.6 L 544.0,52.0 L 545.0,53.5 L 546.0,55.0 L 547.0,56.5 L 548.0,58.0 L 549.0,59.5 L 550.0,61.0 L 551.0,62.5 L 552.0,64.0 L 553.0,65.5 L 554.0,67.0 L 555.0,68.5 L 556.0,70.0 L 557.0,71.4 L 558.0,72.8 L 559.0,74.2 L 560.0,75.5 L 561.0,76.8 L 562.0,78.0 L 563.0,79.3 L 564.0,80.4 L 565.0,81.5 L 566.0,82.6 L 567.0,83.5 L 568.0,84.5 L 569.0,85.3 L 570.0,86.1 L 571.0,86.8 L 572.0,87.5 L 573.0,88.1 L 574.0,88.6 L 575.0,89.0 L 576.0,89.4 L 577.0,89.6 L 578.0,89.8 L 579.0,90.0 L 580.0,90.0 L 581.0,90.0 L 582.0,89.8 L 583.0,89.6 L 584.0,89.4 L 585.0,89.0 L 586.0,88.6 L 587.0,88.1 L 588.0,87.5 L 589.0,86.8 L 590.0,86.1 L 591.0,85.3 L 592.0,84.5 L 593.0,83.5 L 594.0,82.6 L 595.0,81.5 L 596.0,80.4 L 597.0,79.3 L 598.0,78.0 L 599.0,76.8 L 600.0,75.5 L 601.0,74.2 L 602.0,72.8 L 603.0,71.4 L 604.0,70.0 L 605.0,68.5 L 606.0,67.0 L 607.0,65.5 L 608.0,64.0 L 609.0,62.5 L 610.0,61.0 L 611.0,59.5 L 612.0,58.0 L 613.0,56.5 L 614.0,55.0 L 615.0,53.5 L 616.0,52.0 L 617.0,50.6 L 618.0,49.2 L 619.0,47.8 L 620.0,46.5 L 621.0,45.2 L 622.0,44.0 L 623.0,42.7 L 624.0,41.6 L 625.0,40.5 L 626.0,39.4 L 627.0,38.5 L 628.0,37.5 L 629.0,36.7 L 630.0,35.9 L 631.0,35.2 L 632.0,34.5 L 633.0,33.9 L 634.0,33.4 L 635.0,33.0 L 636.0,32.6 L 637.0,32.4 L 638.0,32.2 L 639.0,32.0 L 640.0,32.0 L 641.0,32.0 L 642.0,32.2 L 643.0,32.4 L 644.0,32.6 L 645.0,33.0 L 646.0,33.4 L 647.0,33.9 L 648.0,34.5 L 649.0,35.2 L 650.0,35.9 L 651.0,36.7 L 652.0,37.5 L 653.0,38.5 L 654.0,39.4 L 655.0,40.5 L 656.0,41.6 L 657.0,42.7 L 658.0,44.0 L 659.0,45.2 L 660.0,46.5 L 661.0,47.8 L 662.0,49.2 L 663.0,50.6 L 664.0,52.0 L 665.0,53.5 L 666.0,55.0 L 667.0,56.5 L 668.0,58.0 L 669.0,59.5 L 670.0,61.0" class="dw__welle" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><text x="120" y="124" class="dw__schrift" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.62" data-text="frage.digital.a">die Welle</text><text x="350" y="124" class="dw__schrift" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.62" data-text="frage.digital.b">was gespeichert wird</text><text x="580" y="124" class="dw__schrift" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.62" data-text="frage.digital.c">was herauskommt</text></svg>
@@ -2533,14 +2481,14 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
             <p data-html="frage.digital.3">
               Was digital wirklich verloren geht, ist kleiner und langweiliger:
               ein Grundrauschen aus dem Runden, bei 16 Bit rund 96 Dezibel unter
-              dem Signal — <strong>leiser als das Rillenrauschen jeder
+              dem Signal, <strong>leiser als das Rillenrauschen jeder
               Schallplatte</strong>. Dazu kommen Filternachschwingen und Jitter,
               beides hörbar nur in schlecht gebauten Geräten.
             </p>
             <p data-html="frage.digital.4">
               Wir schreiben das hier hin, obwohl es unserem eigenen Gefühl
               widerspricht. <strong>Wer sagt, er höre bei Vinyl etwas anderes,
-              hat recht</strong> — nur liegt es nicht an der Treppe. Es liegt am
+              hat recht</strong>. Nur liegt es nicht an der Treppe. Es liegt am
               Schnitt, am Verzerren, das mit der Musik atmet, und daran, dass man
               eine Platte nicht nebenbei hört.
             </p>
@@ -2568,18 +2516,18 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
         <summary data-text="frage.528.titel">Was ist mit 528 Hz und den Solfeggio-Frequenzen?</summary>
         <div class="antwort">
           <p data-text="frage.528.1">
-            528 Hz ist kein Kammerton, sondern ein einzelner Ton — ungefähr ein
+            528 Hz ist kein Kammerton, sondern ein einzelner Ton, ungefähr ein
             c″. Ein Kammerton legt das a′ fest, alles andere folgt daraus. Der
             Tuner verschiebt den ganzen Klang um ein Intervall; er stellt keinen
             Einzelton ein.
           </p>
           <p data-html="frage.528.2">
             Rechnen lässt es sich trotzdem: Wer sein c″ bei 528 Hz haben will,
-            stellt a′ auf <strong>444,0 Hz</strong> — das kann der Regler. Bei
+            stellt a′ auf <strong>444,0 Hz</strong>. Das kann der Regler. Bei
             a′ = 432 Hz liegt dasselbe c″ bei rund 513,7 Hz.
           </p>
           <p data-html="frage.528.3">
-            Eine Wirkung der Solfeggio-Reihe ist nicht belegt — deshalb
+            Eine Wirkung der Solfeggio-Reihe ist nicht belegt; deshalb
             behaupten wir keine. Woher die Zahlen stammen, ein Buch von 1999,
             steht auf der <a href="/de/solfeggio/">Solfeggio-Seite</a>.
           </p>
@@ -2590,10 +2538,10 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
         <summary data-text="frage.systeme.titel">Welche Systeme werden unterstützt?</summary>
         <div class="antwort">
           <p data-html="frage.systeme.1">
-            <strong>macOS ab 14.4</strong> — die vollständige App in der
-            Menüleiste. <strong>Windows 11</strong> — eigenes Fenster und
+            <strong>macOS ab 14.4</strong>: die vollständige App in der
+            Menüleiste. <strong>Windows 11</strong>: eigenes Fenster und
             Leistensymbol, der Systemton wird über WASAPI abgegriffen.
-            <strong>Linux mit PipeWire ab 0.3.60</strong> — Symbol in der
+            <strong>Linux mit PipeWire ab 0.3.60</strong>: Symbol in der
             Leiste: Stimmungen unter Namen, Ein und Aus, Wahl der Engine,
             Ausgabegerät, Start beim Anmelden. Darunter arbeitet ein
             LADSPA-Plugin in der Filterkette. Als .deb für Ubuntu, Zorin,
@@ -2602,7 +2550,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
           <p data-text="frage.systeme.2">
             Unter GNOME braucht das Leistensymbol einmalig die
             AppIndicator-Erweiterung. Das Paket empfiehlt sie, und das Programm
-            sagt es beim Start — statt unsichtbar zu bleiben und den Eindruck zu
+            sagt es beim Start, statt unsichtbar zu bleiben und den Eindruck zu
             hinterlassen, es sei nichts installiert worden.
           </p>
           <p data-html="frage.systeme.3">
@@ -2610,7 +2558,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
             den Systemton um und erkennen die Stimmung der Quelle wie die
             Mac-App, sind aber kürzer im Gebrauch. Auf Linux steht die Frequenz
             nicht im Symbol, sondern im Menü. Die Windows-Fassung ist noch
-            nicht signiert — SmartScreen warnt beim ersten Start.
+            nicht signiert: SmartScreen warnt beim ersten Start.
           </p>
         </div>
       </details>
@@ -2621,7 +2569,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
           <p data-text="frage.telefon.1">
             Weil dort die Grenze der Sandbox verläuft, nicht die des Aufwands. Auf
             iOS gibt es kein Gegenstück in irgendeiner Form. Auf Android darf man
-            fremden Ton nur mitschneiden, wenn die abspielende App es gestattet —
+            fremden Ton nur mitschneiden, wenn die abspielende App es gestattet;
             und Spotify, Netflix und YouTube gestatten es nicht.
           </p>
           <p data-text="frage.telefon.2">
@@ -2638,14 +2586,14 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
             Weil eine Webseite raten muss und die App messen kann. Eine Seite im
             Browser nimmt an, die Aufnahme liege auf 440 Hz, rechnet den festen
             Faktor 432⁄440 und wendet ihn auf alles an. Bei einer Aufnahme, die auf
-            443 liegt — wie viele Orchester heute — landet man damit
+            443 liegt, wie viele Orchester heute, landet man damit
             auf 435 statt auf 432.
           </p>
           <p data-text="frage.webseite.2">
             Der Tuner versucht, die tatsächliche Stimmung des laufenden Klangs zu
             bestimmen. Bei klaren, gehaltenen Tönen gelingt das, und dann wird, was
             auf 443 liegt, um 443 → 432 verschoben, nicht um 440 → 432. Bei
-            gemischter Musik — Gesang mit Vibrato, mehrere Stimmen, Schlagzeug — ist
+            gemischter Musik (Gesang mit Vibrato, mehrere Stimmen, Schlagzeug) ist
             die Messung noch zu unsicher; dann bleibt er bei 440 Hz, bis du selbst
             wählst. Und er kommt an den
             Systemton, nicht nur an einen Tab.
@@ -2653,8 +2601,8 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
           <ul class="werte">
             <li><b data-text="frage.webseite.w1.zahl">1,85 %</b><span data-text="frage.webseite.w1.was">So weit liegt der Zeitdehnungsfaktor von der Identität entfernt. Bei einer Oktave wären es 50 %.</span></li>
             <li><b data-text="frage.webseite.w2.zahl">±0 %</b><span data-text="frage.webseite.w2.was">Das Tempo bleibt. Beim bloßen Langsamerabspielen würden aus 120 BPM 117,8.</span></li>
-            <li><b data-text="frage.webseite.w3.zahl">0,09 %</b><span data-text="frage.webseite.w3.was">eines Kerns bei der schnellen Engine — das 1077-fache der Echtzeit, auf Windows gemessen.</span></li>
-            <li><b data-text="frage.webseite.w4.zahl">0</b><span data-text="frage.webseite.w4.was">Allokationen im Echtzeit-Rückruf. Nicht behauptet: Das Bauskript zerlegt die DLL und listet jeden Aufruf, der herausführt. Es sind keine.</span></li>
+            <li><b data-text="frage.webseite.w3.zahl">0,09 %</b><span data-text="frage.webseite.w3.was">eines Kerns bei der schnellen Engine, das 1077-fache der Echtzeit, auf Windows gemessen.</span></li>
+            <li><b data-text="frage.webseite.w4.zahl">0</b><span data-text="frage.webseite.w4.was">Allokationen im Echtzeit-Rückruf. Das Bauskript zerlegt die DLL und listet jeden Aufruf, der herausführt. Es sind keine.</span></li>
           </ul>
         </div>
       </details>
@@ -2663,12 +2611,12 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
         <summary data-text="frage.latenz.titel">Wie viel Verzögerung kostet das?</summary>
         <div class="antwort">
           <p data-text="frage.latenz.1">
-            Tonhöhe zu verschieben, ohne das Tempo anzutasten, kostet Zeit — und
+            Tonhöhe zu verschieben, ohne das Tempo anzutasten, kostet Zeit, und
             wie viel, hängt vom Verfahren ab. Du wählst.
           </p>
           <ul class="werte">
             <li><b data-text="frage.latenz.w1.zahl">21 ms</b><span data-html="frage.latenz.w1.was"><strong>Delay-Line.</strong> Schnell genug für Video und fürs Mitspielen. Der Ton bleibt an den Lippen.</span></li>
-            <li><b data-text="frage.latenz.w2.zahl">240 ms</b><span data-html="frage.latenz.w2.was"><strong>High Quality</strong> (Signalsmith). Klingt besser, ist bei Video aber unbrauchbar — eine Viertelsekunde Versatz sieht man.</span></li>
+            <li><b data-text="frage.latenz.w2.zahl">240 ms</b><span data-html="frage.latenz.w2.was"><strong>High Quality</strong> (Signalsmith). Klingt besser, ist bei Video aber unbrauchbar: eine Viertelsekunde Versatz sieht man.</span></li>
           </ul>
           <p style="margin-top:1.2rem" data-text="frage.latenz.2">
             Der Umschalter blendet über 25 ms über, damit der Wechsel nicht knackt.
@@ -2688,7 +2636,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
           <p data-html="frage.radio.2">
             Gefragt wird dabei zweimal: Die Seite fragt einmal nach, und der Tuner
             fragt dich. <strong>Ohne deine Zustimmung erfährt keine Webseite, dass
-            du ihn benutzt</strong> — auch nicht, dass er installiert ist. Eine
+            du ihn benutzt</strong>, auch nicht, dass er installiert ist. Eine
             Liste erlaubter Webseiten im Programmtext wäre bequemer gewesen. Sie
             hätte nur die falsche Frage beantwortet.
           </p>
@@ -2698,8 +2646,8 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
       <details class="frage">
         <summary data-text="frage.preis.titel">Was kostet es?</summary>
         <div class="antwort">
-          <p data-text="frage.preis.1">Die Gratisfassungen von Tuner und Converter für macOS kosten nichts. Sie verlangen kein Konto, keine E-Mail-Adresse und keine Zahlungsdaten — du lädst eine Datei, und das war es. Der Tuner kann die ersten 14 Tage alles, danach stimmt er gratis und ohne Ablauf jeden Tag 15 Minuten auf 432 Hz um, 440 Hz ohne Grenze. Der Converter kann die ersten 14 Tage alles, danach an drei Gratistagen je 3 Dateien auf 432 Hz; messen bleibt immer frei.</p>
-          <p data-text="frage.preis.2">Erweiterte Fassungen mit weiteren Stimmungen, genaueren Qualitäten und — beim Converter — ohne Mengengrenze sind geplant. Verkauft wird hier noch nichts, und einen Preis nennen wir erst, wenn es so weit ist.</p>
+          <p data-text="frage.preis.1">Die Gratisfassungen von Tuner und Converter für macOS kosten nichts. Sie verlangen kein Konto, keine E-Mail-Adresse und keine Zahlungsdaten: du lädst eine Datei, und das war es. Der Tuner kann die ersten 14 Tage alles, danach stimmt er gratis und ohne Ablauf jeden Tag 15 Minuten auf 432 Hz um, 440 Hz ohne Grenze. Der Converter kann die ersten 14 Tage alles, danach an drei Gratistagen je 3 Dateien auf 432 Hz; messen bleibt immer frei.</p>
+          <p data-text="frage.preis.2">Erweiterte Fassungen mit weiteren Stimmungen, genaueren Qualitäten und (beim Converter) ohne Mengengrenze sind geplant. Verkauft wird hier noch nichts, und einen Preis nennen wir erst, wenn es so weit ist.</p>
         </div>
       </details>
 
@@ -2709,7 +2657,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
           <p data-html="frage.daten.1">
             <strong>Diese Seite</strong> setzt keine Cookies, misst nichts und
             lädt nichts von fremden Servern nach. Die Schriften liegen auf
-            demselben Server wie die Seite — ein Verweis auf eine Schriftsammlung
+            demselben Server wie die Seite. Ein Verweis auf eine Schriftsammlung
             in den USA würde deine IP-Adresse dorthin schicken, bevor du irgendwo
             geklickt hast.
           </p>
@@ -2717,7 +2665,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
             <strong>Der Tuner</strong> braucht kein Konto und schickt nichts weg.
             Er verarbeitet den Ton auf dem Rechner selbst und schreibt ihn nirgends
             mit. Die einzige Schnittstelle nach außen ist der Dienst für das Radio
-            auf <code>127.0.0.1</code> — der verlässt deinen Rechner nicht und
+            auf <code>127.0.0.1</code>. Der verlässt deinen Rechner nicht und
             antwortet nur, wenn du es erlaubst.
           </p>
           <p data-html="frage.daten.3">
@@ -2755,52 +2703,48 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
 <details class="rahmen teil teil--linie klappe" id="wege">
   <summary class="klappe__griff">
     <div class="eng">
-      <p class="eyebrow" data-text="wege.eyebrow">Zum Einordnen</p>
       <h2 data-html="wege.titel">Drei Wege zu <em>432 Hz</em>.</h2>
     </div>
   </summary>
   <div class="eng">
     <p data-text="wege.vorwort">
       Es gibt drei Möglichkeiten, 432 Hz zu genießen. Sie schließen einander
-      nicht aus — sie beantworten verschiedene Fragen.
+      nicht aus. Sie beantworten verschiedene Fragen.
     </p>
 
     <div class="wege">
       <section class="weg">
         <svg class="weg__zeichen" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="24" rx="2"/><path d="M14 40h20"/><path d="M20 34v6"/><path d="M28 34v6"/></svg>
-        <h3 data-html="wege.1.titel"><b>1</b> Der Tuner — systemweit</h3>
+        <h3 data-html="wege.1.titel"><b>1</b> Der Tuner: systemweit</h3>
         <p data-text="wege.1.was">Funktioniert nur an Computern. Jede App, jeder Dienst, ohne eine Datei anzufassen.</p>
-        <p data-html="wege.1.stand">Der Stand: Für macOS signiert und von Apple beglaubigt, für Windows und Linux ebenfalls zu laden. In den App Store kann er nicht — dafür sitzt er zu tief im System. Über diese Seite geht es.</p>
+        <p data-html="wege.1.stand">Der Stand: Für macOS signiert und von Apple beglaubigt, für Windows und Linux ebenfalls zu laden. In den App Store kann er nicht: dafür sitzt er zu tief im System. Über diese Seite geht es.</p>
       </section>
 
       <section class="weg">
         <svg class="weg__zeichen" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="5" width="18" height="38" rx="3"/><path d="M21 38h6"/></svg>
         <h3 data-html="wege.2.titel"><b>2</b> Player, die im Abspielen umrechnen</h3>
         <p data-text="wege.2.was">Mit jeder DRM-freien Quelle, auch auf dem Handy. Der Haken: Man muss die Musik besitzen und irgendwo liegen haben.</p>
-        <p data-html="wege.2.stand">Diese Nachfrage deckt vorerst <a href="https://iyambae.fm">iyambae.fm</a> ab, was die Radios angeht. Ein eigener Player ist geplant — aber erst, wenn wir wissen, was wir anders und besser machen können.</p>
+        <p data-html="wege.2.stand">Diese Nachfrage deckt vorerst <a href="https://iyambae.fm">iyambae.fm</a> ab, was die Radios angeht. Ein eigener Player ist geplant, aber erst, wenn wir wissen, was wir anders und besser machen können.</p>
       </section>
 
       <section class="weg">
         <svg class="weg__zeichen" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h16l8 8v30H12z"/><path d="M28 5v8h8"/><path d="M19 26h10"/><path d="M19 32h10"/></svg>
-        <h3 data-html="wege.3.titel"><b>3</b> Converter — Dateien dauerhaft umstimmen</h3>
-        <p data-text="wege.3.was">Nur mit DRM-freiem Material, und ehrlich gesagt nur bei „lossless“ zu empfehlen: .flac oder .wav.</p>
-        <p data-html="wege.3.stand">Was einmal stark komprimiert wurde, müsste beim Umwandeln ein zweites Mal komprimiert werden. Der IYAMBAE Converter tut das nicht: Er nimmt auch MP3 oder AAC an, legt das Ergebnis aber verlustfrei als FLAC ab. Der Ton wird <strong>einmal neu berechnet — aber nicht ein zweites Mal komprimiert</strong>. Darin liegt der Unterschied.</p>
+        <h3 data-html="wege.3.titel"><b>3</b> Converter: Dateien dauerhaft umstimmen</h3>
+        <p data-text="wege.3.was">Nur mit DRM-freiem Material, und zu empfehlen nur bei „lossless“: .flac oder .wav.</p>
+        <p data-html="wege.3.stand">Was einmal stark komprimiert wurde, müsste beim Umwandeln ein zweites Mal komprimiert werden. Der IYAMBAE Converter tut das nicht: Er nimmt auch MP3 oder AAC an, legt das Ergebnis aber verlustfrei als FLAC ab. Der Ton wird <strong>einmal neu berechnet, aber nicht ein zweites Mal komprimiert</strong>. Darin liegt der Unterschied.</p>
       </section>
     </div>
 
     <p data-html="wege.schluss">Tuner und Converter sind da, die Webseite auch. Den Tuner für macOS gibt es gratis und ohne
       Ablauf, den Converter gratis zum Kennenlernen. <strong>Es wird Zeit,
       dass jeder die Freiheit hat, Musik in der Stimmung zu hören, die er selbst
-      gewählt hat.</strong> Wenn das im Alltag schon nicht geht — Telefonklingeln,
-      Türglocken, Kirchenglocken, Sirenen, Kaufhausmusik —, dann wenigstens an den
-      eigenen Geräten.</p>
+      gewählt hat.</strong> Türglocken, Sirenen und Kaufhausmusik kannst du dir nicht aussuchen, deine eigenen Geräte schon.</p>
   </div>
 </details>
 
 <details class="rahmen teil teil--linie klappe">
   <summary class="klappe__griff">
     <div class="eng">
-      <p class="eyebrow" data-text="fremd.eyebrow">Fremde Quellen</p>
       <h2 data-text="fremd.titel">Was andere dazu schreiben.</h2>
     </div>
   </summary>
@@ -2855,7 +2799,7 @@ html[data-os="mobil"] .plattform__zusatz { display: none; }
       Heilmittel. Er verändert Tonhöhe, sonst nichts.
     </p>
     <div class="fuss__reihe">
-      <span data-text="fuss.zeile">IYAMBAE — kuratiertes Webradio und Werkzeuge fürs Hören.</span>
+      <span data-text="fuss.zeile">IYAMBAE: kuratiertes Webradio und Werkzeuge fürs Hören.</span>
       <nav class="fuss__wege">
         <a href="https://iyambae.fm">iyambae.fm</a>
         <a href="https://iyambae.fm/recht/impressum/" data-text="fuss.impressum">Impressum</a>

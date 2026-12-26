@@ -115,6 +115,7 @@ a { color: var(--verweis); }
        Bildmitte eierte das Logo. */
     transform-origin: 50% 65.9%;
 }
+@media (prefers-reduced-motion: reduce) { .ladeschirm__marke { animation: none; } }
 .ladeschirm__unter { font-family: var(--mono); font-size: 0.78rem; color: var(--text-leise); }
 
 /* ── Kopf ────────────────────────────────────────────────────────── */
@@ -133,7 +134,7 @@ a { color: var(--verweis); }
     font-family: var(--anzeige); font-weight: 900; font-size: 0.95rem;
     letter-spacing: 0.14em; color: var(--gold);
 }
-.logo__wort span { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.3em; color: var(--blau-hell); }
+.logo__wort span { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.3em; color: var(--blau-hell); }
 
 /* Zugeklappt ist die Suche eine Lupe, aufgeklappt ein Feld. Der Uebergang
    laeuft ueber die Breite, damit die Nachbarn in der Kopfzeile mitwandern
@@ -239,15 +240,12 @@ a { color: var(--verweis); }
    Schalter tut das nicht — er sieht aus wie eine Einstellung, an der man
    vorbeiliest. Ein abgesetztes Feld mit einem Satz daneben sagt, worum es
    geht, bevor man es anfasst.
-
-   Die goldene Kante ist dieselbe Farbe wie der Abspielknopf: Sie sagt
-   „hier ist etwas los", ohne zu blinken. */
+ */
 .stimmung {
     margin-top: 1.2rem;
     max-width: 34rem;
     padding: 0.85rem 1rem;
     border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
-    border-inline-start: 3px solid var(--gold);
     border-radius: 0.6rem;
     background: linear-gradient(100deg,
         color-mix(in srgb, var(--gold) 9%, transparent) 0%,
@@ -348,8 +346,6 @@ body.stimmt-432 .stimmung__mehr {
    Countdown, keine zweite Frage. Ein Absatz in der Farbe des Hauses, ein
    Verweis, fertig. Wer weiterhoert, hoert weiter. */
 .abstand {
-    border-inline-start: 2px solid color-mix(in srgb, var(--gold) 40%, transparent);
-    padding-inline-start: 0.85rem;
     max-width: 34rem;
 }
 .abstand__satz {
@@ -393,6 +389,9 @@ body.stimmt-432 .stimmung__mehr {
 /* ── Kopfbereich ─────────────────────────────────────────────────── */
 .hero {
     display: grid; gap: clamp(1.2rem, 4vw, 2.5rem); align-items: center;
+    /* Die gedrehten Bilder des Plattenspielers ragen am Handy zwei Pixel
+       ueber den Rand; ohne Schnitt wird die Seite 392 statt 390 breit. */
+    overflow-x: clip;
     padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem);
 }
 @media (min-width: 800px) { .hero { grid-template-columns: auto 1fr; } }
@@ -615,6 +614,9 @@ body.stimmt-432 .pitch { top: 67.71%; }
     z-index: 6;
     transition: box-shadow 0.25s ease, background 0.25s ease;
 }
+/* Auf dem Handy ist der Knopf im Foto nur 28 x 23 px gross. Die
+   Trefferflaeche geht deshalb unsichtbar darueber hinaus. */
+.startstop::before { content: ''; position: absolute; inset: -10px; }
 .startstop:hover  { background: rgba(255, 255, 255, 0.12); }
 .startstop:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 body.spielt .startstop {
@@ -1002,7 +1004,6 @@ body.spielt .glanz {
     padding: 0.4rem 0.8rem;
     background: var(--karte-hoch);
     border: 1px solid var(--rand-hell);
-    border-inline-start: 3px solid var(--pink);
     border-radius: var(--rund);
     color: var(--text);
     font-family: var(--mono); font-size: var(--klein);
@@ -1620,12 +1621,12 @@ body.spielt .karte.ist-aktiv .karte__ikon--aus { display: block; }
 .karte__kaertchen { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 0.35rem; }
 .karte__ganz {
     pointer-events: auto;
-    padding: 0; border: 0; background: none;
+    padding: 0.35rem 0; min-height: 1.75rem; border: 0; background: none;
     font-family: var(--mono); font-size: var(--klein); letter-spacing: 0.04em;
     color: var(--gold); text-decoration: underline; text-underline-offset: 0.2em;
     cursor: pointer;
 }
-.karte__ganz:hover, .karte__ganz:focus-visible { color: var(--gold-hell, #FFD34D); outline: none; }
+.karte__ganz:hover, .karte__ganz:focus-visible { color: var(--gold-hell, #FFD34D); }
 [dir="rtl"] .karte__ganz { letter-spacing: normal; }
 
 /* Das Kärtchen in voller Länge — dieselbe Hülle wie die Einstellungen. */
@@ -1764,12 +1765,11 @@ body.spielt .karte.ist-aktiv .karte__ikon--aus { display: block; }
     opacity: 0.8;
     white-space: nowrap;
 }
-/* Die Klangangabe. Der farbige Balken links macht die vier Stufen im Raster
-   als Spalte lesbar, ohne dass vier Farben um Aufmerksamkeit streiten. */
+/* Die Klangangabe. Die Stufe steckt in der Schriftfarbe. */
 .karte__guete {
     flex: none;
     padding: 0.14rem 0.42rem;
-    border-inline-start: 3px solid currentColor;
+    border-radius: var(--rund);
     background: color-mix(in srgb, var(--hauch) 6%, transparent);
     font-family: var(--mono); font-size: var(--klein); font-weight: 700;
     letter-spacing: 0.04em; text-transform: uppercase;
@@ -1849,7 +1849,7 @@ body.spielt .karte.ist-aktiv .karte__ikon--aus { display: block; }
     padding-top: 1.2rem;
 }
 .katalogtext__knopf {
-    display: inline-flex; align-items: center; gap: 0.4rem;
+    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 1.75rem;
     cursor: pointer;
     /* Das Dreieck des Browsers passt nicht zur übrigen Setzung; der eigene
        Pfeil unten dreht sich mit [open]. */
@@ -1904,8 +1904,6 @@ body.spielt .karte.ist-aktiv .karte__ikon--aus { display: block; }
 .katalogtext__liste li {
     font-size: 0.82rem; color: var(--text-leise); line-height: 1.5;
     max-width: 52rem;
-    padding-inline-start: 0.8rem;
-    border-inline-start: 2px solid var(--rand);
 }
 .katalogtext__liste a { color: var(--text); text-decoration: none; font-weight: 600; }
 .katalogtext__liste a:hover { color: var(--verweis); text-decoration: underline; }
@@ -1931,6 +1929,7 @@ body.spielt .karte.ist-aktiv .karte__ikon--aus { display: block; }
     display: flex; flex-wrap: wrap; column-gap: 1rem; row-gap: 0.35rem;
     margin-top: 0.35rem; font-family: var(--mono); font-size: 0.75rem;
 }
+.fuss__kanal a, .fuss__recht a { display: inline-flex; align-items: center; min-height: 1.75rem; }
 .fuss__kanal a { color: var(--text-leise); text-decoration: none; }
 .fuss__kanal a:hover,
 .fuss__kanal a:focus-visible { color: var(--gold); text-decoration: underline; }
@@ -1946,7 +1945,6 @@ body.spielt .karte.ist-aktiv .karte__ikon--aus { display: block; }
     padding: 0.3rem 0.7rem;
     background: none; color: var(--text-leise);
     border: 1px solid var(--rand); border-radius: var(--rund);
-    border-inline-start: 3px solid var(--rand-hell);
     font-family: var(--mono); font-size: var(--klein); cursor: pointer;
     transition: color 0.18s ease, border-color 0.18s ease;
 }
@@ -1985,7 +1983,6 @@ body.spielt .karte.ist-aktiv .karte__ikon--aus { display: block; }
     padding: 0.85rem 1rem;
     background: var(--karte);
     border: 1px solid var(--rand);
-    border-inline-start: 3px solid var(--rand-hell);
     border-radius: var(--rund);
 }
 .einstellungen__text { flex: 1; min-width: 0; }
@@ -2572,12 +2569,13 @@ body.spielt .karte.ist-aktiv .karte__ikon--aus { display: block; }
    nur bei Sendern, die von ihren Hörern leben (lib/unterstuetzen.mjs). */
 .karte__unterstuetzen {
     margin-inline-start: auto; align-self: center;
+    display: inline-flex; align-items: center; min-height: 1.75rem;
     font-family: var(--mono); font-size: var(--klein); color: var(--text-leise);
     text-decoration: underline; text-underline-offset: 0.2em;
     text-decoration-color: color-mix(in srgb, var(--hauch) 25%, transparent);
 }
 .karte__unterstuetzen:hover, .karte__unterstuetzen:focus-visible {
-    color: var(--gold-hell, #FFD34D); text-decoration-color: currentColor; outline: none;
+    color: var(--gold-hell, #FFD34D); text-decoration-color: currentColor;
 }
 .kaertchen-fenster__unterstuetzen {
     display: inline-block; margin-top: 0.9rem;
@@ -2585,7 +2583,7 @@ body.spielt .karte.ist-aktiv .karte__ikon--aus { display: block; }
     text-decoration: underline; text-underline-offset: 0.2em;
 }
 .kaertchen-fenster__unterstuetzen:hover,
-.kaertchen-fenster__unterstuetzen:focus-visible { color: var(--gold-hell, #FFD34D); outline: none; }
+.kaertchen-fenster__unterstuetzen:focus-visible { color: var(--gold-hell, #FFD34D); }
 .kaertchen-fenster__unterstuetzen[hidden] { display: none; }
 
 /* ── Der Laden bei Tag ───────────────────────────────────────────

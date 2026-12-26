@@ -64,7 +64,7 @@ fuelle = RADIO.fuelle
 MARKEN = [
     "SPRACHE", "RICHTUNG", "TITEL", "BESCHREIBUNG", "ADRESSE",
     "SPRACHVERWEISE", "HEIM", "SPRACHWAHL_TITEL", "SPRACHWAHL",
-    "AUGENBRAUE", "ZEICHEN", "NAME", "WAS", "ZAHL",
+    "NAME", "WAS", "ZAHL",
     "HOEREN_ZIEL", "HOEREN", "SATZ432", "SENDER",
     "ANDERE_TITEL", "ANDERE", "FUSS", "JSONLD", "SAISON",
 ]
@@ -201,7 +201,7 @@ def senderliste(drin, uebersetzt, richtung, sprachkatalog):
     for s in drin:
         kaertchen = uebersetzt.get("sender", {}).get(s["id"]) or s.get("kaertchen", "")
         marke = sprachmarke(uebersetzt, "sender", s["id"], richtung)
-        angaben = f'{s["betreiber"]} · {s["ort"]}, {s["land"]} · {guete(s)}'
+        angaben = f'{RADIO.herkunft(s, " · ")} · {guete(s)}'
         zeilen.append('        <li class="sender__eintrag">')
         zeilen.append('            <div class="sender__kopf">')
         zeilen.append(f'                <h2 class="sender__name">'
@@ -260,7 +260,7 @@ def andere_regale(katalog, kuerzel, regal_id, uebersetzt):
         name = uebersetzt.get("regalname", {}).get(r["id"]) or r["name"]
         zeilen.append(f'            <li{saisonmerkmale(r)}>'
                       f'<a href="/{kuerzel}/regal/{r["id"]}/">'
-                      f'{esc(r.get("icon", ""))} {esc(name)}</a></li>')
+                      f'{esc(name)}</a></li>')
     zeilen.append('        </ul>')
     return "\n".join(zeilen)
 
@@ -297,7 +297,7 @@ def jsonld(katalog, regal, drin, kuerzel, uebersetzt, name, was):
             "url": s["homepage"],
             "address": {
                 "@type": "PostalAddress",
-                "addressLocality": s["ort"],
+                **({"addressLocality": s["ort"]} if RADIO.bekannt(s["ort"]) else {}),
                 "addressCountry": s["land"],
             },
             "knowsAbout": name,
@@ -373,8 +373,6 @@ def erzeuge_seite(vorlage, katalog, regal, kuerzel, texte):
         "HEIM": f"/{kuerzel}/",
         "SPRACHWAHL_TITEL": esc_attr(t("sprachwahl")),
         "SPRACHWAHL": sprachwahl(kuerzel, regal["id"]),
-        "AUGENBRAUE": esc(t("augenbraue")),
-        "ZEICHEN": esc(regal.get("icon", "")),
         "NAME": esc(name),
         "WAS": esc(was),
         "ZAHL": esc(zahl),

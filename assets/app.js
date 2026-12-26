@@ -165,6 +165,12 @@ const REGALE = KATALOG.regale;
 // Fassung, und sie steigt mit jeder Auslieferung.
 const FASSUNG = KATALOG._version ?? 'unbekannt';
 const SENDER = KATALOG.sender.filter(s => s.status !== 'tot');
+// „unbekannt" im Katalog ist eine Notiz an uns, keine Angabe fuer Hoerer.
+for (const s of SENDER) {
+  if (s.ort === 'unbekannt') s.ort = '';
+  if (s.betreiber === 'unbekannt') s.betreiber = '';
+}
+const herkunft = s => [s.betreiber, [s.ort, s.land].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
 
 /*
  Die Kaertchen in der Sprache des Lesers.
@@ -1225,7 +1231,7 @@ class UI {
             })()}
             ${guete ? `<span class="karte__guete karte__guete--${stufe}" title="${guetetitel}">${guete}</span>` : ''}
           </div>
-          <p class="karte__ort">${sender.ort} · ${sender.land}</p>
+          <p class="karte__ort">${[sender.ort, sender.land].filter(Boolean).join(' · ')}</p>
           ${sender.sprache && !verstehtMan(sender)
             ? `<p class="karte__stimme">${t('karte.moderation',
                 { sprache: t('sprachname.' + sender.sprache) })}</p>`
@@ -2034,7 +2040,7 @@ class UI {
     d.querySelector('.kaertchen-fenster__logo').src = senderbild(sender);
     d.querySelector('.kaertchen-fenster__name').textContent = sender.name;
     d.querySelector('.kaertchen-fenster__ort').textContent =
-      [sender.betreiber, [sender.ort, sender.land].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+      herkunft(sender);
     d.querySelector('.kaertchen-fenster__text').textContent = sender.kaertchen ?? '';
     const spielen = d.querySelector('.kaertchen-fenster__spielen');
     spielen.textContent = t(laeuft ? 'hero.knopf.pausieren' : 'hero.knopf.abspielen');
@@ -2080,7 +2086,7 @@ class UI {
     // nicht der laufende sein.
     const heroTeilen = document.getElementById('heroTeilen');
     if (heroTeilen) { heroTeilen.dataset.senderId = sender.id; heroTeilen.hidden = false; }
-    document.getElementById('heroOrt').textContent  = `${sender.betreiber} · ${sender.ort}, ${sender.land}`;
+    document.getElementById('heroOrt').textContent  = herkunft(sender);
     document.getElementById('heroKaertchen').textContent = sender.kaertchen;
     const guete = sender.codec === 'flac' ? t('hero.guete.flac')
                 : ['opus','vorbis'].includes(sender.codec) ? sender.codec.toUpperCase()
@@ -2774,14 +2780,14 @@ class App {
       t('tipp.woche', { woche: tipp.woche, jahr: tipp.jahr });
     document.getElementById('tippName').textContent = s.name;
     document.getElementById('tippOrt').textContent =
-      `${s.betreiber} · ${s.ort}, ${s.land} · ${this.ui.regale.find(r => r.id === s.regal)?.name ?? ''}`;
+      `${herkunft(s)} · ${this.ui.regale.find(r => r.id === s.regal)?.name ?? ''}`;
     document.getElementById('tippKaertchen').textContent = s.kaertchen;
     document.getElementById('tippLink').href = s.homepage;
     document.getElementById('tippPlay').onclick = () => this.spieleSender(s);
 
     const dazu = dazuPassend(s, this.ui.sender, 3);
     document.getElementById('tippDazu').innerHTML = dazu
-      .map(d => `<button class="tipp__dazuKnopf" data-sender-id="${d.id}">${d.name}<span>${d.ort}</span></button>`)
+      .map(d => `<button class="tipp__dazuKnopf" data-sender-id="${d.id}">${d.name}<span>${d.ort || d.land}</span></button>`)
       .join('');
     document.getElementById('tippDazu').querySelectorAll('.tipp__dazuKnopf').forEach(k => {
       k.addEventListener('click', () => {
@@ -3692,7 +3698,7 @@ class App {
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: sender.name,
-        artist: sender.betreiber ?? 'IYAMBAE FM',
+        artist: sender.betreiber || 'IYAMBAE FM',
         album: 'IYAMBAE FM',
       });
       // Play spielt, Pause haelt an — nichts davon schaltet um. Sonst

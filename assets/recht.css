@@ -42,10 +42,6 @@
     font-weight: 600;
     color: var(--text);
     margin: 2.5rem 0 0.8rem;
-    padding-inline-start: 0.75rem;
-    /* Derselbe Reiter wie im Laden — hier trennt er Abschnitte statt
-       Kategorien, aber es ist dieselbe Geste. */
-    border-inline-start: 3px solid var(--pink);
 }
 .rechtstext h3 {
     font-size: 1.02rem; font-weight: 700; color: var(--text);
@@ -78,7 +74,6 @@
     padding: 0.9rem 1.1rem;
     background: var(--karte);
     border: 1px solid var(--rand);
-    border-inline-start: 3px solid var(--blau-hell);
     color: var(--text);
 }
 
@@ -91,7 +86,6 @@
     padding: 0.85rem 1rem;
     background: var(--karte);
     border: 1px solid var(--rand);
-    border-inline-start: 3px solid var(--rand-hell);
     font-family: var(--mono); font-size: 0.82rem; line-height: 1.55;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -139,7 +133,6 @@
    Code. Gelb auf Papier ist nicht lesbar, also Dunkelgold. */
 @media (prefers-color-scheme: light) {
     .rechtstext { color: var(--text-satz); }
-    .rechtstext h2 { border-inline-start-color: var(--gold); }
     .rechtstext a { color: var(--verweis); }
     .rechtstext code { background: rgba(42, 24, 56, 0.07); }
 }

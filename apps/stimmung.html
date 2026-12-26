@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title data-text="mess.seite.titel">Auf welche Frequenz ist meine Musik gestimmt? — kostenlos messen</title>
-<meta name="description" data-inhalt="mess.seite.beschreibung" content="Zieh eine Musikdatei ins Fenster und erfahre, auf welchem Kammerton sie wirklich steht — 432, 440, 443 Hz oder etwas dazwischen. Gerechnet wird im Browser: Deine Datei verlässt deinen Rechner nicht. Kostenlos, ohne Konto, ohne Hochladen.">
+<title data-text="mess.seite.titel">Auf welche Frequenz ist meine Musik gestimmt? Kostenlos messen</title>
+<meta name="description" data-inhalt="mess.seite.beschreibung" content="Zieh eine Musikdatei ins Fenster und erfahre, auf welchem Kammerton sie wirklich steht: 432, 440, 443 Hz oder etwas dazwischen. Gerechnet wird im Browser: Deine Datei verlässt deinen Rechner nicht. Kostenlos, ohne Konto, ohne Hochladen.">
 <meta name="theme-color" content="#0A0908">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IYAMBAE Tuner">
-<meta property="og:title" data-inhalt="mess.seite.titel" content="Auf welche Frequenz ist meine Musik gestimmt? — kostenlos messen">
-<meta property="og:description" data-inhalt="mess.seite.beschreibung" content="Zieh eine Musikdatei ins Fenster und erfahre, auf welchem Kammerton sie wirklich steht — 432, 440, 443 Hz oder etwas dazwischen. Gerechnet wird im Browser: Deine Datei verlässt deinen Rechner nicht. Kostenlos, ohne Konto, ohne Hochladen.">
+<meta property="og:title" data-inhalt="mess.seite.titel" content="Auf welche Frequenz ist meine Musik gestimmt? Kostenlos messen">
+<meta property="og:description" data-inhalt="mess.seite.beschreibung" content="Zieh eine Musikdatei ins Fenster und erfahre, auf welchem Kammerton sie wirklich steht: 432, 440, 443 Hz oder etwas dazwischen. Gerechnet wird im Browser: Deine Datei verlässt deinen Rechner nicht. Kostenlos, ohne Konto, ohne Hochladen.">
 <meta property="og:url" content="https://apps.iyambae.fm/de/stimmung/">
 <meta property="og:locale" content="de">
 <meta name="twitter:card" content="summary">
@@ -74,7 +74,7 @@
 .ergebnis__satz strong { color: var(--text); }
 .werte { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0; }
 .wert { padding: .9rem clamp(1rem, 3vw, 1.6rem); border-top: 1px solid var(--kante); border-inline-end: 1px solid var(--kante); }
-.wert__name { font-family: var(--daten); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--leiser); }
+.wert__name { font-family: var(--daten); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--leiser); }
 .wert__zahl { font-family: var(--daten); font-size: 1rem; margin-top: .2rem; }
 .leiste { height: 4px; background: var(--kante); margin-top: .45rem; }
 .leiste__voll { height: 100%; background: var(--akzent); }
@@ -133,16 +133,15 @@
 <main>
 
 <section class="rahmen teil">
-  <p class="eyebrow" data-text="mess.eyebrow">Kostenlos · nichts wird hochgeladen</p>
   <h1 data-text="mess.titel">Auf welchem Kammerton steht deine Musik?</h1>
-  <p class="vorwort" data-text="mess.vorwort">Zieh eine Datei hierher. Du erfährst in ein paar Sekunden, worauf die Aufnahme wirklich gestimmt ist — und wie weit das von 432 Hz entfernt ist.</p>
+  <p class="vorwort" data-text="mess.vorwort">Zieh eine Datei hierher. Du erfährst in ein paar Sekunden, worauf die Aufnahme wirklich gestimmt ist, und wie weit das von 432 Hz entfernt ist.</p>
 
   <!-- Die Ablegefläche ist zugleich das Formular. Ein <label> um alles,
        damit auch ein Klick irgendwo in die Fläche den Dateiwähler öffnet —
        und damit die Tastatur denselben Weg hat wie die Maus. -->
   <label class="zone" id="zone">
     <span class="zone__gross" data-text="mess.zone.gross">Musikdatei hierher ziehen</span>
-    <span class="zone__klein" data-text="mess.zone.klein">MP3, M4A, WAV, FLAC, OGG — was dein Browser abspielen kann</span>
+    <span class="zone__klein" data-text="mess.zone.klein">MP3, M4A, WAV, FLAC, OGG und was dein Browser sonst abspielen kann</span>
     <input type="file" id="datei" accept="audio/*,.flac,.m4a,.aac,.opus,.wav,.aiff,.aif">
     <span class="zone__knopf" data-text="mess.zone.knopf">Datei wählen</span>
   </label>
@@ -171,7 +170,7 @@
           <span class="rueck__dazu" data-html="rueck.dazu.messung">Gesendet werden die gemessene Stimmung, die Sicherheit, die Art der Datei und eine grobe Längenstufe. <strong>Nicht die Datei, nicht ihr Name, nichts über dich.</strong></span>
         </span>
       </label>
-      <p class="rueck__danke" id="rueckDanke" hidden data-text="rueck.danke">Angekommen. Danke — daraus wird die Zahl, die hier eines Tages steht.</p>
+      <p class="rueck__danke" id="rueckDanke" hidden data-text="rueck.danke">Angekommen. Danke. Daraus wird die Zahl, die hier eines Tages steht.</p>
     </div>
 
     <!-- Die Prüfsumme rechnet der Browser aus der geladenen Datei; sie
@@ -185,7 +184,7 @@
          Befund — siehe assets/lib/abzeichen.mjs. -->
     <div class="abz" id="abzKasten" hidden>
       <p class="abz__titel" data-text="abz.titel">Mess-Abzeichen für dein Video</p>
-      <p class="abz__dazu" data-html="abz.dazu">Gesendet werden nur der gemessene Kammerton, die Sicherheit, die Länge der Datei und ihre Prüfsumme. <strong>Nicht die Datei, nicht ihr Name.</strong> Das Abzeichen ist öffentlich und sagt nur, dass <em>diese</em> Datei heute so gemessen wurde — nicht, dass dein Video sie enthält. Nach zwei Jahren wird es gelöscht.</p>
+      <p class="abz__dazu" data-html="abz.dazu">Gesendet werden nur der gemessene Kammerton, die Sicherheit, die Länge der Datei und ihre Prüfsumme. <strong>Nicht die Datei, nicht ihr Name.</strong> Das Abzeichen ist öffentlich und sagt nur, dass <em>diese</em> Datei heute so gemessen wurde, nicht, dass dein Video sie enthält. Nach zwei Jahren wird es gelöscht.</p>
       <button type="button" class="abz__knopf" id="abzKnopf" data-text="abz.knopf">Abzeichen erzeugen</button>
       <p class="abz__fehler" id="abzFehler" hidden data-text="abz.fehler">Das hat nicht geklappt. Versuch es gleich noch einmal.</p>
       <div id="abzFertig" hidden>
@@ -202,9 +201,9 @@
 <section class="rahmen teil teil--linie">
   <div class="brücke">
     <h2 data-text="mess.bruecke.titel">Und jetzt?</h2>
-    <p data-html="mess.bruecke.text">Diese Seite <em>sagt dir</em>, worauf deine Musik steht. Der <strong>IYAMBAE Tuner</strong> <em>ändert</em> es — für alles, was aus deinen Lautsprechern kommt: Spotify, YouTube, dein Player, ohne eine einzige Datei anzufassen. Und er misst dabei genauso, statt 440 anzunehmen.</p>
+    <p data-html="mess.bruecke.text">Diese Seite <em>sagt dir</em>, worauf deine Musik steht. Der <strong>IYAMBAE Tuner</strong> <em>ändert</em> es, für alles, was aus deinen Lautsprechern kommt: Spotify, YouTube, dein Player, ohne eine einzige Datei anzufassen. Und er misst dabei genauso, statt 440 anzunehmen.</p>
     <a class="brücke__knopf" href="/de/" data-text="mess.bruecke.knopf">Den Tuner ansehen</a>
-    <p style="margin-top:1rem" data-html="mess.hoertest">Und wenn du wissen willst, was deine <em>Ohren</em> hergeben: Im <a href="/de/hoertest/">Blindtest</a> hörst du dieselbe Stelle zweimal, verschieden gestimmt, und rätst — fünf Durchgänge, mit ehrlicher Auswertung.</p>
+    <p style="margin-top:1rem" data-html="mess.hoertest">Und wenn du wissen willst, was deine <em>Ohren</em> hergeben: Im <a href="/de/hoertest/">Blindtest</a> hörst du dieselbe Stelle zweimal, verschieden gestimmt, und rätst. Nach fünf Durchgängen siehst du dein Ergebnis.</p>
   </div>
 </section>
 
@@ -220,12 +219,12 @@
        Satz und die Begründung erst danach. -->
   <div class="frage">
     <p class="frage__titel" data-text="mess.frage.hochladen.titel">Wird meine Datei hochgeladen?</p>
-    <p data-html="mess.frage.hochladen.text"><strong>Nein.</strong> Die Rechnung läuft in deinem Browser, auf deinem Gerät. Die Datei wird nicht übertragen, nicht zwischengespeichert und nicht gespeichert. Du kannst die Netzwerkverbindung trennen, nachdem diese Seite geladen ist — das Messen funktioniert weiter.</p>
+    <p data-html="mess.frage.hochladen.text"><strong>Nein.</strong> Die Rechnung läuft in deinem Browser, auf deinem Gerät. Die Datei wird nicht übertragen, nicht zwischengespeichert und nicht gespeichert. Du kannst die Netzwerkverbindung trennen, nachdem diese Seite geladen ist. Das Messen funktioniert weiter.</p>
   </div>
 
   <div class="frage">
     <p class="frage__titel" data-text="mess.frage.kammerton.titel">Was heißt „Kammerton A“?</p>
-    <p data-html="mess.frage.kammerton.text">Der Kammerton ist der Bezugston, auf den ein Stück gestimmt ist — angegeben als Frequenz des Tons A über dem mittleren C. <strong>Heute üblich sind 440 Hz</strong>, festgelegt 1955 in der Norm ISO 16. Wer 432 Hz hört, hat sein Material um rund 1,8 Prozent tiefer gestimmt: 31,8 Cent, knapp ein Drittel Halbton.</p>
+    <p data-html="mess.frage.kammerton.text">Der Kammerton ist der Bezugston, auf den ein Stück gestimmt ist, angegeben als Frequenz des Tons A über dem mittleren C. <strong>Heute üblich sind 440 Hz</strong>, festgelegt 1955 in der Norm ISO 16. Wer 432 Hz hört, hat sein Material um rund 1,8 Prozent tiefer gestimmt: 31,8 Cent, knapp ein Drittel Halbton.</p>
   </div>
 
   <div class="frage">
@@ -235,24 +234,24 @@
 
   <div class="frage">
     <p class="frage__titel" data-text="mess.frage.genau.titel">Wie genau ist die Messung?</p>
-    <p data-html="mess.frage.genau.text">An reinen Tönen von 432 bis 445 Hz liegt der Fehler unter <strong>0,2 Cent</strong>, an echter Musik unter <strong>1 Cent</strong> — nachgeprüft an Aufnahmen, die wir selbst absichtlich verstimmt haben, damit die Wahrheit bekannt war. Ein Cent ist der hundertste Teil eines Halbtons; geübte Ohren unterscheiden im direkten Vergleich bestenfalls etwa drei.</p>
-    <p data-html="mess.frage.genau.wie">Gerechnet wird über die Gipfel im Frequenzspektrum: Jeder Ton wird gefragt, wie weit er von der nächsten gleichstufigen Stufe abweicht, und aus allen zusammen wird ein <em>zirkulärer</em> Mittelwert gebildet — zirkulär, weil +49 und −51 Cent dieselbe Stimmung sind. Es ist dasselbe Verfahren, das im IYAMBAE Tuner die Quellstimmung schätzt.</p>
+    <p data-html="mess.frage.genau.text">An reinen Tönen von 432 bis 445 Hz liegt der Fehler unter <strong>0,2 Cent</strong>, an echter Musik unter <strong>1 Cent</strong>, nachgeprüft an Aufnahmen, die wir selbst absichtlich verstimmt haben, damit die Wahrheit bekannt war. Ein Cent ist der hundertste Teil eines Halbtons; geübte Ohren unterscheiden im direkten Vergleich bestenfalls etwa drei.</p>
+    <p data-html="mess.frage.genau.wie">Gerechnet wird über die Gipfel im Frequenzspektrum: Jeder Ton wird gefragt, wie weit er von der nächsten gleichstufigen Stufe abweicht, und aus allen zusammen wird ein <em>zirkulärer</em> Mittelwert gebildet, zirkulär, weil +49 und −51 Cent dieselbe Stimmung sind. Es ist dasselbe Verfahren, das im IYAMBAE Tuner die Quellstimmung schätzt.</p>
   </div>
 
   <div class="frage">
     <p class="frage__titel" data-text="mess.frage.grenze.titel">Was kann diese Messung nicht?</p>
-    <p data-html="mess.frage.grenze.text"><strong>Sie erkennt die Stimmung nur bis auf einen Halbton genau.</strong> Barockstimmung 415,3 Hz liegt exakt einen Halbton unter 440 — für die Rechnung sieht beides gleich aus, und sie meldet 440. Das ist keine Schwäche des Verfahrens, sondern liegt in der Sache: Einen Halbton tiefer ist dieselbe Stimmung, nur eine andere Tonart. Wer historische Aufnahmen misst, muss das mitdenken.</p>
-    <p data-html="mess.frage.grenze.mehr">Und sie braucht Töne. Bei reiner Perkussion, Sprache oder Rauschen heben sich die Messwerte gegenseitig auf — dann meldet die Seite eine niedrige Sicherheit statt einer erfundenen Zahl.</p>
+    <p data-html="mess.frage.grenze.text"><strong>Sie erkennt die Stimmung nur bis auf einen Halbton genau.</strong> Barockstimmung 415,3 Hz liegt exakt einen Halbton unter 440: für die Rechnung sieht beides gleich aus, und sie meldet 440. Das liegt in der Sache: Einen Halbton tiefer ist dieselbe Stimmung, nur eine andere Tonart. Wer historische Aufnahmen misst, muss das mitdenken.</p>
+    <p data-html="mess.frage.grenze.mehr">Und sie braucht Töne. Bei reiner Perkussion, Sprache oder Rauschen heben sich die Messwerte gegenseitig auf; dann meldet die Seite eine niedrige Sicherheit statt einer erfundenen Zahl.</p>
   </div>
 
   <div class="frage">
     <p class="frage__titel" data-text="mess.frage.sicherheit.titel">Was bedeutet die Sicherheit in Prozent?</p>
-    <p data-html="mess.frage.sicherheit.text">Sie sagt, wie einig sich die Proben aus dem Stück sind. Wir messen an bis zu 24 Stellen, über das ganze Stück verteilt, und vergleichen sie. <strong>Ab 35 Prozent gilt die Schätzung als tragfähig</strong> — bei sauberem Musikmaterial liegt sie meist über 90. Fällt sie darunter, steht das ausdrücklich da.</p>
+    <p data-html="mess.frage.sicherheit.text">Sie sagt, wie einig sich die Proben aus dem Stück sind. Wir messen an bis zu 24 Stellen, über das ganze Stück verteilt, und vergleichen sie. <strong>Ab 35 Prozent gilt die Schätzung als tragfähig</strong>; bei sauberem Musikmaterial liegt sie meist über 90. Fällt sie darunter, steht das ausdrücklich da.</p>
   </div>
 
   <div class="frage">
     <p class="frage__titel" data-text="mess.frage.formate.titel">Welche Dateien kann ich messen?</p>
-    <p data-html="mess.frage.formate.text">Alles, was dein Browser abspielen kann: <strong>MP3, M4A/AAC, WAV, FLAC, OGG, Opus</strong>. Auch die Tonspur eines Videos, wenn du die Videodatei hineinziehst. Sehr lange Dateien dauern etwas — gemessen wird trotzdem über das ganze Stück verteilt, nicht nur am Anfang.</p>
+    <p data-html="mess.frage.formate.text">Alles, was dein Browser abspielen kann: <strong>MP3, M4A/AAC, WAV, FLAC, OGG, Opus</strong>. Auch die Tonspur eines Videos, wenn du die Videodatei hineinziehst. Sehr lange Dateien dauern etwas; gemessen wird trotzdem über das ganze Stück verteilt, nicht nur am Anfang.</p>
   </div>
 </section>
 
@@ -260,9 +259,6 @@
 
 <footer class="fuss">
   <div class="rahmen">
-    <blockquote class="merksatz" data-text="fuss.merksatz">
-      Wir versprechen dir keine Wirkung. Wir geben dir einen Regler.
-    </blockquote>
     <nav class="fuss__werkzeuge">
       <span class="fuss__werkzeuge-titel" data-text="werk.titel">Alles hier</span>
       <a href="/de/" data-text="werk.tuner">Der Tuner</a>
@@ -280,7 +276,7 @@
       Heilmittel. Er verändert Tonhöhe, sonst nichts.
     </p>
     <div class="fuss__reihe">
-      <span data-text="fuss.zeile">IYAMBAE — kuratiertes Webradio und Werkzeuge fürs Hören.</span>
+      <span data-text="fuss.zeile">IYAMBAE: kuratiertes Webradio und Werkzeuge fürs Hören.</span>
       <nav class="fuss__wege">
         <a href="https://iyambae.fm">iyambae.fm</a>
         <a href="https://iyambae.fm/recht/impressum/" data-text="fuss.impressum">Impressum</a>
@@ -477,9 +473,9 @@ function zeige(f, puffer, m, summe) {
   const k = m.naechster;
   const nah = k.abstandCent < 4;
   const satz = !traegt
-    ? wort('satzUnsicher', 'Hier ist keine Stimmung zu erkennen — die Messwerte widersprechen sich.')
+    ? wort('satzUnsicher', 'Hier ist keine Stimmung zu erkennen: die Messwerte widersprechen sich.')
     : nah
-      ? wort('satzNah', 'Das ist praktisch genau {kammerton} Hz — {name}.')
+      ? wort('satzNah', 'Das ist praktisch genau {kammerton} Hz: {name}.')
       : wort('satzFern', 'Am nächsten liegt {kammerton} Hz ({name}), aber {cent} Cent daneben.');
   document.getElementById('ergebnisSatz').innerHTML = satz
     .replace('{kammerton}', `<strong>${zahl(k.hz, k.hz % 1 ? 1 : 0)}</strong>`)
@@ -504,7 +500,7 @@ function zeige(f, puffer, m, summe) {
   const unsicher = document.getElementById('ergebnisUnsicher');
   unsicher.hidden = traegt;
   unsicher.textContent = wort('warnUnsicher',
-    'Die Sicherheit liegt unter 35 Prozent. Bei Perkussion, Sprache oder sehr dichtem Satz trägt diese Zahl nicht — nimm eine andere Aufnahme.');
+    'Die Sicherheit liegt unter 35 Prozent. Bei Perkussion, Sprache oder sehr dichtem Satz trägt diese Zahl nicht; nimm eine andere Aufnahme.');
 
   /* Was wir schicken WUERDEN, wenn jemand anhakt. Gesendet wird erst dann.
      Nichts davon zeigt auf die Datei oder auf den Menschen davor: keine
@@ -569,7 +565,7 @@ abzKnopf.addEventListener('click', async () => {
     return;
   }
   const v = abz.verweise(location.origin, neu.kennung);
-  const alt = wort('abzAlt', '{hz} Hz gemessen — Selbstauskunft, IYAMBAE').replace('{hz}', zahl(b.a4, 1));
+  const alt = wort('abzAlt', '{hz} Hz gemessen, Selbstauskunft, IYAMBAE').replace('{hz}', zahl(b.a4, 1));
   document.getElementById('abzLink').value = v.seite;
   document.getElementById('abzCode').value = abz.einbettcode(v, alt);
   document.getElementById('abzSchluessel').value = neu.loeschschluessel;
@@ -604,15 +600,15 @@ rueck.kaestchen(
   <span data-wort="fehlerLesen" data-text="mess.wort.fehlerLesen">Diese Datei kann der Browser nicht lesen. Versuch es mit MP3, M4A, WAV oder FLAC.</span>
   <span data-wort="zuKurz" data-text="mess.wort.zuKurz">Die Aufnahme ist zu kurz zum Messen.</span>
   <span data-wort="keinKlang" data-text="mess.wort.keinKlang">Hier ist kein Ton, der eine Stimmung hätte.</span>
-  <span data-wort="satzUnsicher" data-text="mess.wort.satzUnsicher">Hier ist keine Stimmung zu erkennen — die Messwerte widersprechen sich.</span>
-  <span data-wort="satzNah" data-text="mess.wort.satzNah">Das ist praktisch genau {kammerton} Hz — {name}.</span>
+  <span data-wort="satzUnsicher" data-text="mess.wort.satzUnsicher">Hier ist keine Stimmung zu erkennen: die Messwerte widersprechen sich.</span>
+  <span data-wort="satzNah" data-text="mess.wort.satzNah">Das ist praktisch genau {kammerton} Hz: {name}.</span>
   <span data-wort="satzFern" data-text="mess.wort.satzFern">Am nächsten liegt {kammerton} Hz ({name}), aber {cent} Cent daneben.</span>
   <span data-wort="wertAbstand440" data-text="mess.wort.wertAbstand440">Abstand zu 440</span>
   <span data-wort="wertAbstand432" data-text="mess.wort.wertAbstand432">Abstand zu 432</span>
   <span data-wort="wertDauer" data-text="mess.wort.wertDauer">Gemessene Länge</span>
   <span data-wort="wertSicherheit" data-text="mess.wort.wertSicherheit">Sicherheit</span>
-  <span data-wort="abzAlt" data-text="abz.alt">{hz} Hz gemessen — Selbstauskunft, IYAMBAE</span>
-  <span data-wort="warnUnsicher" data-text="mess.wort.warnUnsicher">Die Sicherheit liegt unter 35 Prozent. Bei Perkussion, Sprache oder sehr dichtem Satz trägt diese Zahl nicht — nimm eine andere Aufnahme.</span>
+  <span data-wort="abzAlt" data-text="abz.alt">{hz} Hz gemessen, Selbstauskunft, IYAMBAE</span>
+  <span data-wort="warnUnsicher" data-text="mess.wort.warnUnsicher">Die Sicherheit liegt unter 35 Prozent. Bei Perkussion, Sprache oder sehr dichtem Satz trägt diese Zahl nicht; nimm eine andere Aufnahme.</span>
   <!-- Die Namen der Kammertöne aus stimmung.mjs, je Sprache. -->
   <span data-wort="kammerton.415" data-text="mess.kammerton.415">Barock</span>
   <span data-wort="kammerton.432" data-text="mess.kammerton.432">Mailand 1881</span>

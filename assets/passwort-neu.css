@@ -51,8 +51,7 @@
 .konto__regel,
 .konto__hinweis { font-size: 0.82rem; color: var(--text-leise); margin: 0; }
 .konto__hinweis {
-    border-inline-start: 2px solid var(--rand-hell);
-    padding-inline-start: 0.7rem; margin-top: 0.3rem;
+    margin-top: 0.3rem;
 }
 
 .konto__zeigen {
