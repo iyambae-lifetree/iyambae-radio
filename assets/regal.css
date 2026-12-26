@@ -169,7 +169,7 @@ a:hover { color: var(--gold-hell); }
     margin: 0 0 0.5rem;
 }
 
-.sender__was { margin: 0 0 0.6rem; }
+.sender__was { margin: 0 0 0.6rem; max-width: 38rem; }
 
 .sender__etiketten { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .sender__etikett {
