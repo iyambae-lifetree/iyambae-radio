@@ -148,6 +148,17 @@ SEITEN = {
         "rueckgrat": True,
         "sprachen": ["de"],
     },
+    # Die Seite, auf die der Sonarium-Film zeigt. Sonarium ist noch nicht zu
+    # haben: kein Preis, kein Ladeknopf, und deshalb "text" statt eines
+    # Programmknotens. Deutsch wie der Film; Englisch folgt mit dem englischen.
+    "sonarium/": {
+        "vorlage": "sonarium.html",
+        "programm": "text",
+        # Der Medizinprodukt-Satz steht dort eigens fuer Sonarium (son.recht);
+        # der allgemeine nennt nur den Tuner.
+        "rueckgrat": False,
+        "sprachen": ["de"],
+    },
     "eltern/": {
         "vorlage": "eltern.html",
         # WEDER Programm zum Herunterladen NOCH Werkzeug im Browser: ein
@@ -988,6 +999,7 @@ SEITENNAME = {
     "hoertest/": "Blindtest 432 gegen 440",
     "stimmung/": "Stimmungsmesser",
     "mitmachen/": "Mitmachen — Tester gesucht",
+    "sonarium/": "IYAMBAE Sonarium",
     "converter/datenschutz/": "Datenschutz beim IYAMBAE Converter",
 }
 
@@ -1019,6 +1031,10 @@ SEITENSATZ = {
                  "laufende Aufnahme steht. Web Audio, ohne Hochladen.",
     "mitmachen/": "Was Testerinnen und Tester bekommen, was es kostet "
                   "(nichts) und wie sie zurueckmelden. Nur auf Deutsch.",
+    "sonarium/": "IYAMBAE Sonarium: ein Player fuer Musik, Hoerbuecher, "
+                 "Podcasts, Radio und Auflegen, fuer Menschen, die ihre Musik "
+                 "besitzen. Laeuft auf dem Mac, noch nicht veroeffentlicht. "
+                 "Nur auf Deutsch.",
     "converter/datenschutz/": "Was der IYAMBAE Converter speichert — nichts, "
                               "das deinen Mac verlaesst. Deutsch und Englisch, "
                               "ungelistet.",
