@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-text="son.seite.titel">IYAMBAE Sonarium: ein Player für alles, was du hörst</title>
+<meta name="description" data-inhalt="son.seite.beschreibung" content="Musik, Hörbücher, Podcasts, Radio und Auflegen in einer App. Gebaut für Menschen, die ihre Musik besitzen. Läuft auf dem Mac, noch nicht veröffentlicht.">
+<meta name="theme-color" content="#F9C80E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IYAMBAE Sonarium">
+<meta property="og:title" data-inhalt="son.seite.titel" content="IYAMBAE Sonarium: ein Player für alles, was du hörst">
+<meta property="og:description" data-inhalt="son.seite.beschreibung" content="Musik, Hörbücher, Podcasts, Radio und Auflegen in einer App. Gebaut für Menschen, die ihre Musik besitzen. Läuft auf dem Mac, noch nicht veröffentlicht.">
+<meta property="og:url" content="https://apps.iyambae.fm/de/sonarium/">
+<meta property="og:locale" content="de">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://apps.iyambae.fm/de/sonarium/">
+<link rel="icon" href="assets/iyambae-marke.svg" type="image/svg+xml">
+<style>
+/* Eigene Welt, deshalb ohne werkzeug.css: eine Plattenhülle. Ein Foto in
+   Schwarzweiß, ein Gelb (das des Sonnenrads), eine Schrift.
+
+   Der Plattenspieler ist derselbe, der in Sonarium im Radio und am DJ-Pult
+   steht (Foto CC0, Herkunft: MyRetuner/sonarium/Mittel). Wer scrollt, spielt
+   die Platte ab: Der Tonarm wandert von Kapitel zu Kapitel nach innen. */
+@font-face {
+  font-family: 'Libre Franklin'; font-weight: 100 900; font-display: swap;
+  src: url('/assets/schrift/librefranklin-latin.woff2') format('woff2');
+}
+:root {
+  --sonne: #F9C80E; --tinte: #14130F; --leise: #3E3810; --punkt: #1D5F98;
+  --rand: clamp(1.25rem, 4vw, 4rem);
+}
+* { box-sizing: border-box; }
+html { background: var(--sonne); scrollbar-color: var(--tinte) var(--sonne); }
+body { margin: 0; color: var(--tinte); font: 400 clamp(1.0625rem, 1.25vw, 1.25rem)/1.55 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--tinte); color: var(--sonne); }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--punkt); outline-offset: 4px; }
+h1, h2 { font-weight: 850; letter-spacing: -.035em; word-spacing: .06em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.6rem, 5.2vw, 5.4rem); line-height: .95; }
+h2 { font-size: clamp(2rem, 3.6vw, 3.5rem); line-height: 1; }
+p { margin: 1.1rem 0 0; max-width: 36rem; text-wrap: pretty; }
+
+.kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 2rem; padding-block: 1.4rem; }
+.kopf > * { padding-block: .5rem; }
+.kopf a { text-decoration: none; }
+.kopf a:hover { text-decoration: underline; }
+.kopf__name { font-weight: 800; letter-spacing: -.01em; }
+
+/* ── Platte links, Text rechts ─────────────────────────────────────── */
+.platte { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
+.deck { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #111; }
+/* Das Bild ist 1400 × 1077 groß; alles darauf misst in Prozent davon. Es
+   füllt die Höhe und lässt links nur so viel weg, dass das Etikett bleibt. */
+.deck__bild { position: absolute; inset-block: 0; right: 0; height: 100%; aspect-ratio: 1400 / 1077; min-width: 100%; }
+.deck__bild > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.deck__bild > .etikett { left: 28.6%; top: 34.25%; width: 23.6%; height: 30.7%; border-radius: 50%; background: #F4E9BC; padding: 1.4%; margin-left: -1.4%; }
+.arm { transform-origin: 88.36% 19.96%; transform: rotate(-8.6deg); filter: drop-shadow(10px 14px 9px rgb(0 0 0 / .5)); }
+.rille { fill: none; stroke: var(--sonne); opacity: 0; transition: opacity .7s cubic-bezier(.16, 1, .3, 1); stroke-width: 2.2; }
+.rille[data-an] { opacity: .85; }
+
+.text { padding-inline: var(--rand); }
+.kapitel { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; padding-block: 3rem; }
+.kapitel--auftakt { min-height: calc(100vh - 5.5rem); min-height: calc(100svh - 5.5rem); padding-block: 1rem 4rem; }
+.kapitel--auftakt .gross { font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.4; font-weight: 500; margin-top: 1.6rem; }
+.stand { color: var(--leise); }
+.knopf { display: inline-flex; align-items: center; gap: .7rem; align-self: flex-start; margin-top: 2rem; padding: .95rem 1.5rem .95rem 1.2rem; background: var(--tinte); color: var(--sonne); font-weight: 700; text-decoration: none; border-radius: 3rem; }
+.knopf svg { width: 1.1rem; height: 1.1rem; fill: currentColor; flex: none; }
+.knopf:hover { background: var(--punkt); color: #fff; }
+
+/* ── Der Film ──────────────────────────────────────────────────────── */
+.film { background: var(--tinte); color: #F6F1DD; padding: clamp(4rem, 9vw, 8rem) var(--rand); }
+.film__satz { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 36fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; max-width: 84rem; margin-inline: auto; }
+.film ::selection { background: var(--sonne); color: var(--tinte); }
+.film :focus-visible { outline-color: var(--sonne); }
+.film figure { margin: 0; }
+.film img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.film figcaption { margin-top: .8rem; font-size: .875rem; color: #BDB797; }
+.film .knopf { background: var(--sonne); color: var(--tinte); }
+.film .knopf:hover { background: #fff; color: var(--tinte); }
+.film ul { margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.film li { padding-block: .7rem; border-top: 1px solid #4A4633; }
+
+.fuss { padding: 2.4rem var(--rand); display: flex; flex-wrap: wrap; gap: .4rem 2rem; font-size: .9375rem; }
+.fuss p { margin: 0; padding-block: .5rem; flex: 1 1 22rem; }
+.fuss a { padding-block: .5rem; }
+
+@media (max-width: 860px) {
+  .platte { display: block; }
+  /* Die Platte bleibt oben stehen, der Text läuft darunter durch. */
+  .deck { height: 40vh; height: 40svh; z-index: 1; }
+  .deck__bild { height: auto; width: 128%; min-width: 0; right: 0; top: 50%; inset-block-end: auto; translate: 0 -50%; }
+  .kapitel { min-height: 62svh; justify-content: flex-start; padding-block: 2.6rem; }
+  .kapitel--auftakt { min-height: 0; padding-block: .4rem 3rem; }
+  .kopf { padding-block: .7rem .5rem; font-size: .9375rem; }
+  .film__satz { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .rille { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="platte">
+  <div class="deck" aria-hidden="true">
+    <div class="deck__bild">
+      <img src="assets/bild/sonarium-deck.webp" alt="" width="1400" height="1077" fetchpriority="high">
+      <svg class="rillen" viewBox="0 0 1400 1077"></svg>
+      <img class="etikett" src="assets/bild/sonarium-label.svg" alt="" width="330" height="330">
+      <img class="arm" src="assets/bild/sonarium-arm.webp" alt="" width="1400" height="1077">
+    </div>
+  </div>
+
+  <div class="text">
+    <header class="kopf">
+      <span class="kopf__name" data-text="son.kopf.haus">IYAMBAE Sonarium</span>
+      <!--SPRACHWAHL-->
+      <a href="/de/" data-text="son.kopf.tuner">Tuner und Converter</a>
+    </header>
+
+    <main>
+      <section class="kapitel kapitel--auftakt">
+        <h1 data-text="son.titel">Ein Player für alles, was du hörst.</h1>
+        <p class="gross" data-text="son.gross">Musik, Hörbücher, Podcasts, Radio, Auflegen: IYAMBAE Sonarium bringt alles in eine App. Gebaut für Menschen, die ihre Musik besitzen.</p>
+        <a class="knopf" href="https://youtu.be/ZGkg7bT8ao4">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.2v15.6L18 10z"/></svg>
+          <span data-text="son.film.knopf">Film ansehen, 5 Minuten</span>
+        </a>
+        <p class="stand" data-text="son.stand">Sonarium läuft auf dem Mac. Herunterladen kannst du es noch nicht.</p>
+      </section>
+
+      <section class="kapitel">
+        <h2 data-text="son.k1.titel">Platte, Wolke, Server. Eine Sammlung.</h2>
+        <p data-text="son.k1.a">Deine Musik liegt auf einer Platte, in der Wolke oder auf deinem eigenen Server? Sonarium zeigt sie als eine Sammlung.</p>
+        <p data-text="son.k1.b">Neue Musik in deinen örtlichen Ordnern findet es von selbst.</p>
+      </section>
+
+      <section class="kapitel">
+        <h2 data-text="son.k2.titel">Die Sammlung pflegt sich mit.</h2>
+        <p data-text="son.k2.a">Sonarium findet Doppelte und behält die beste Fassung. Bricht eine FLAC-Datei mitten im Lied ab, repariert es sie, so weit das geht, und hebt die alte als Sicherung auf.</p>
+        <p data-text="son.k2.b">Es prüft auch, ob drin ist, was draufsteht: Eine FLAC-Datei aus einer schwachen MP3 oder hochgerechnetes Hi-Res fällt oft auf.</p>
+        <p data-text="son.k2.c">Tags und Cover bearbeitest du so gründlich wie in einem Tag-Editor.</p>
+      </section>
+
+      <section class="kapitel">
+        <h2 data-text="son.k3.titel">Dein DAC gehört Sonarium.</h2>
+        <p data-text="son.k3.a">Schalte den Klangweg ein, und Sonarium hat deinen DAC für sich allein, am Mischer von macOS vorbei. Jede Datei läuft in ihrer eigenen Abtastrate, bis 384 Kilohertz, wenn dein DAC das kann.</p>
+        <p data-text="son.k3.b">Solange nichts den Ton verändert, geht er unverändert an deinen DAC.</p>
+      </section>
+
+      <section class="kapitel">
+        <h2 data-text="son.k4.titel">Du bestimmst den Kammerton.</h2>
+        <p data-text="son.k4.a">440, 432 oder ein anderer Wert. Auf Wunsch misst unser IYAMBAE Tuner beim Hören, worauf die Musik wirklich steht, und rechnet von dort genau um. Was schon passt, bleibt. Keine Datei wird dafür neu geschrieben.</p>
+        <p data-text="son.k4.b">Wir versprechen dir keine Wirkung. Wir geben dir einen Regler.</p>
+      </section>
+
+      <section class="kapitel">
+        <h2 data-text="son.k5.titel">Leg auf. Mit deiner eigenen Sammlung.</h2>
+        <p data-text="son.k5.a">Zwei Decks, ein Mischpult, Vorhören im Kopfhörer, während die Lautsprecher für die Gäste spielen. Passen zwei Stücke im Tempo zusammen, genügt ein Druck auf Sync, und sie laufen Schlag auf Schlag.</p>
+        <p data-text="son.k5.b">Keine Hand frei? Der Automix erkennt Tempo und Takt und blendet über. Trackwünsche kommen in die Reihe, und läuft die Liste leer, füllt sie sich von selbst.</p>
+      </section>
+
+      <section class="kapitel">
+        <h2 data-text="son.k6.titel">Gemacht fürs Zuhören.</h2>
+        <p data-text="son.k6.a">Hörbücher und Podcasts laufen schneller oder langsamer, ohne dass die Stimme höher wird. Mit Kapiteln, Lesezeichen und Schlaf-Timer. Intro, Outro und Stille überspringt Sonarium auf Wunsch.</p>
+        <p data-text="son.k6.b">Dazu ein Regal für Sprachkurse, Klangreisen, ein Radio mit über zweihundert Sendern, Liedtexte und Bilder zur Musik. Und aus einem Album oder einer Playlist brennst du direkt eine Audio-CD.</p>
+      </section>
+
+      <section class="kapitel">
+        <h2 data-text="son.k7.titel">Kein Konto, keine Statistik.</h2>
+        <p data-text="son.k7.a">Sonarium braucht kein Konto und schickt uns keine Statistik. Liedtexte, Genres und Buchangaben holt es auf Wunsch aus dem Netz. Jedes davon schaltest du einzeln ab.</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<section class="film">
+  <div class="film__satz">
+    <figure>
+      <img src="assets/bild/sonarium-film.webp" width="1072" height="582" loading="lazy" data-alt="son.film.bild" alt="Das DJ-Pult von Sonarium: zwei Plattenspieler, dazwischen Mischpult und Automix, darüber die Wellenformen beider Stücke">
+      <figcaption data-text="son.film.zeile">Standbild aus dem Film. Die Oberfläche ist nachgebaut und zeigt Beispielinhalte.</figcaption>
+    </figure>
+    <div>
+      <h2 data-text="son.film.titel">Das Zuhause deiner Musik.</h2>
+      <ul>
+        <li data-text="son.wo.a">Auf dem Mac läuft Sonarium voll ausgebaut, auf Deutsch und Englisch.</li>
+        <li data-text="son.wo.b">Für Linux gibt es eine erste Fassung.</li>
+        <li data-text="son.wo.c">Dein Android-Handy ist die Fernbedienung.</li>
+        <li data-text="son.wo.d">Als Nächstes bauen wir Sonarium für Windows und einen eigenen Player fürs Handy.</li>
+      </ul>
+      <a class="knopf" href="https://youtu.be/ZGkg7bT8ao4">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.2v15.6L18 10z"/></svg>
+        <span data-text="son.film.knopf">Film ansehen, 5 Minuten</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="fuss">
+  <p data-text="son.recht">IYAMBAE Sonarium ist kein Medizinprodukt. Es verändert auf Wunsch die Tonhöhe deiner Musik, sonst nichts.</p>
+  <p data-text="son.fuss">Der Film liegt auf YouTube. Erst wenn du ihn öffnest, erfährt YouTube von dir.</p>
+  <a href="https://iyambae.fm">iyambae.fm</a>
+  <a href="https://iyambae.fm/recht/impressum/" data-text="fuss.impressum">Impressum</a>
+  <a href="https://iyambae.fm/recht/datenschutz/" data-text="fuss.datenschutz">Datenschutz</a>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var kapitel = document.querySelectorAll('.kapitel');
+  var arm = document.querySelector('.arm');
+  var etikett = document.querySelector('.etikett');
+  var svg = document.querySelector('.rillen');
+  var ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Maße im Foto, in Bildpunkten: Lager, Plattenmitte, Nadel in Bildlage. */
+  var LAGER = [1237, 215], MITTE = [546, 534], NADEL = [793, 855];
+  var AUSSEN = 488, INNEN = 196;
+  var L = Math.hypot(NADEL[0] - LAGER[0], NADEL[1] - LAGER[1]);
+  var D = Math.hypot(MITTE[0] - LAGER[0], MITTE[1] - LAGER[1]);
+  /* Winkel am Lager zwischen Nadel und Plattenmitte (Kosinussatz). */
+  function winkel(r) { return Math.acos((L * L + D * D - r * r) / (2 * L * D)) * 180 / Math.PI; }
+  var LAGE = winkel(Math.hypot(NADEL[0] - MITTE[0], NADEL[1] - MITTE[1]));
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var n = kapitel.length, breite = (AUSSEN - INNEN) / n, rillen = [];
+  for (var i = 0; i < n; i++) {
+    /* Ein Band aus einzelnen Rillen, wie ein Stück auf der Platte. */
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'rille');
+    for (var j = 0; j < 7; j++) {
+      var k = document.createElementNS(NS, 'circle');
+      k.setAttribute('cx', MITTE[0]); k.setAttribute('cy', MITTE[1]);
+      k.setAttribute('r', AUSSEN - breite * i - 5 - j * (breite - 10) / 6);
+      g.appendChild(k);
+    }
+    svg.appendChild(g); rillen.push(g);
+  }
+
+  var bestellt = false;
+  function stelle() {
+    bestellt = false;
+    /* Abgelesen wird auf halber Höhe der sichtbaren Textfläche. */
+    var schmal = innerWidth <= 860;
+    var linie = innerHeight * (schmal ? .66 : .5);
+    var jetzt = 0, anteil = 0;
+    for (var i = 0; i < n; i++) {
+      var f = kapitel[i].getBoundingClientRect();
+      if (f.top <= linie) { jetzt = i; anteil = Math.min(1, (linie - f.top) / f.height); }
+    }
+    if (scrollY < 2) anteil = 0;
+    var weg = jetzt + (ruhig.matches ? .5 : anteil);
+    arm.style.transform = 'rotate(' + (LAGE - winkel(AUSSEN - breite * weg)).toFixed(3) + 'deg)';
+    etikett.style.transform = ruhig.matches ? '' : 'rotate(' + (scrollY * .22).toFixed(1) + 'deg)';
+    rillen.forEach(function (r, i) { r.toggleAttribute('data-an', i === jetzt); });
+  }
+  function melde() { if (!bestellt) { bestellt = true; requestAnimationFrame(stelle); } }
+  addEventListener('scroll', melde, { passive: true });
+  addEventListener('resize', melde);
+  stelle();
+})();
+</script>
+</body>
+</html>
