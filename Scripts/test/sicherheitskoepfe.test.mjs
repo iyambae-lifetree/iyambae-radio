@@ -309,6 +309,7 @@ const SPRACHEN = ['de', 'en', 'fr', 'es', 'it', 'ja', 'ar'];
 const RADIO_SEITEN = [
   join(WURZEL, 'index.html'),
   join(WURZEL, 'regal.html'),
+  join(WURZEL, 'links.html'),
   ...SPRACHEN.flatMap((s) => htmlDateien(join(WURZEL, s))),
   ...htmlDateien(join(WURZEL, 'recht')),
 ];
