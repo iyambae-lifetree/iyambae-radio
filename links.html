@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+  iyambae.fm/links — alles auf einer Seite, zum Weitergeben in Nachrichten
+  und Profilen. Ersetzt einen Linktree: kein fremdes Konto, kein Tracking,
+  kein Skript. Nur deutsch, deshalb keine Vorlage und kein Bauskript.
+
+  Neuer Eintrag: ein <li> in der Liste. Hier steht nur, was oeffentlich ist;
+  keine Kundenseiten, keine Klarnamen. nginx liefert die Datei unter /links
+  aus (deploy/nginx.conf), das rohe /links.html leitet dorthin um.
+-->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alles von IYAMBAE: Radio, Programme, Filme</title>
+    <meta name="description" content="Das Webradio in 432 Hz, die Programme Tuner, Converter und Sonarium, Filme über Klang und die Hi-Fi-Seite Klangführer.">
+    <meta name="theme-color" content="#05020a">
+    <link rel="canonical" href="https://iyambae.fm/links">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:url" content="https://iyambae.fm/links">
+    <meta property="og:title" content="Alles von IYAMBAE">
+    <meta property="og:description" content="Radio in 432 Hz, Programme für deine Musik, Filme über Klang.">
+    <meta property="og:image" content="https://iyambae.fm/assets/bild/links/vorschau.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/assets/schrift/schriften.css">
+    <link rel="stylesheet" href="/assets/links.css">
+</head>
+<body>
+
+<main class="seite">
+
+    <h1 class="titel">Alles von IYAMBAE</h1>
+
+    <a class="radio" href="https://iyambae.fm/de/">
+        <img class="radio__bild" src="/assets/bild/links/platte.webp" width="1100" height="550" alt="" fetchpriority="high">
+        <span class="radio__text">
+            <strong class="radio__name">iyambae.fm</strong>
+            <span class="radio__was">Webradio aus aller Welt, umgestimmt auf 432&nbsp;Hz</span>
+            <span class="radio__tat">Radio hören</span>
+        </span>
+    </a>
+
+    <section aria-labelledby="programme">
+        <h2 id="programme">Programme für deine Musik</h2>
+        <ul class="liste">
+            <li><a class="zeile" href="https://apps.iyambae.fm/de/">
+                <strong>Tuner und Converter</strong>
+                <span>Der Tuner stimmt um, was dein Rechner gerade spielt. Der Converter macht dasselbe mit deinen Musikdateien. Für Mac, Windows und Linux.</span>
+            </a></li>
+            <li><a class="zeile zeile--bild" href="https://apps.iyambae.fm/de/sonarium/">
+                <img src="/assets/bild/links/sonarium.webp" width="1072" height="582" alt="Sonarium mit zwei Plattenspielern und Mischpult" loading="lazy">
+                <strong>Sonarium</strong>
+                <span>Der Musikspieler für die eigene Sammlung. Er ist noch in Arbeit, die Seite zeigt schon, was er kann.</span>
+            </a></li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="filme">
+        <h2 id="filme">Filme auf YouTube</h2>
+        <ul class="liste">
+            <li><a class="zeile zeile--bild" href="https://www.youtube.com/@tiefenklangdoku">
+                <img src="/assets/bild/links/tiefenklang.webp" width="960" height="540" alt="Titelbild des Elefantenfilms: Für uns unhörbar" loading="lazy">
+                <strong>Tiefenklang</strong>
+                <span>Kurze Dokumentarfilme über die Klänge der Natur: Wale, singende Dünen, Elefanten, Fledermäuse. Mittwochs und samstags kommt ein neuer.</span>
+            </a></li>
+            <li><a class="zeile" href="https://www.youtube.com/@iyambaefm">
+                <strong>IYAMBAE</strong>
+                <span>Der Film über Sonarium: was es kann und warum es entstanden ist.</span>
+            </a></li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="lesen">
+        <h2 id="lesen">Zum Lesen</h2>
+        <ul class="liste">
+            <li><a class="zeile" href="https://iyambae-lifetree.github.io/klangfuehrer/">
+                <strong>Klangführer</strong>
+                <span>Ratgeber für Kopfhörer, Lautsprecher und Wandler, ohne Fachchinesisch. Mit Partnerlinks zu Amazon.</span>
+            </a></li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="fuss">
+    <a href="/recht/impressum/">Impressum</a>
+    <a href="/recht/datenschutz/">Datenschutz</a>
+</footer>
+
+</body>
+</html>

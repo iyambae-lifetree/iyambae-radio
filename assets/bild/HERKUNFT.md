@@ -189,3 +189,11 @@ oberer Streifen sichtbar; der Hals verschwindet dort hinter der Kante.
 
 Prüfen außerhalb der Saison: `?mikesch-datum=2026-12-24` (oder ein
 Sommertag, um sie wegzunehmen).
+
+## links/ — Bilder fuer iyambae.fm/links
+
+| Datei | Herkunft |
+|---|---|
+| `platte.webp`, `vorschau.jpg` | Ausschnitte aus demselben CC0-Foto wie oben |
+| `sonarium.webp` | Kopie von `apps/assets/bild/sonarium-film.webp` |
+| `tiefenklang.webp` | Titelbild unseres eigenen Films 03 (Elefanten) |
